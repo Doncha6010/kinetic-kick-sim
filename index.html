@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v21</title>
+  <title>キネティックキック 戦術・編成シミュレーター v22</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -65,7 +65,6 @@
       color: var(--text-sub);
     }
 
-    /* Compact mode for iframe / Discord Activity */
     body.compact-embed header {
       padding: 8px 12px;
       position: relative;
@@ -84,7 +83,6 @@
       margin-bottom: 12px;
     }
 
-    /* Toast Notification (Replaces native alert() for iframe/Discord compatibility) */
     #toast-container {
       position: fixed;
       top: 16px;
@@ -130,7 +128,6 @@
       padding: 16px;
     }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -180,7 +177,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Layout */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -211,7 +207,6 @@
       font-weight: 700;
     }
 
-    /* Mode Switcher (4v4 / 3v3) */
     .mode-switch-bar {
       display: flex;
       gap: 8px;
@@ -243,7 +238,6 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
     }
 
-    /* Preset Buttons */
     .preset-group {
       display: flex;
       flex-wrap: wrap;
@@ -269,7 +263,6 @@
       color: var(--accent);
     }
 
-    /* Party Selector */
     .party-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -331,7 +324,6 @@
       line-height: 1.45;
     }
 
-    /* Stat Bars */
     .stat-row {
       margin-bottom: 12px;
     }
@@ -359,7 +351,6 @@
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
     }
 
-    /* Synergy & Alert Boxes */
     .synergy-list {
       display: flex;
       flex-direction: column;
@@ -389,13 +380,30 @@
       border-left-color: #ef4444;
     }
 
+    /* 新規: ペア・シナジー (クリムゾン系) */
+    .synergy-item.pair-alert {
+      background: rgba(225, 29, 72, 0.12);
+      border-left-color: #e11d48;
+    }
+    .synergy-item.pair-alert strong {
+      color: #fb7185;
+    }
+
+    /* 新規: 個人メタ (ゴールド系) */
+    .synergy-item.meta-alert {
+      background: rgba(234, 179, 8, 0.12);
+      border-left-color: #eab308;
+    }
+    .synergy-item.meta-alert strong {
+      color: #fde047;
+    }
+
     .synergy-item strong {
       display: block;
       margin-bottom: 2px;
       font-size: 0.9rem;
     }
 
-    /* Role Filter Pills */
     .role-pills {
       display: flex;
       flex-wrap: wrap;
@@ -420,14 +428,12 @@
       border-color: transparent;
     }
 
-    /* Two Column Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
     }
 
-    /* Tables */
     .table-wrap {
       overflow-x: auto;
     }
@@ -470,7 +476,6 @@
     .badge-gk2 { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; }
     .badge-pos { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
 
-    /* Radar Canvas Wrapper */
     .canvas-container {
       display: flex;
       flex-direction: column;
@@ -484,7 +489,6 @@
       height: auto;
     }
 
-    /* Add Member Form Box */
     .add-member-box {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -538,7 +542,6 @@
       box-shadow: 0 0 10px var(--accent-glow);
     }
 
-    /* Share / Sync Box for Discord Activity & iframe */
     .share-sync-box {
       background: rgba(56, 189, 248, 0.06);
       border: 1px dashed var(--accent);
@@ -573,7 +576,6 @@
       font-family: monospace;
     }
 
-    /* Member Cards (High-Contrast Checked State) */
     .member-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -606,7 +608,6 @@
       transform: translateY(-2px);
     }
     
-    /* GK Background Colors */
     .member-card.gk1-bg {
       background: rgba(16, 185, 129, 0.05);
       border-color: rgba(16, 185, 129, 0.25);
@@ -814,7 +815,6 @@
       border-radius: 4px;
     }
 
-    /* Floating Action Button & Modal */
     .fab-btn {
       position: fixed;
       bottom: 20px;
@@ -891,7 +891,6 @@
       color: var(--text-main);
     }
 
-    /* Quick Enemy Picker & Member-based Picker in Modal */
     .picker-section {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -942,7 +941,6 @@
       box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
     }
 
-    /* Modal Source Switcher */
     .modal-source-bar {
       display: flex;
       flex-wrap: wrap;
@@ -990,7 +988,6 @@
       border-color: var(--accent);
     }
 
-    /* Member Picker Cards in Modal */
     .enemy-member-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -1136,7 +1133,6 @@
       box-shadow: 0 0 8px var(--accent-glow);
     }
 
-    /* Quick Member Selector Pill inside Modal */
     .quick-member-selector {
       background: #0f172a;
       border: 1px dashed var(--border);
@@ -1192,7 +1188,7 @@
     <h1>⚽ キネティックキック 戦術・編成シミュレーター</h1>
     <button class="preset-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleCompactEmbedMode()" title="Discordアクティビティやiframe小窓用の省スペース表示を切り替えます">🖥️ 小窓/スリム表示切替</button>
   </div>
-  <p>iframe・Discordアクティビティ対応 / メンバー自由追加・チーム共有・試合中アラート対応版 (v21)</p>
+  <p>iframe・Discord対応 / 特定ペア連携＆個人メタ完全対応版 (v22)</p>
 </header>
 
 <div class="container">
@@ -1352,17 +1348,14 @@
         <span style="font-size:0.78rem; color:var(--text-sub);">※MF/FWのポジションはスロットごとに自由に変更可能です</span>
       </div>
 
-      <!-- 4vs4 / 3vs3 Mode Switcher -->
       <div class="mode-switch-bar">
         <button id="btn-mode-4v4" class="mode-switch-btn active" onclick="setMatchFormat('4v4')">🏟️ 4vs4 モード（フィールド3枠）</button>
         <button id="btn-mode-3v3" class="mode-switch-btn" onclick="setMatchFormat('3v3')">⚡ 3vs3 モード（フィールド2枠）</button>
       </div>
 
-      <!-- Presets Container -->
       <div id="preset-container" class="preset-group"></div>
 
       <div class="party-grid">
-        <!-- GK Slot -->
         <div class="slot-box slot-gk">
           <div class="slot-label">
             <span>🛡️ GK（ゴールキーパー）</span>
@@ -1377,7 +1370,6 @@
           <div id="desc-gk" class="slot-desc"></div>
         </div>
 
-        <!-- Field 1 Slot -->
         <div class="slot-box slot-mf" id="box-field1">
           <div class="slot-label">
             <span>
@@ -1400,7 +1392,6 @@
           <div id="desc-field1" class="slot-desc"></div>
         </div>
 
-        <!-- Field 2 Slot -->
         <div class="slot-box slot-fw" id="box-field2">
           <div class="slot-label">
             <span>
@@ -1423,7 +1414,6 @@
           <div id="desc-field2" class="slot-desc"></div>
         </div>
 
-        <!-- Field 3 Slot (Hidden in 3v3) -->
         <div id="box-field3" class="slot-box slot-fw">
           <div class="slot-label">
             <span>
@@ -1568,10 +1558,9 @@
         参加するメンバーにチェックを入れるとカードが明るく光ります。その状態で振り分けボタンを押してください。<br>
         <strong style="color:var(--accent);">【GK均等ランダム】</strong>：GK1を両チームに優先配置し、不足時はGK2で補います（MF/FWバランスも自動調整）。<br>
         <strong style="color:var(--text-main);">【完全ランダム】</strong>：GK適性を一切無視して完全にシャッフルします。<br>
-        <strong style="color:#f59e0b;">【🃏 役職闇鍋モード】</strong>：両チームにGK1名を配置しつつ、残りのメンバーのポジション（MF/FW比率も固定せず完全ランダム）と担当役職を強制決定します！
+        <strong style="color:#f59e0b;">【🃏 役職闇鍋モード】</strong>：両チームにGK1名を配置しつつ、残りのメンバーのポジションと担当役職を強制決定します！
       </p>
 
-      <!-- Custom Member Addition Form -->
       <div class="add-member-box">
         <div class="add-member-title">
           <span>👤 ゲスト・新規メンバーを自由に追加（追加したメンバーは保存されます）</span>
@@ -1604,7 +1593,6 @@
         <span style="font-size:0.85rem; color:var(--text-sub); margin-left:auto;">チェック中: <strong id="checked-count" style="color:var(--accent); font-size:1.05rem;">0</strong> 名</span>
       </div>
 
-      <!-- Team Division Result inside Tab 4 -->
       <div class="grid-2" style="margin-bottom:12px;">
         <div class="slot-box" style="border-color:#ef4444; border-top-width: 4px;">
           <div class="slot-label" style="color:#ef4444; font-size:0.95rem;">🔴 赤チーム（<span id="red-count-tab4">0</span>人）</div>
@@ -1616,7 +1604,6 @@
         </div>
       </div>
 
-      <!-- Discord / iframe Team Share & Sync Bar -->
       <div class="share-sync-box">
         <div style="font-size:0.8rem; color:var(--text-sub);">
           <strong style="color:var(--accent);">💬 Discord・メンバー間同期：</strong>振り分け結果をテキストでコピーしたり、他の人が作ったチーム結果を読み込めます。
@@ -1648,7 +1635,6 @@
         タブ④のチーム振り分け結果と、メンバーの得意役職から予測される試合前の警戒アラートです。（試合中に相手メンバーの役職・ポジションが確定した際は、右下の「⚠️ 試合中アラート確認」ボタンからメンバーごとにワンタップで絞り込めます）
       </p>
 
-      <!-- Team Division Result inside Tab 5 -->
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="slot-box" style="border-color:#ef4444; border-top-width: 4px;">
           <div class="slot-label" style="color:#ef4444; font-size:0.95rem;">🔴 赤チーム（<span id="red-count">0</span>人）</div>
@@ -1660,7 +1646,6 @@
         </div>
       </div>
 
-      <!-- Matchup Alerts Area -->
       <div id="matchup-alerts-container" class="grid-2">
         <div class="alert-box" style="border-top: 3px solid #ef4444;">
           <div class="alert-title" style="color:#ef4444;">🔴 赤チームへの事前警戒アラート</div>
@@ -1679,12 +1664,10 @@
   </div>
 </div>
 
-<!-- Floating Action Button for In-Game Alert Check -->
 <button class="fab-btn" onclick="openAlertModal()">
   <span>⚠️ 試合中アラート確認</span>
 </button>
 
-<!-- Modal Overlay: Interactive Enemy Member & Role Picker -->
 <div id="alert-modal" class="modal-overlay" onclick="closeAlertModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
     <button class="modal-close" onclick="closeAlertModal(event)">&times;</button>
@@ -1695,7 +1678,6 @@
       相手チームのメンバーごとに<strong>「ポジション（GK / MF / FW）」と「使用役職」</strong>をタップしてください。兼任メンバーのメイン役職（★）や個人メタ（得意ポジ自動補助）を踏まえたピンポイント対策にリアルタイムで絞り込みます。
     </p>
 
-    <!-- Source Switcher Bar -->
     <div class="modal-source-bar">
       <button id="src-btn-red" class="modal-source-btn src-red active" onclick="setModalEnemySource('red')">🔴 赤チームを相手にする</button>
       <button id="src-btn-blue" class="modal-source-btn src-blue" onclick="setModalEnemySource('blue')">🔵 青チームを相手にする</button>
@@ -1703,9 +1685,7 @@
       <button id="src-btn-manual" class="modal-source-btn src-manual" onclick="setModalEnemySource('manual')">🛠️ 役職のみ直接クリック</button>
     </div>
 
-    <!-- SECTION A: Member-Based 2-Row Tap UI (Red / Blue / Custom) -->
     <div id="modal-member-mode-area">
-      <!-- Quick Custom Member Picker -->
       <div id="custom-member-picker-box" class="quick-member-selector" style="display:none;">
         <div class="picker-label" style="margin-bottom:6px;">
           <span>👥 相手チームのメンバーをタップして追加・解除（最大4名目安）</span>
@@ -1719,13 +1699,10 @@
         <button class="preset-btn" style="padding:3px 10px; font-size:0.74rem;" onclick="clearMemberSelections()">🔄 役職選択をリセット</button>
       </div>
 
-      <!-- Member Cards Container -->
       <div id="modal-enemy-member-cards" class="enemy-member-list"></div>
     </div>
 
-    <!-- SECTION B: Manual Role-Only Picker (Fallback / Quick Mode) -->
     <div id="modal-manual-mode-area" style="display:none;">
-      <!-- Step 1: Enemy GK Picker -->
       <div class="picker-section">
         <div class="picker-label">
           <span>🛡️ 相手GKの役職をクリック（1つ選択）</span>
@@ -1739,7 +1716,6 @@
         </div>
       </div>
 
-      <!-- Step 2: Enemy Field Roles Picker -->
       <div class="picker-section">
         <div class="picker-label">
           <span>⚔️ 相手フィールド（MF / FW）にいる役職をクリック（複数選択可）</span>
@@ -1758,7 +1734,6 @@
       </div>
     </div>
 
-    <!-- Output Area for Filtered Alerts -->
     <div class="alert-box" style="border-top: 3px solid #f59e0b;">
       <div class="alert-title" style="color:#fbbf24;">⚡ 確定した相手編成へのピンポイント警戒・攻略法</div>
       <div id="live-filtered-alerts" class="synergy-list">
@@ -1769,7 +1744,6 @@
 </div>
 
 <script>
-  // --- IFRAME & DISCORD ACTIVITY COMPATIBILITY LAYER (v21) ---
   function showToast(msg, type = 'info') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -1802,10 +1776,8 @@
       toggleCompactEmbedMode(true);
     }
 
-    // Discord Embedded App SDK lightweight postMessage handshake
     if (frameId && window.parent && window.parent !== window) {
       try {
-        // Opcode 0: HANDSHAKE
         window.parent.postMessage([0, {
           v: 1,
           encoding: 'json',
@@ -1813,9 +1785,7 @@
           frame_id: frameId
         }], '*');
 
-        // Subscribe to READY / incoming messages gracefully
         window.addEventListener('message', (event) => {
-          // Keeps channel alive without throwing errors
           if (!event.data) return;
         });
       } catch (e) {
@@ -1824,7 +1794,6 @@
     }
   }
 
-  // --- DATA DEFINITIONS ---
   const ROLE_COLORS = {
     "弓": "#0ea5e9",
     "大剣": "#f59e0b",
@@ -1878,7 +1847,6 @@
     }
   };
 
-  // Updated 剣士 stats in v21: 連携・トス = 5, 制圧・防衛干渉 = 4
   const VANGUARD_DATA = {
     "拳": {
       concept: "インファイト・爆速回転王",
@@ -1966,7 +1934,6 @@
     }
   };
 
-  // Base 21 Community Members
   const BASE_MEMBERS = [
     { name: "鈍茶(どんちゃ)", gk: "GK1", pos: ["MF"], main: "弓", sub: "雷 大剣", checked: false },
     { name: "ころ", gk: "GK1", pos: ["MF", "FW"], main: "大剣 雷 風", sub: "弓 拳 / 水(MFのみ) 剣", checked: false },
@@ -2014,18 +1981,14 @@
           });
         }
       }
-    } catch (e) {
-      // Safe fallback when third-party iframe blocks localStorage
-    }
+    } catch (e) {}
   }
 
   function saveCustomMembersToStorage() {
     try {
       const customs = MEMBERS.filter(m => m.isCustom);
       localStorage.setItem('kinetic_custom_members_v20', JSON.stringify(customs));
-    } catch (e) {
-      // Safe fallback
-    }
+    } catch (e) {}
   }
 
   function normalizeRoleInput(str) {
@@ -2094,7 +2057,6 @@
     showToast(`🗑️ 「${name}」を削除しました。`, "info");
   }
 
-  // --- TEAM SHARE & SYNC FOR DISCORD / IFRAME (v21) ---
   function copyTeamShareText() {
     const reds = MEMBERS.filter(m => memberTeams[m.name] === 'red');
     const blues = MEMBERS.filter(m => memberTeams[m.name] === 'blue');
@@ -2209,7 +2171,6 @@
     showToast(`✅ ${importedCount}名のチーム分け結果を同期しました！`, "success");
   }
 
-  // --- MODAL & INTERACTIVE ENEMY MEMBER + ROLE PICKER ---
   let modalEnemySource = 'red';
   let customEnemyNames = [];
   let memberLiveState = {};
@@ -2235,7 +2196,6 @@
 
   function suggestPositionForMemberRole(member, shortRole) {
     const name = member.name;
-
     if (name === "いちごみるく") {
       if (shortRole === "弓") return "GK";
       if (shortRole === "雷") return "FW";
@@ -2538,7 +2498,6 @@
     }).join('');
   }
 
-  // --- MANUAL MODE HANDLERS ---
   function selectEnemyGK(gkRole) {
     if (pickedEnemyGK === gkRole) {
       pickedEnemyGK = null;
@@ -2570,10 +2529,11 @@
     renderLiveFilteredAlerts();
   }
 
-  // --- UNIFIED LIVE ALERT GENERATOR ---
   function renderLiveFilteredAlerts() {
     const container = document.getElementById('live-filtered-alerts');
-    const items = [];
+    let items = [];
+    let pairItems = [];
+    let metaItems = [];
 
     let gkRole = null;
     let gkNames = [];
@@ -2592,7 +2552,7 @@
         .filter(e => Boolean(e.role));
 
       if (selectedEntries.length === 0) {
-        container.innerHTML = `<div style="font-size:0.84rem; color:var(--text-sub);">上のカードから相手メンバーが使っている役職をタップすると、メンバー特性と編成シナジーを踏まえた具体的な対策が表示されます。</div>`;
+        container.innerHTML = `<div style="font-size:0.84rem; color:var(--text-sub);">上のカードから相手メンバーが使っている役職・ポジションをクリックすると、ここに具体的な対策が表示されます。</div>`;
         return;
       }
 
@@ -2615,6 +2575,85 @@
         return fieldEntries.some(e => e.role === key);
       };
       hasAnyHydro = hasF('水FW') || hasF('水MF');
+
+      // 🔥 ペア・シナジー
+      let hasBisuGK = gkNames.some(n => n.includes("ビス"));
+      let hasKoroField = fieldEntries.some(e => e.name === "ころ");
+      if (hasBisuGK && hasKoroField) {
+          pairItems.push({type: 'pair-alert', title: "🔥【必殺ペア警戒】ビス(GK) ＋ ころ(FW/MF)", text: "ビスさんGK・ころさんフィールドの連携はコミュニティ最強クラスです！必殺級のコンボを連発してくるため、相手の爆発有無を常に考えながら戦ってください。さらにビスGKが非常に硬いため、シンプルな攻めではなく逆サイド、浮かせ、仲間との連携を狙って崩しましょう。"});
+      }
+
+      let hasHiliSword = fieldEntries.some(e => e.name === "丘丘人殺手" && e.role === "剣");
+      let hasNagaseHydro = fieldEntries.some(e => e.name === "長瀬川優紀" && e.role === "水");
+      if (hasHiliSword && hasNagaseHydro) {
+          pairItems.push({type: 'pair-alert', title: "🔥【必殺ペア警戒】丘丘人殺手(剣) ＋ 長瀬川優紀(水)", text: "両名が前に出ている時の連携力が非常に高いです！丘さんの剣士サポートから、長瀬さんの水アタックへ繋ぐラインが危険。相手の立ち位置とスキルの有無を常に把握し、連携の起点自体を潰すよう立ち回ってください。"});
+      }
+
+      let hasSuiHydro = fieldEntries.some(e => e.name === "すい" && e.role === "水");
+      if (hasKoroField && hasSuiHydro) {
+          pairItems.push({type: 'pair-alert', title: "🔥【必殺ペア警戒】ころ(FW/MF) ＋ すい(水)", text: "ころさんの攻撃に対して合わせる、すいさんの水爆発サポートが凶悪です！爆発が重なってから止めるのは至難の業なので、そもそも相手に気持ちよくコンボをさせない・起点を潰す意識を徹底しましょう。"});
+      }
+
+      let hasIchigoFist = fieldEntries.some(e => e.name === "壱語兄さん" && e.role === "拳");
+      let hasShellBow = gkNames.some(n => n.includes("shell™(饂飩)") && gkRole === "弓") || fieldEntries.some(e => e.name === "shell™(饂飩)" && e.role === "弓");
+      let hasDonchaBow = gkNames.some(n => n.includes("鈍茶(どんちゃ)") && gkRole === "弓") || fieldEntries.some(e => e.name === "鈍茶(どんちゃ)" && e.role === "弓");
+      if (hasIchigoFist && (hasShellBow || hasDonchaBow)) {
+          pairItems.push({type: 'pair-alert', title: "🔥【鉄壁ペア警戒】壱語兄さん(拳) ＋ 弓(shell™(饂飩) または 鈍茶)", text: "鉄壁の盾を誇る連携です。まともな突破が非常に難しくなるため、攻める際はなるべく相手が対応しにくい嫌な球（軌道やタイミングをずらしたシュート）を意図的に狙っていきましょう。"});
+      }
+
+      let hasYuniFistSword = fieldEntries.some(e => e.name === "ユニ" && (e.role === "拳" || e.role === "剣"));
+      let hasIchigoMilkElectro = gkNames.some(n => n.includes("いちごみるく") && gkRole === "雷") || fieldEntries.some(e => e.name === "いちごみるく" && e.role === "雷");
+      if (hasYuniFistSword && hasIchigoMilkElectro) {
+          pairItems.push({type: 'pair-alert', title: "🔥【突破ペア警戒】ユニ(拳/剣) ＋ いちごみるく(雷)", text: "非常に突破力の高い必殺連携コンボを狙ってきます！雷（クナイ）がついた球にユニの爆発を合わせ、超高速で飛ばしてくるため、コンボをさせない立ち回りと相手のCT管理を徹底して立ち回ってください。"});
+      }
+
+      // ⭐ 個人メタ
+      if (fieldEntries.some(e => e.name === "あーるぐれい" && e.role === "水" && e.pos === "FW")) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】あーるぐれい (水FW)", text: "GKの後ろに立ち、裏からの引き寄せでゴールを狙う特異な立ち回りを主軸にします。ただの止めスキルでは引き寄せで隙を狩られるため、止め方と位置取りに注意！"});
+      }
+
+      let mizuFWGroup = fieldEntries.filter(e => ["壱語兄さん", "長瀬川優紀", "ころ"].includes(e.name) && e.role === "水" && e.pos === "FW");
+      if (mizuFWGroup.length > 0) {
+          let names = mizuFWGroup.map(e=>e.name).join('・');
+          metaItems.push({type: 'meta-alert', title: `⭐【個人メタ】${names} (水FW)`, text: "ゴール前での攻めが非常に強力です！なるべくゴール端に寄らずに対応を。罠を設置していてもあえて使わず『引き寄せ＋通常』で強行突破してくる可能性があるため、引き寄せ直後の行動を警戒してください。"});
+      }
+
+      let suiHydroGroup = fieldEntries.filter(e => e.name === "すい" && e.role === "水");
+      if (suiHydroGroup.length > 0) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】すい (水)", text: "仲間との連携から得点を狙ってきます。相手の爆発CTを常に計算して立ち回る意識を。特に『引き寄せ＋設置』での浮かせをよく狙ってくるため要注意です。"});
+      }
+
+      let ichigoMilkElectroGroup = gkNames.some(n => n.includes("いちごみるく") && gkRole === "雷") || fieldEntries.some(e => e.name === "いちごみるく" && e.role === "雷");
+      if (ichigoMilkElectroGroup) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】いちごみるく (雷)", text: "止めにくい独特の爆発コンボを撃ってきます。相手の雷スキルのCT（クナイ・ワープ）を常に考えながら止めることを意識してください。"});
+      }
+
+      let yuniFistGroup = fieldEntries.filter(e => e.name === "ユニ" && e.role === "拳");
+      if (yuniFistGroup.length > 0) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】ユニ (拳)", text: "アッパー起点のコンボに警戒！その後の派生が『爆発』か『ダッシュ』か、どちらが来ても対応できる立ち回りを。無理に止めず時間を稼ぎ、仲間のカバーを待つのが得策です。"});
+      }
+
+      let mikageFistGroup = fieldEntries.filter(e => e.name === "みかげくん" && e.role === "拳");
+      if (mikageFistGroup.length > 0) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】みかげくん (拳)", text: "ユニと同様にアッパー起点のコンボと時間稼ぎの立ち回りを警戒しつつ、さらに『壁を使った爆発コンボ』を好むため、壁際での軌道予測に注意してください。"});
+      }
+
+      let claymoreMastersActive = fieldEntries.filter(e => ["ころ", "ビス"].includes(e.name) && e.role === "大剣").concat(gkNames.filter(n => (n.includes("ころ") || n.includes("ビス")) && gkRole === "大剣").map(n => ({name: n, role: "大剣"})));
+      if (claymoreMastersActive.length > 0) {
+          let names = [...new Set(claymoreMastersActive.map(e => e.name.replace(/\(.*\)/, '')))].join('・');
+          metaItems.push({type: 'meta-alert', title: `⭐【個人メタ】${names} (大剣)`, text: "最強の大剣使いです。まともなタイマンは避け、なるべくボールを外に流すこと。相手の3溜めが通ると思ったら、なるべくゴール中央付近に立って止める意識を持ってください。"});
+      }
+
+      let splaClaymoreActive = fieldEntries.filter(e => e.name === "Splatoonic" && e.role === "大剣").concat(gkNames.filter(n => n.includes("Splatoonic") && gkRole === "大剣").map(n => ({name: "Splatoonic", role: "大剣"})));
+      if (splaClaymoreActive.length > 0) {
+          metaItems.push({type: 'meta-alert', title: "⭐【個人メタ】Splatoonic (大剣)", text: "通信ラグの影響か、他の大剣使いと比べて判定範囲が広いです。相手が3溜めモーションに入ったら『基本当たる（吸い込まれる）』という前提で早めに行動してください。"});
+      }
+
+      let bowGkMastersActive = gkNames.filter(n => (n.includes("shell™(饂飩)") || n.includes("丘丘人殺手")) && gkRole === "弓");
+      if (bowGkMastersActive.length > 0) {
+          let names = bowGkMastersActive.map(n => n.replace(/\(.*\)/, '')).join('・');
+          metaItems.push({type: 'meta-alert', title: `⭐【個人メタ】${names} (弓GK)`, text: "初動の爆発に要注意！初動でゴール前（自陣）に下がらずボール付近に留まっている場合は、そのまま爆発が飛んでくる合図です。"});
+      }
     }
 
     const getHoldersText = (shortR, filterPos = null) => {
@@ -2624,30 +2663,7 @@
       return `（担当：${matched.map(m => `${m.name}[${m.pos}]`).join('・')}）`;
     };
 
-    // 1. Personal Meta High-Priority Alerts
-    if (modalEnemySource !== 'manual') {
-      const activeHydroFWPeople = fieldEntries.filter(e => e.role === '水' && e.pos === 'FW' && HYDRO_FW_MASTERS.includes(e.name));
-      if (activeHydroFWPeople.length > 0) {
-        const names = activeHydroFWPeople.map(e => e.name).join('・');
-        items.push({
-          type: 'warn',
-          title: `🚨【最重要個人メタ：${names} の水FW（オフサイド・前線圧殺）】`,
-          text: `${names} がFW水法器で出ています！ゴール前への常駐（オフサイド戦術）や、GKが止めスキルを吐いた隙への確定引き寄せ・設置罠を徹底警戒してください。\n・大剣の3溜め斬り（CT5秒）なら浮かせのない水単体コンボを正面から完封可能。\n・弓なら引き寄せ範囲外から射抜くか、引き寄せの浮きを逆利用して「投擲＋爆発」で超威力カウンターを叩き込めます。\n・相手は自陣守備が2vs3の手薄になるため、中盤でパスコースを潰してカウンターを通しましょう！`
-        });
-      }
-
-      const activeFistMasters = fieldEntries.filter(e => e.role === '拳' && FIST_MASTERS.includes(e.name));
-      if (activeFistMasters.length > 0) {
-        const names = activeFistMasters.map(e => `${e.name}[${e.pos}]`).join('・');
-        items.push({
-          type: 'special',
-          title: `🥊【個人メタ警戒：${names} の主力インファイト（拳）】`,
-          text: `コミュニティ屈指の拳使いである ${names} が拳を握っています！「ダッシュ➔即通常」の爆速CT回転からの円状爆発や壁バウンド強襲、さらにこちらの雷爆発を正面からアッパーで跳ね返す迎撃に要注意。不用意な地上インファイトは避け、空中トスや遠距離から崩しましょう。`
-        });
-      }
-    }
-
-    // 2. Combo Synergies
+    // 汎用コンボ・連携アラート
     if (hasF('風法器') && (hasF('弓') || gkRole === '弓')) {
       items.push({
         type: 'warn',
@@ -2670,7 +2686,7 @@
       });
     }
 
-    // 3. Enemy GK Counter Advice
+    // GK対策アラート
     const gkNameLabel = gkNames.length > 0 ? `（担当：${gkNames.join('・')}）` : '';
     if (gkRole === '大剣') {
       items.push({
@@ -2679,18 +2695,16 @@
         text: '地上シュートや水単体コンボは3溜め（CT5秒）で全て止められます。風や拳の強い浮かせコンボで頭上を抜くか、左右に揺さぶってスタミナと爆発後の隙を突きましょう。ゴール前正面からの3人貫通カウンター砲に注意！'
       });
     } else if (gkRole === '弓') {
-      const isBowMasterGK = gkNames.some(n => BOW_GK_MASTERS.some(bm => n.includes(bm)));
-      const bowExtra = isBowMasterGK ? '（※熟練の弓GK警戒対象メンバーです！対空狙撃と投擲＋爆発の精度が極めて高いため浮き球厳禁）' : '';
       items.push({
         type: 'good',
         title: `🛡️【相手GK：弓の崩し方】迂闊な浮き球は厳禁！地上と近距離で崩せ ${gkNameLabel}`,
-        text: `ボールを浮かせるとチャージ矢で撃ち落とされ疑似4vs3を作られます${bowExtra}。地上コンボで完結させるか、拳・剣・水の近距離戦や逆サイド展開で矢のCT（11秒）を突きましょう。「投擲＋爆発」の超反応カウンターに警戒！`
+        text: `ボールを浮かせるとチャージ矢で撃ち落とされ疑似4vs3を作られます。地上コンボで完結させるか、拳・剣・水の近距離戦や逆サイド展開で矢のCT（11秒）を突きましょう。「投擲＋爆発」の超反応カウンターに警戒！`
       });
     } else if (gkRole === '雷') {
       items.push({
         type: 'good',
         title: `🛡️【相手GK：雷の崩し方】設置クナイの逆サイドを突け ${gkNameLabel}`,
-        text: 'クナイ有効時間内は至近距離爆発すらライン上のワープで止められます。クナイが刺さっている場所から遠い逆サイドへ展開するか、クナイCT（11秒）の隙間に攻め込みましょう。初動の飛び出しにも注意！'
+        text: 'クナイ有効時間内は至近距離爆発すらライン上のワープで止められます。クナイが刺さっている場所から遠い逆サイドへ展開するか、クナイCT（11秒）の隙間に攻め込みましょう。初初動の飛び出しにも注意！'
       });
     } else if (gkRole === '風法器') {
       items.push({
@@ -2700,7 +2714,7 @@
       });
     }
 
-    // 4. Enemy Field Role Alerts
+    // フィールド役職アラート
     if (hasF('水FW')) {
       items.push({
         type: 'warn',
@@ -2772,20 +2786,21 @@
       });
     }
 
+    items = [...pairItems, ...metaItems, ...items];
+
     if (items.length === 0) {
       container.innerHTML = `<div style="font-size:0.84rem; color:var(--text-sub);">上のボタンから相手が使っている役職をクリックすると、ここに具体的な対策が表示されます。</div>`;
       return;
     }
 
     container.innerHTML = items.map(item => `
-      <div class="synergy-item ${item.type === 'combo' ? 'combo' : (item.type === 'special' ? 'special' : (item.type === 'warn' ? 'warn' : ''))}" style="white-space: pre-line;">
+      <div class="synergy-item ${item.type === 'combo' ? 'combo' : (item.type === 'special' ? 'special' : (item.type === 'warn' ? 'warn' : (item.type === 'pair-alert' ? 'pair-alert' : (item.type === 'meta-alert' ? 'meta-alert' : ''))))}" style="white-space: pre-line;">
         <strong>${item.title}</strong>
         <span>${item.text}</span>
       </div>
     `).join('');
   }
 
-  // --- TAB SWITCHING ---
   function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -2796,7 +2811,6 @@
     }
   }
 
-  // --- TAB 2: PARTY SIMULATOR LOGIC ---
   let currentMatchFormat = '4v4';
 
   const PRESETS_4V4 = [
@@ -2855,10 +2869,8 @@
     btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
 
     document.getElementById('slot-gk').value = p.gk;
-    
     document.getElementById('slot-field1').value = p.f1.r;
     document.getElementById('pos-field1').value = p.f1.p;
-    
     document.getElementById('slot-field2').value = p.f2.r;
     document.getElementById('pos-field2').value = p.f2.p;
     
@@ -3090,7 +3102,6 @@
     `).join('');
   }
 
-  // --- TAB 1: RADAR CHART & ROLE COMPARISON ---
   let currentRoleMode = 'vanguard';
   let selectedRoles = ['拳', '弓', '大剣'];
 
@@ -3245,7 +3256,6 @@
     }).join('');
   }
 
-  // --- TAB 4 & 5: MEMBERS & RED-BLUE TEAM MAKER & ALERTS ---
   let memberTeams = {};
   let currentChaosAssignments = {};
 
@@ -3350,7 +3360,6 @@
       let redHasGK = false;
       let blueHasGK = false;
 
-      // Assign GK1
       gk1s.forEach(m => {
         if (!redHasGK) {
           memberTeams[m.name] = 'red';
@@ -3371,7 +3380,6 @@
         }
       });
 
-      // Assign GK2 if needed
       gk2s.forEach(m => {
         if (!redHasGK) {
           memberTeams[m.name] = 'red';
@@ -3400,7 +3408,6 @@
         }
       });
 
-      // Distribute others prioritizing MF/FW balance
       others.forEach(m => {
         let redMFCount = MEMBERS.filter(x => memberTeams[x.name] === 'red' && x.pos.includes("MF")).length;
         let blueMFCount = MEMBERS.filter(x => memberTeams[x.name] === 'blue' && x.pos.includes("MF")).length;
@@ -3548,41 +3555,109 @@
 
     const generateAlerts = (myTeam, myRoles, enemyTeam, enemyRoles) => {
       const alerts = [];
+      const getRoles = (m) => getExpectedRoles(m);
+      const isRole = (m, r) => getRoles(m).some(role => role.includes(r));
+      const isPos = (m, p) => {
+          if (currentChaosAssignments[m.name]) return currentChaosAssignments[m.name].startsWith(p);
+          if (p === 'GK') return m.gk === 'GK1' || m.gk === 'GK2';
+          return m.pos.includes(p);
+      };
+
+      // 🔥 ペア・シナジー
+      let hasBisuGK = enemyTeam.some(m => m.name === "ビス" && isPos(m, 'GK'));
+      let hasKoroField = enemyTeam.some(m => m.name === "ころ" && (isPos(m, 'FW') || isPos(m, 'MF')));
+      if (hasBisuGK && hasKoroField) {
+          alerts.push(`<div class="synergy-item pair-alert" style="margin-bottom:8px; padding:8px;"><strong>🔥【必殺ペア警戒】ビス(GK) ＋ ころ(フィールド)</strong><br>ビスさんGK・ころさんフィールドの連携はコミュニティ最強クラスです！必殺級のコンボを連発してくるため、相手の爆発有無を常に考えながら戦ってください。さらにビスGKが非常に硬いため、シンプルな攻めではなく逆サイド、浮かせ、仲間との連携を狙って崩しましょう。</div>`);
+      }
+
+      let hasHiliSword = enemyTeam.some(m => m.name === "丘丘人殺手" && (isPos(m, 'FW') || isPos(m, 'MF')) && isRole(m, '剣'));
+      let hasNagaseHydro = enemyTeam.some(m => m.name === "長瀬川優紀" && (isPos(m, 'FW') || isPos(m, 'MF')) && isRole(m, '水'));
+      if (hasHiliSword && hasNagaseHydro) {
+          alerts.push(`<div class="synergy-item pair-alert" style="margin-bottom:8px; padding:8px;"><strong>🔥【必殺ペア警戒】丘丘人殺手(剣) ＋ 長瀬川優紀(水)</strong><br>両名が前に出ている時の連携力が非常に高いです！丘さんの剣士サポートから、長瀬さんの水アタックへ繋ぐラインが危険。相手の立ち位置とスキルの有無を常に把握し、連携の起点自体を潰すよう立ち回ってください。</div>`);
+      }
+
+      let hasSuiHydro = enemyTeam.some(m => m.name === "すい" && isRole(m, '水'));
+      if (hasKoroField && hasSuiHydro) {
+          alerts.push(`<div class="synergy-item pair-alert" style="margin-bottom:8px; padding:8px;"><strong>🔥【必殺ペア警戒】ころ(フィールド) ＋ すい(水)</strong><br>ころさんの攻撃に対して合わせる、すいさんの水爆発サポートが凶悪です！爆発が重なってから止めるのは至難の業なので、そもそも相手に気持ちよくコンボをさせない・起点を潰す意識を徹底しましょう。</div>`);
+      }
+
+      let hasIchigoFist = enemyTeam.some(m => m.name === "壱語兄さん" && isRole(m, '拳'));
+      let hasShellBow = enemyTeam.some(m => m.name === "shell™(饂飩)" && isRole(m, '弓'));
+      let hasDonchaBow = enemyTeam.some(m => m.name === "鈍茶(どんちゃ)" && isRole(m, '弓'));
+      if (hasIchigoFist && (hasShellBow || hasDonchaBow)) {
+          alerts.push(`<div class="synergy-item pair-alert" style="margin-bottom:8px; padding:8px;"><strong>🔥【鉄壁ペア警戒】壱語兄さん(拳) ＋ 弓(shell™(饂飩) または 鈍茶)</strong><br>鉄壁の盾を誇る連携です。まともな突破が非常に難しくなるため、攻める際はなるべく相手が対応しにくい嫌な球（軌道やタイミングをずらしたシュート）を意図的に狙っていきましょう。</div>`);
+      }
+
+      let hasYuniFistSword = enemyTeam.some(m => m.name === "ユニ" && (isRole(m, '拳') || isRole(m, '剣')));
+      let hasIchigoMilkElectro = enemyTeam.some(m => m.name === "いちごみるく" && isRole(m, '雷'));
+      if (hasYuniFistSword && hasIchigoMilkElectro) {
+          alerts.push(`<div class="synergy-item pair-alert" style="margin-bottom:8px; padding:8px;"><strong>🔥【突破ペア警戒】ユニ(拳/剣) ＋ いちごみるく(雷)</strong><br>非常に突破力の高い必殺連携コンボを狙ってきます！雷（クナイ）がついた球にユニの爆発を合わせ、超高速で飛ばしてくるため、コンボをさせない立ち回りと相手のCT管理を徹底して立ち回ってください。</div>`);
+      }
+
+      // ⭐ 個人メタ
+      if (enemyTeam.some(m => m.name === "あーるぐれい" && isRole(m, '水') && isPos(m, 'FW'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】あーるぐれい (想定: 水FW)</strong><br>GKの後ろに立ち、裏からの引き寄せでゴールを狙う特異な立ち回りを主軸にします。ただの止めスキルでは引き寄せで隙を狩られるため、止め方と位置取りに注意！</div>`);
+      }
+
+      let mizuFWGroup = enemyTeam.filter(m => ["壱語兄さん", "長瀬川優紀", "ころ"].includes(m.name) && isRole(m, '水') && isPos(m, 'FW'));
+      if (mizuFWGroup.length > 0) {
+          let names = mizuFWGroup.map(e=>e.name).join('・');
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】${names} (想定: 水FW)</strong><br>ゴール前での攻めが非常に強力です！なるべくゴール端に寄らずに対応を。罠を設置していてもあえて使わず『引き寄せ＋通常』で強行突破してくる可能性があるため、引き寄せ直後の行動を警戒してください。</div>`);
+      }
+
+      if (enemyTeam.some(m => m.name === "すい" && isRole(m, '水'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】すい (想定: 水)</strong><br>仲間との連携から得点を狙ってきます。相手の爆発CTを常に計算して立ち回る意識を。特に『引き寄せ＋設置』での浮かせをよく狙ってくるため要注意です。</div>`);
+      }
+
+      if (enemyTeam.some(m => m.name === "いちごみるく" && isRole(m, '雷'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】いちごみるく (想定: 雷)</strong><br>止めにくい独特の爆発コンボを撃ってきます。相手の雷スキルのCT（クナイ・ワープ）を常に考えながら止めることを意識してください。</div>`);
+      }
+
+      if (enemyTeam.some(m => m.name === "ユニ" && isRole(m, '拳'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】ユニ (想定: 拳)</strong><br>アッパー起点のコンボに警戒！その後の派生が『爆発』か『ダッシュ』か、どちらが来ても対応できる立ち回りを。無理に止めず時間を稼ぎ、仲間のカバーを待つのが得策です。</div>`);
+      }
+
+      if (enemyTeam.some(m => m.name === "みかげくん" && isRole(m, '拳'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】みかげくん (想定: 拳)</strong><br>ユニと同様にアッパー起点のコンボと時間稼ぎの立ち回りを警戒しつつ、さらに『壁を使った爆発コンボ』を好むため、壁際での軌道予測に注意してください。</div>`);
+      }
+
+      let claymoreMasters = enemyTeam.filter(m => ["ころ", "ビス"].includes(m.name) && isRole(m, '大剣'));
+      if (claymoreMasters.length > 0) {
+          let names = claymoreMasters.map(e=>e.name).join('・');
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】${names} (想定: 大剣)</strong><br>最強の大剣使いです。まともなタイマンは避け、なるべくボールを外に流すこと。相手の3溜めが通ると思ったら、なるべくゴール中央付近に立って止める意識を持ってください。</div>`);
+      }
+
+      if (enemyTeam.some(m => m.name === "Splatoonic" && isRole(m, '大剣'))) {
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】Splatoonic (想定: 大剣)</strong><br>通信ラグの影響か、他の大剣使いと比べて判定範囲が広いです。相手が3溜めモーションに入ったら『基本当たる（吸い込まれる）』という前提で早めに行動してください。</div>`);
+      }
+
+      let bowGkMasters = enemyTeam.filter(m => ["shell™(饂飩)", "丘丘人殺手"].includes(m.name) && isRole(m, '弓') && isPos(m, 'GK'));
+      if (bowGkMasters.length > 0) {
+          let names = bowGkMasters.map(e=>e.name).join('・');
+          alerts.push(`<div class="synergy-item meta-alert" style="margin-bottom:8px; padding:8px;"><strong>⭐【個人メタ】${names} (想定: 弓GK)</strong><br>初初動の爆発に要注意！初動でゴール前（自陣）に下がらずボール付近に留まっている場合は、そのまま爆発が飛んでくる合図です。</div>`);
+      }
+
+      // --- 汎用アラート ---
       const hasEnemy = (r) => enemyRoles.some(er => er.includes(r));
       const countEnemy = (r) => enemyRoles.filter(er => er.includes(r)).length;
       const hasMe = (r) => myRoles.some(mr => mr.includes(r));
-      
-      const enemiesWithHydroFW = enemyTeam.filter(m => HYDRO_FW_MASTERS.includes(m.name));
-      
-      if (enemiesWithHydroFW.length > 0) {
-        const names = enemiesWithHydroFW.map(m => m.name).join('、');
-        alerts.push(`<div class="synergy-item warn" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対【水FW(オフサイド)】警戒アラート</strong>相手の <strong>${names}</strong> は強烈な水FW（前線圧殺・オフサイド）を仕掛けてくる可能性が極めて高いです。こちらのGKは大剣をピックして3溜めで完封するか、弓で引き寄せ範囲外から迎撃する準備を！</div>`);
-      } else if (hasEnemy("水") || hasEnemy("水(MF)")) {
-        alerts.push(`<div class="synergy-item warn" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「水（MFサポート・引き寄せ）」警戒アラート</strong>相手の引き寄せカバーや設置罠に注意。GKは不用意にスキルを吐かないよう警戒してください。</div>`);
-      }
-      
-      const enemiesWithFist = enemyTeam.filter(m => FIST_MASTERS.includes(m.name));
-      if (enemiesWithFist.length > 0) {
-        const names = enemiesWithFist.map(m => m.name).join('、');
-        alerts.push(`<div class="synergy-item special" style="margin-bottom:8px; padding:8px;"><strong>🥊 対【インファイト】警戒アラート</strong>相手の <strong>${names}</strong> は強力なインファイター（拳）です。爆速回転とアッパーの押し返し防衛に警戒し、不用意に地上戦を挑まず空中のトスや遠距離から崩しましょう。</div>`);
-      }
 
-      const enemiesWithBowGK = enemyTeam.filter(m => BOW_GK_MASTERS.includes(m.name));
-      if (enemiesWithBowGK.length > 0) {
-        alerts.push(`<div class="synergy-item combo" style="margin-bottom:8px; padding:8px;"><strong>🎯 対【弓GK】警戒アラート</strong>相手は弓GKを繰り出してくる可能性が高いです。空中へのトスは常にチャージ矢で撃ち落とされる危険があるため、地上戦メインで組み立てるか、雷のワープシュートで死角を突きましよう。</div>`);
+      if (hasEnemy("水") || hasEnemy("水(MF)")) {
+          alerts.push(`<div class="synergy-item warn" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「水（MFサポート・引き寄せ）」警戒アラート</strong>相手の引き寄せカバーや設置罠に注意。GKは不用意にスキルを吐かないよう警戒してください。</div>`);
       }
 
       if (countEnemy("雷") >= 2) {
-        alerts.push(`<div class="synergy-item special" style="margin-bottom:8px; padding:8px;"><strong>🚨 対「ダブル雷」警戒アラート</strong>相手のクナイ色判別が難しくなります。空中のクナイには絶対に近づかず、ワープ奇襲を常に警戒してください。</div>`);
+          alerts.push(`<div class="synergy-item special" style="margin-bottom:8px; padding:8px;"><strong>🚨 対「ダブル雷」警戒アラート</strong>相手のクナイ色判別が難しくなります。空中のクナイには絶対に近づかず、ワープ奇襲を常に警戒してください。</div>`);
       }
+      const enemiesWithBowGK = enemyTeam.filter(m => BOW_GK_MASTERS.includes(m.name) && isPos(m, 'GK'));
       if (hasEnemy("風") && hasEnemy("弓") && enemiesWithBowGK.length === 0) {
-        alerts.push(`<div class="synergy-item combo" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「風＋弓」連携アラート</strong>相手の超高空レーザー（風トス➔弓チャージ矢）に警戒！大剣GKは届かないため、前衛が風にプレスをかけてトスを阻止してください。</div>`);
+          alerts.push(`<div class="synergy-item combo" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「風＋弓」連携アラート</strong>相手の超高空レーザー（風トス➔弓チャージ矢）に警戒！大剣GKは届かないため、前衛が風にプレスをかけてトスを阻止してください。</div>`);
       }
       if (hasEnemy("大剣") && hasMe("水")) {
-        alerts.push(`<div class="synergy-item special" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「大剣GK」× 水法器の相性注意</strong>相手が大剣GKを出してきた場合、こちらの水単体コンボ（浮かせなし）は3溜め斬り（CT5秒）で正面から完封されやすいです。風・拳の浮かせ連携を絡めて頭上を狙うか、MFサポートや別役職で崩しましょう！</div>`);
+          alerts.push(`<div class="synergy-item special" style="margin-bottom:8px; padding:8px;"><strong>⚠️ 対「大剣GK」× 水法器の相性注意</strong>相手が大剣GKを出してきた場合、こちらの水単体コンボ（浮かせなし）は3溜め斬り（CT5秒）で正面から完封されやすいです。風・拳の浮かせ連携を絡めて頭上を狙うか、MFサポートや別役職で崩しましょう！</div>`);
       }
       if (hasEnemy("水") && hasMe("弓")) {
-        alerts.push(`<div class="synergy-item good" style="margin-bottom:8px; padding:8px; border-left:4px solid #10b981; background:rgba(16,185,129,0.12);"><strong>💡 水カウンターアドバイス</strong>こちらの「弓」で、相手の引き寄せの浮きを逆利用した王道コンボ（投擲＋爆発）カウンターが狙えます！引き寄せ範囲外から高威力球を打ち込みましょう。</div>`);
+          alerts.push(`<div class="synergy-item good" style="margin-bottom:8px; padding:8px; border-left:4px solid #10b981; background:rgba(16,185,129,0.12);"><strong>💡 水カウンターアドバイス</strong>こちらの「弓」で、相手の引き寄せの浮きを逆利用した王道コンボ（投擲＋爆発）カウンターが狙えます！引き寄せ範囲外から高威力球を打ち込みましょう。</div>`);
       }
       
       if (alerts.length === 0) {
@@ -3595,7 +3670,6 @@
     blueAlertsDiv.innerHTML = generateAlerts(blues, blueRoles, reds, redRoles);
   }
 
-  // Initialize on load
   window.addEventListener('DOMContentLoaded', () => {
     initDiscordAndIframeSupport();
     loadCustomMembersFromStorage();
