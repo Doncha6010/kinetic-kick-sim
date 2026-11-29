@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v22</title>
+  <title>キネティックキック 戦術・編成シミュレーター v24</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -1188,7 +1188,7 @@
     <h1>⚽ キネティックキック 戦術・編成シミュレーター</h1>
     <button class="preset-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleCompactEmbedMode()" title="Discordアクティビティやiframe小窓用の省スペース表示を切り替えます">🖥️ 小窓/スリム表示切替</button>
   </div>
-  <p>iframe・Discord対応 / 特定ペア連携＆個人メタ完全対応版 (v22)</p>
+  <p>v24｜戦術ボード・実戦統計・GK戦術更新（個人メタはv22維持）</p>
 </header>
 
 <div class="container">
@@ -1199,7 +1199,8 @@
     <button class="tab-btn" onclick="switchTab('tab-matchup', this)">③ GK相性＆実戦のコツ</button>
     <button class="tab-btn" onclick="switchTab('tab-members', this)">④ ランダム振り分け</button>
     <button class="tab-btn" onclick="switchTab('tab-draft', this)">⑤ アラート＆戦術ボード</button>
-    <a class="tab-btn" href="./tactical-board.html" style="text-decoration:none;text-align:center;">⑥ 配置・戦術ボード（試作）</a>
+    <a class="tab-btn" href="./tactical-board.html" style="text-decoration:none;text-align:center;">⑥ 配置・戦術ボード</a>
+    <a class="tab-btn" href="./stats.html" style="text-decoration:none;text-align:center;">⑦ 実戦統計</a>
   </div>
 
   <!-- TAB 1: ROLE PARAMETERS & COMBOS -->
@@ -1442,7 +1443,7 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-title">
-          <span>📊 チーム総合戦力パラメーター（自由枠・重み付け反映）</span>
+          <span>📊 チーム総合戦力パラメーター（旧暫定指標・勝率ではない）</span>
           <span id="party-mode-badge" class="badge" style="background:rgba(56,189,248,0.2); color:var(--accent);">4vs4 基準</span>
         </div>
         <div id="party-bars"></div>
@@ -1453,54 +1454,26 @@
         <div id="party-synergies" class="synergy-list"></div>
       </div>
     </div>
+    <div class="card">
+      <div class="card-title">敵味方編成比較（定性・暫定）</div>
+      <p style="font-size:.8rem;color:var(--text-sub)">上の味方編成に対し、相手の役職とポジションを選択してください。個人メタは利用しません。</p>
+      <div id="opponent-slots" class="party-grid"></div>
+      <div id="opponent-analysis" class="synergy-list" style="margin-top:12px"></div>
+      <button class="preset-btn" id="open-formation-board">敵味方編成を戦術ボードへ転送</button>
+    </div>
   </div>
 
   <!-- TAB 3: GK MATCHUP & TIPS -->
   <div id="tab-matchup" class="tab-content">
     <div class="card">
-      <div class="card-title">🛡️ GK 4役職の相性マトリクス＆コンセプト</div>
+      <div class="card-title">🛡️ GK 4役職の状況別評価（定性評価）</div>
       <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>GK役職</th>
-              <th>一言コンセプト</th>
-              <th>⭕ 有利な相手</th>
-              <th>❌ 不利な相手</th>
-              <th>⚖️ 五分（普通）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong style="color:var(--c-bow)">弓 GK</strong></td>
-              <td>遠距離サポート・妨害</td>
-              <td>雷、風法器</td>
-              <td>水法器、片手剣、拳</td>
-              <td>大剣、弓</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--c-claymore)">大剣 GK</strong></td>
-              <td>粘り・高威圧</td>
-              <td>水法器、片手剣</td>
-              <td>雷、風法器、大剣</td>
-              <td>弓、拳</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--c-electro)">雷 GK</strong></td>
-              <td>初動奪取・高機動カバー</td>
-              <td>大剣、雷</td>
-              <td>弓、水法器、風法器</td>
-              <td>片手剣、拳</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--c-anemo)">風法器 GK</strong></td>
-              <td>爆発カウンター・連携</td>
-              <td>大剣、拳、水法器</td>
-              <td>片手剣、弓、風法器</td>
-              <td>雷</td>
-            </tr>
-          </tbody>
-        </table>
+        <table><thead><tr><th>GK</th><th>得意な状況</th><th>弱点・条件</th><th>味方との関係</th></tr></thead><tbody>
+<tr><td>弓</td><td>前線維持・遠隔干渉・高空連携への対応</td><td>命中難度、CT11秒、連続攻撃</td><td>前線維持・回収への依存が大きい</td></tr>
+<tr><td>大剣</td><td>単騎対面拒否・短CT・自己完結</td><td>複数人による高空連携</td><td>空中カバーを受けると補完しやすい</td></tr>
+<tr><td>雷</td><td>対応の幅・手数・直線的な反撃</td><td>クナイの命中・射程、止め後の追撃</td><td>止めた後の回収や追撃を支援</td></tr>
+<tr><td>風法器</td><td>爆発が使える時の対空・前出し・連携</td><td>爆発CT中の高空対応、継戦</td><td>味方の前線参加を支えやすい</td></tr>
+</tbody></table><p style="font-size:.8rem;color:var(--text-sub)">実戦知識からの定性評価。従来の5軸数値は暫定の旧指標であり、勝率・実測値ではありません。</p>
       </div>
     </div>
 
@@ -1819,32 +1792,32 @@
 
   const GK_DATA = {
     "弓": {
-      concept: "遠距離サポート・妨害",
+      concept: "前線維持・遠隔妨害",
       stats: [5, 3, 2, 5, 5],
-      shortDesc: "対空最強＆4vs3形成。投擲＋爆発の緊急セーブと、味方の浮かせを射抜くチャージ矢が凶悪。",
-      pros: "対空中戦において最強。矢で疑似4vs3を作れる。爆発で中間風コンボ以外を防御可能。矢がCT中でも「投擲＋爆発」で超反応セーブ＆カウンターが可能。味方の浮かせにチャージ矢を合わせればGK位置から直接得点できる。",
-      cons: "予想外の爆発や逆サイドへの崩し、連続攻撃によるCT切れに弱い。矢を外すと一気にピンチになる。投擲のタイミングミスで利敵になりやすい。"
+      shortDesc: "味方が前線を維持すると遠隔妨害と追撃が強力。単騎の連続防衛は苦手。",
+      pros: "大剣3溜めのクリア球を中盤で落とす、雷のクナイ前に軌道を変える、味方が届かない最後の一押しなど、前線を遠距離から維持する。高空連携にも対応しやすい。",
+      cons: "チャージ矢は長い溜めとCT11秒、命中難度が課題。重い単発や連続攻撃に押し込まれると手数が足りず、味方の回収・前線維持に依存する。"
     },
     "大剣": {
-      concept: "粘り・高威圧",
+      concept: "単騎対応・対面拒否",
       stats: [3, 5, 5, 2, 5],
-      shortDesc: "地上絶対阻止。3溜めの判定で多少の浮き球も処理し、ゴール前からフルコート貫通砲を放つ。",
-      pros: "対地上戦最強。大抵の行動は3溜め（CT5秒）で阻止可能で、判定の広さにより中程度の浮き球も叩き落とせる。ゴール前で3人に囲まれても「止め＋3溜め＋通常」で全員貫通して敵ゴールを脅かす圧倒的カウンター力を持つ。",
-      cons: "超高空のコンボ、スタミナ切れ、爆発ダッシュ後の隙に脆い。溜め中は動けないため軌道予測が必須。"
+      shortDesc: "低CTと3溜めの威圧で単騎対面を拒否。複数人の高空連携には弱い。",
+      pros: "3溜めの広い判定と短いCTで単発・中程度の浮き球を処理しやすい。相手に対面を避けさせる威圧が強く、爆発で逆側へ展開して自ら3溜めで追撃する自己完結性も高い。",
+      cons: "風＋弓爆発、雷＋弓爆発など複数人の高空連携には届きにくい。風爆発への対応は距離・軌道次第。軌道予測、反応、経験に左右される。"
     },
     "雷": {
-      concept: "初動奪取・高機動カバー",
+      concept: "多択対応・カウンター",
       stats: [3, 3, 4, 3, 4],
-      shortDesc: "初動最強。設置クナイによる広域カバーと、ゴールライン上のワープブロックが光る。",
-      pros: "初動最強のGK。クナイを刺しておけばワープ有効時間内なら大半の球に対応でき、至近距離の相手爆発すらゴールライン上のクナイワープで受け止められる。前線参加とゴール復帰を両立しやすい。ゴール前で様々な択を用いてキーパーとタイマンできるテクニカルな役職。",
-      cons: "クナイを外すと防御力が激減する。止めスキルは球を停止させるだけなので通常・爆発・クナイの追撃が必須。逆サイド展開に弱い。"
+      shortDesc: "対応の選択肢と手数が多い。クナイの命中難度と追撃への対応が課題。",
+      pros: "クナイ設置・ワープ・通常・爆発で幅広く対応できる。設置クナイで相手の行動を制限し、上方向へのクナイから空中球も処理できる。爆発による直線的な反撃も強い。",
+      cons: "クナイは命中が難しく射程にも制限がある。ワープの止めだけでは追撃に弱く、味方の回収や次の手段が重要。理論上の多択と実際の成功率は別。"
     },
     "風法器": {
-      concept: "爆発カウンター・連携",
+      concept: "安定した前出し・連携",
       stats: [4, 4, 2, 4, 4],
-      shortDesc: "連携最強。広範囲の押し出しサポートと、相手の必殺コンボを無に帰す爆発カウンター。",
-      pros: "連携最強のGK。相手のコンボに爆発を合わせればセーブと同時にカウンターへ移行可能。押し出しの範囲が広く、自陣を守りつつ前線を支援できる。",
-      cons: "爆発への依存度が高く、止めCT（10秒）が長いため猛攻に弱い。爆発の有効距離が中間ラインまでのため単体では直接得点しにくい。押し出しのオウンゴールに注意。"
+      shortDesc: "爆発使用可能時の対空と前線への返球が安定。CT中は守備が薄くなる。",
+      pros: "選択肢は雷より少ないが、各連携でボールを前線へ返しやすい。対空は主に爆発で対応し、狙いの難しい遠隔技より安定しやすい。味方は後方を任せて前に出やすく、連携の起点にも受け手にもなれる。",
+      cons: "爆発を使用した後は高空対応が難しく、継戦能力が低い。止めだけでは相手の追撃に弱い。爆発の残り時間に応じた味方のカバーが必要。"
     }
   };
 
@@ -3683,5 +3656,23 @@
   });
 </script>
 
+<script>(function(){
+const $=id=>document.getElementById(id),roles=["弓","大剣","雷","風法器","拳","剣士","水法器"],gks=roles.slice(0,4);
+let opponents=[{role:"大剣",pos:"GK"},{role:"大剣",pos:"MF"},{role:"雷",pos:"MF"},{role:"拳",pos:"MF"}];
+function diagnosis(own,opp){const out=[],has=(t,r)=>t.some(p=>p.role===r),gk=own[0].role,og=opp[0].role,clay=opp.filter(p=>p.role==="大剣").length;const say=(title,desc)=>out.push({title,desc});
+if(clay>=2)say("ダブル大剣への注意","地上での単発対面・中盤回収が厳しくなる可能性。孤立した選手で対面を続けず、複数人の連携と回収役を検討。");
+if(gk==="大剣"&&has(opp,"弓")&&(has(opp,"風法器")||has(opp,"雷")))say("大剣GKの高空連携対策","相手の風＋弓または雷＋弓の高空連携に注意。味方に遠隔・対空カバー役を確保する。");
+if(gk==="弓")say("弓GKの前線維持条件",own.some(p=>p.pos==="MF"&&p.role==="大剣")?"MF大剣による中盤遮断が弓GKの負担を軽減しうる。":"前線回収と連続攻撃への対応が重要。MFの回収役を確認。");
+if(gk==="雷")say("雷GKの回収・追撃","クナイや止め後のボールに味方が追撃できる配置を確認。");
+if(gk==="風法器")say("風GKのCT管理","爆発が使える時は高空対応と前出しが安定しやすい。使用後の空白を味方で埋める。");
+if(og==="大剣"&&has(own,"弓")&&(has(own,"風法器")||has(own,"雷")))say("相手大剣GKへの高空連携","風＋弓・雷＋弓の連携が成立する候補。CT、位置、味方と相手の迎撃次第で成功は変わる。");
+if(own.filter(p=>p.pos==="MF").length>=2)say("複数MF","中盤を厚くする構成。前線への接続・フィニッシュ役は別途確認。");
+if(!out.length)say("編成の確認","特定の相性ルールに該当しません。役職性能や連携を個別に確認してください。");return out;}
+function ownTeam(n){return [{role:$("slot-gk").value,pos:"GK"},...Array.from({length:n-1},(_,i)=>({role:$("slot-field"+(i+1)).value,pos:$("pos-field"+(i+1)).value}))];}
+function nPlayers(){return currentMatchFormat==="4v4"?4:3;}
+function render(){const n=nPlayers(),own=ownTeam(n),opp=opponents.slice(0,n),out=$("opponent-analysis");out.replaceChildren();for(const [team,a,b] of [["味方",own,opp],["相手",opp,own]]){for(const d of diagnosis(a,b)){const box=document.createElement("div");box.className="synergy-item";const title=document.createElement("strong"),desc=document.createElement("span");title.textContent=team+"｜"+d.title;desc.textContent=d.desc;box.append(title,desc);out.append(box);}}}
+function controls(){const n=nPlayers(),box=$("opponent-slots");box.replaceChildren();for(let i=0;i<n;i++){const p=opponents[i],wrap=document.createElement("div");wrap.className="slot-box";const label=document.createElement("label");label.textContent="相手 "+(i+1);const role=document.createElement("select");role.className="slot-select";role.setAttribute("aria-label","相手"+(i+1)+"役職");for(const v of i===0?gks:roles){const o=document.createElement("option");o.value=v;o.textContent=v;role.append(o);}role.value=p.role;role.onchange=()=>{p.role=role.value;render();};wrap.append(label,role);if(i){const pos=document.createElement("select");pos.className="pos-select";pos.setAttribute("aria-label","相手"+(i+1)+"ポジション");for(const v of ["MF","FW"]){const o=document.createElement("option");o.value=v;o.textContent=v;pos.append(o);}pos.value=p.pos;pos.onchange=()=>{p.pos=pos.value;render();};wrap.append(pos);}else{const span=document.createElement("span");span.textContent=" GK";wrap.append(span);}box.append(wrap);}render();}
+document.addEventListener("DOMContentLoaded",()=>{controls();const prev=window.updatePartySim;window.updatePartySim=function(){const ret=prev.apply(this,arguments);if($("opponent-slots").children.length!==nPlayers())controls();else render();return ret;};$("open-formation-board").onclick=()=>{const n=nPlayers(),q=new URLSearchParams({formation:JSON.stringify({n,red:opponents.slice(0,n),blue:ownTeam(n)})});location.href="./tactical-board.html?"+q.toString();};});
+})();</script>
 </body>
 </html>
