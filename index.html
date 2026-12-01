@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v25.1</title>
+  <title>キネティックキック 戦術・編成シミュレーター v26</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -1206,6 +1206,37 @@
     .gk25-defs dt{font-weight:bold;color:var(--text-main)}.gk25-defs dd{color:var(--text-sub);margin:0 0 6px}
     @media(max-width:720px){.gk25-grid,.gk25-scenarios,.gk25-defs{grid-template-columns:1fr}.gk25-card{padding:12px}.gk25-table th,.gk25-table td{padding:8px 4px}}
     @media(max-width:440px){.gk25-table{font-size:.83rem}.gk25-table th,.gk25-table td{padding:8px 2px}.gk25-table th:first-child{width:34%;overflow-wrap:anywhere}.gk25-table thead th{font-size:.88rem}.gk25-value{font-size:1rem}.gk25-card{padding:9px}.gk25-table .bar-bg{height:7px}.gk25-note{font-size:.8rem}}
+    /* v26 GK growth guide: existing card and preset button design */
+    .growth-guide{line-height:1.65;min-width:0}
+    .growth-guide h2{font-size:1.12rem;margin:0}
+    .growth-guide h3,.growth-guide h4{margin:0}
+    .growth-kicker,.growth-note{color:var(--text-sub);font-size:.85rem}
+    .growth-lead{font-size:1rem;margin:0 0 16px}
+    .growth-guide .growth-heading{font-size:1rem;font-weight:750;margin:18px 0 9px}
+    .growth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .growth-item{background:var(--bg-dark);border:1px solid var(--border);border-radius:9px;padding:12px;min-width:0}
+    .growth-item h4{font-size:.97rem;color:var(--text-main);margin:0 0 5px}
+    .growth-item p,.growth-role p,.growth-more p{font-size:.94rem;line-height:1.65;margin:0;overflow-wrap:anywhere}
+    .growth-role-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+    .growth-choice.preset-btn{font-size:1rem;min-height:60px;white-space:normal;line-height:1.4;padding:10px 5px;color:var(--text-main)}
+    .growth-choice span{display:block;font-size:.78rem;color:var(--text-sub);margin-top:4px}
+    .growth-choice.active{border-color:var(--growth-color);color:var(--growth-color);background:#182a40;box-shadow:inset 0 -3px var(--growth-color)}
+    .growth-choice:focus-visible,.growth-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .growth-role{border-top:3px solid var(--growth-color);padding:16px;margin:0 0 12px}
+    .growth-role-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+    .growth-role-title h3{font-size:1.25rem;color:var(--growth-color)}
+    .growth-role-title span{color:var(--text-sub);font-size:.85rem}
+    .growth-role .growth-tag{font-size:1.05rem;font-weight:700;margin:5px 0;color:var(--text-main)}
+    .growth-role .growth-ct{font-size:.85rem;color:var(--text-sub);margin:10px 0}
+    .growth-role .growth-item{background:var(--bg-card)}
+    .growth-risk,.growth-review{border-left:3px solid var(--gold,#f59e0b);padding:9px 12px;background:var(--bg-card);border-radius:6px;margin:12px 0}
+    .growth-review{border-left-color:var(--growth-color)}
+    .growth-risk p,.growth-review p{margin-top:4px}
+    .growth-more{border-top:1px solid var(--border);margin:12px 0;padding:4px 0}
+    .growth-more summary{cursor:pointer;font-size:.95rem;font-weight:700;color:var(--accent);padding:12px 3px;min-height:44px}
+    .growth-more .growth-item{margin:8px 0}
+    @media(max-width:720px){.growth-grid{grid-template-columns:1fr}.growth-role-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.growth-role{padding:12px}}
+    @media(max-width:400px){.growth-guide{padding:12px}.growth-item{padding:10px}.growth-role{padding:10px}.growth-choice.preset-btn{font-size:.95rem}}
   </style>
 </head>
 <body>
@@ -1217,7 +1248,7 @@
     <h1>⚽ キネティックキック 戦術・編成シミュレーター</h1>
     <button class="preset-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleCompactEmbedMode()" title="Discordアクティビティやiframe小窓用の省スペース表示を切り替えます">🖥️ 小窓/スリム表示切替</button>
   </div>
-  <p>v25.1｜GK比較画面のUI改善（コミュニティ制作ツール）</p>
+  <p>v26｜GK攻略・上達ガイド（コミュニティ制作ツール）</p>
 </header>
 
 <div class="container">
@@ -1225,7 +1256,7 @@
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('tab-roles', this)">① 役職別パラメーター</button>
     <button class="tab-btn" onclick="switchTab('tab-party', this)">② 編成シミュレーター</button>
-    <button class="tab-btn" onclick="switchTab('tab-matchup', this)">③ GK相性＆実戦のコツ</button>
+    <button id="nav-gk-guide" class="tab-btn" onclick="switchTab('tab-matchup', this)">③ GK攻略・上達ガイド</button>
     <button class="tab-btn" onclick="switchTab('tab-members', this)">④ ランダム振り分け</button>
     <button class="tab-btn" onclick="switchTab('tab-draft', this)">⑤ アラート＆戦術ボード</button>
     <a class="tab-btn" href="./tactical-board.html" style="text-decoration:none;text-align:center;">⑥ 配置・戦術ボード</a>
@@ -1255,6 +1286,7 @@
       </div>
       </div>
       <div id="gk25-view" hidden></div>
+      <button id="gk-growth-link" class="preset-btn" type="button" hidden style="margin-top:12px;min-height:44px;" onclick="switchTab('tab-matchup',document.getElementById('nav-gk-guide'))">GK攻略・上達ガイドを見る →</button>
     </div>
 
     <div class="card">
@@ -1499,6 +1531,59 @@
 
   <!-- TAB 3: GK MATCHUP & TIPS -->
   <div id="tab-matchup" class="tab-content">
+    <!-- v26: GK growth guide (game-specific, qualitative) -->
+    <section class="card growth-guide" id="gk-growth-guide" aria-labelledby="growth-title">
+      <div class="card-title"><h2 id="growth-title">GK攻略・上達ガイド</h2><span class="growth-kicker">基礎から実戦応用まで</span></div>
+      <p class="growth-lead">好きな役職で上達しよう。GK（ゴールキーパー）は、単に球を止めるだけでなく、次の攻撃を減らすことが大切です。</p>
+      <h3 class="growth-heading">全GK共通｜まず意識したい4つ</h3>
+      <div class="growth-grid"><div class="growth-item"><h4>止めた後まで考える</h4><p>球を相手の近くに残さず、逆サイドなど触れにくい位置へ。次の攻撃を減らす。</p></div><div class="growth-item"><h4>通常攻撃を使い分ける</h4><p>地上球の多くは通常攻撃で止まる。ただし返球距離が短いことがあるので次の処理も考える。</p></div><div class="growth-item"><h4>CTを残す・時間を稼ぐ</h4><p>相手の次の攻撃、味方の戻り、スキル回復を考慮。無理なスキル使用を減らす。</p></div><div class="growth-item"><h4>球だけでなく敵味方を見る</h4><p>位置、役職、使えるスキル、次の軌道を把握。状況が変われば予定していたコンボを中断する。</p></div></div>
+      <details class="growth-more">
+        <summary>操作環境・初動の選択・用語</summary>
+        <div class="growth-item"><h4>PC・PAD・スマートフォン</h4><p>PAD（コントローラー）やスマホでは、同じ役職を2回選択して視野を広げられる場合があり、背後や敵味方の位置を把握しやすい。弓は感度が低いという操作上の制約があるため、投擲・爆発を活用して補う選択もある。風・雷などは2回目の選択に制限があるとの実戦情報。詳しい条件や端末別の測定は未確認。</p></div>
+        <div class="growth-item"><h4>初動は状況で変える</h4><p>初動の球の取り合いに参加する強気な選択と、争奪を避け防衛に備える選択がある。敵味方の配置に応じて切り替えるものであり、固定的なタイプではない。</p></div>
+        <div class="growth-item"><h4>用語</h4><p>CT＝スキルが再使用できるまでの時間。前出し＝自陣から球を前線へ返すこと。帰陣＝自陣のゴール側へ戻ること。通常攻撃CTは1.5秒、通常攻撃1回で爆発CTを1.5秒短縮。</p></div>
+      </details>
+      <h3 class="growth-heading" id="growth-roles-title">自分の役職を選ぶ</h3>
+      <p class="growth-note">扱いやすさは入門時の所感。役職の強さ・推薦順位ではありません。</p>
+      <div class="growth-role-picker" role="group" aria-labelledby="growth-roles-title"><button type="button" class="preset-btn growth-choice active" data-growth-role="bow" aria-controls="growth-bow" aria-pressed="true" onclick="selectGrowthRole('bow')" style="--growth-color:#38bdf8">弓GK<span>難しい</span></button><button type="button" class="preset-btn growth-choice" data-growth-role="clay" aria-controls="growth-clay" aria-pressed="false" onclick="selectGrowthRole('clay')" style="--growth-color:#fbbf24">大剣GK<span>非常に扱いやすい</span></button><button type="button" class="preset-btn growth-choice" data-growth-role="electro" aria-controls="growth-electro" aria-pressed="false" onclick="selectGrowthRole('electro')" style="--growth-color:#c4a5ff">雷GK<span>非常に難しい</span></button><button type="button" class="preset-btn growth-choice" data-growth-role="wind" aria-controls="growth-wind" aria-pressed="false" onclick="selectGrowthRole('wind')" style="--growth-color:#34d399">風法器GK<span>扱いやすい</span></button></div>
+      <article class="slot-box growth-role" id="growth-bow" aria-labelledby="growth-bow-title" style="--growth-color:#38bdf8">
+        <div class="growth-role-title"><h3 id="growth-bow-title">弓GK</h3><span>難しい</span></div>
+        <p class="growth-tag">撃つ判断と撃たない判断</p><p>遠くの球に介入し、相手の攻撃機会を減らす。エイムだけでなく、長いCTを管理する判断が大切。</p><p class="growth-ct">チャージ矢 11秒（非チャージ9秒）／投擲 8.5秒／爆発 35秒</p>
+        <h4 class="growth-heading">基本｜最初に身につけること</h4>
+        <div class="growth-grid"><div class="growth-item"><h4>当てる前に見る</h4><p>球の到達位置と敵味方の位置を把握する。</p></div><div class="growth-item"><h4>無駄な矢を減らす</h4><p>次の攻撃に弓が必要か考え、命中の見込みと使用後の状況を比べる。</p></div><div class="growth-item"><h4>構えを捨てる</h4><p>近くに球が来て投擲＋爆発の方が適切なら、チャージに固執しない。</p></div></div>
+        <div class="growth-risk"><strong>注意したいこと</strong><p>矢のCTは重い。外した時だけでなく、命中しても相手の次の攻撃を許す場合がある。</p></div>
+        <details class="growth-more"><summary>実戦・上級者向け｜応用と判断</summary><div class="growth-item"><h4>相手と味方を読む</h4><p>相手に風がいるなら台風に備えて矢を温存。剣士の爆発が使える時は正面の投擲＋爆発が返され得る。味方に雷がいて前線維持が有効なら、リスクを取る選択もある。</p></div><div class="growth-item"><h4>時間稼ぎと返球</h4><p>逆サイドや安全な後方へ流し、相手に追わせる。単に止めるのではなく、味方の回収・CT回復まで考える。後方へ流す場合は得点線や敵の位置に注意。</p></div><div class="growth-item"><h4>牽制は相手次第</h4><p>熟練者は弓を構えている時に3溜めを2溜めに変えたり雷爆発を温存したりする。しかし構えの圧は限定的で、矢がCT中と分かると風爆発を通される場面の方が多い。</p></div></details>
+        <div class="growth-review"><strong>試合後の振り返り</strong><p>矢を撃つ直前に次の攻撃を想像できたか。防いだ球を再び相手に触られていないか。</p></div>
+      </article>
+<article class="slot-box growth-role" id="growth-clay" aria-labelledby="growth-clay-title" style="--growth-color:#fbbf24" hidden>
+        <div class="growth-role-title"><h3 id="growth-clay-title">大剣GK</h3><span>非常に扱いやすい</span></div>
+        <p class="growth-tag">3溜めに固執しない</p><p>能力がシンプルで、溜めだけでも圧を与えられる。止めにエイムは不要。熟練には軌道予測と溜め段階の使い分けが重要。</p><p class="growth-ct">溜め斬り 5秒／止め 8秒／爆発 35秒</p>
+        <h4 class="growth-heading">基本｜最初に身につけること</h4>
+        <div class="growth-grid"><div class="growth-item"><h4>1溜め</h4><p>通常攻撃が使えない時の代用として使える。</p></div><div class="growth-item"><h4>2溜め</h4><p>防衛・妨害・行動阻害。相手の予測を崩す用途にも。</p></div><div class="growth-item"><h4>3溜め</h4><p>敵が近くにいない時の強い返球。防衛でも使うが、通せる状況かを判断する。</p></div></div>
+        <div class="growth-risk"><strong>注意したいこと</strong><p>単騎に強くても複数人の高空コンボには限界がある。</p></div>
+        <details class="growth-more"><summary>実戦・上級者向け｜応用と判断</summary><div class="growth-item"><h4>軌道予測と反応</h4><p>到達位置を先読みしつつ、妨害や奪取が起きそうなら3溜めを切り上げて2溜めを放つ。上手いGKは3溜めをほとんど使わずにいなす場面もある。</p></div><div class="growth-item"><h4>通常攻撃と止めの分担</h4><p>地上球は通常攻撃で多くを止められるが、返球距離が短くなりやすい。止め→通常攻撃なら前に出しやすい。1溜めを代用にして次の通常攻撃を残す。</p></div><div class="growth-item"><h4>高空連携と帰陣</h4><p>複数の技を重ねた高空球は苦手。前に出すぎると帰陣に時間がかかるため、味方のカバーや次の展開を考える。</p></div></details>
+        <div class="growth-review"><strong>試合後の振り返り</strong><p>3溜めを待たずに防衛できる場面はなかったか。返球後に相手が再攻撃できる位置に残っていないか。</p></div>
+      </article>
+<article class="slot-box growth-role" id="growth-electro" aria-labelledby="growth-electro-title" style="--growth-color:#c4a5ff" hidden>
+        <div class="growth-role-title"><h3 id="growth-electro-title">雷GK</h3><span>非常に難しい</span></div>
+        <p class="growth-tag">クナイの状態管理と応用</p><p>クナイ・止め／ワープ・爆発を組み合わせる自由度が高い。反面、エイムや球の軌道予測、状況に応じた判断が難しい。</p><p class="growth-ct">クナイ 11秒／瞬間移動（止め）7秒／爆発 35秒</p>
+        <h4 class="growth-heading">基本｜最初に身につけること</h4>
+        <div class="growth-grid"><div class="growth-item"><h4>確実に当たる場面を選ぶ</h4><p>弓より弾速が遅く射程も短い。単発の威力は大きくないため、むやみに使わない。</p></div><div class="growth-item"><h4>止めとワープの違い</h4><p>クナイが場に残る間は止めがワープに変わる。外した後の使用で意図せず前に出る危険がある。球に刺されば印が消えるまで相手に圧を与えられる。</p></div><div class="growth-item"><h4>止めた後を考える</h4><p>止めだけでは追撃に弱い。通常攻撃・クナイ・爆発などで次の処理につなげる。</p></div></div>
+        <div class="growth-risk"><strong>注意したいこと</strong><p>外すと次の防衛スキルまで変わる。操作と判断の両方が必要。</p></div>
+        <details class="growth-more"><summary>実戦・上級者向け｜応用と判断</summary><div class="growth-item"><h4>操作モード</h4><p>簡易モードは投げた瞬間の球の位置へ水平に飛ぶ自動照準。追尾ではなく、高い球や移動する球は外しやすい。標準モードでは方向を自由に狙えるがエイムが難しい。</p></div><div class="growth-item"><h4>黄金コンボの応用</h4><p>爆発で浮かせる → 通常攻撃 → クナイ → ワープ＋通常攻撃。空中のまま球を運び前線を上げる。定型練習だけでなく、不規則な位置・高さ・軌道から成立させる力が重要。</p></div><div class="growth-item"><h4>前出しと帰陣</h4><p>ワープの移動速度上昇・一時的なスタミナ消費無効を活用して戻りやすい。爆発はコンボや防衛手段が足りない時に積極的に使うという実戦所感。弓・風の空中介入や前方の台風、貫通力のある球には注意。</p></div></details>
+        <div class="growth-review"><strong>試合後の振り返り</strong><p>外したクナイで止めが使えなくならなかったか。決まった形以外からコンボを調整できたか。</p></div>
+      </article>
+<article class="slot-box growth-role" id="growth-wind" aria-labelledby="growth-wind-title" style="--growth-color:#34d399" hidden>
+        <div class="growth-role-title"><h3 id="growth-wind-title">風法器GK</h3><span>扱いやすい</span></div>
+        <p class="growth-tag">コンボの成立条件と爆発管理</p><p>基本コンボが簡単で強力。台風は当たりさえすれば多くの攻撃を防げるが、連続攻撃やコンボ妨害に弱い。</p><p class="growth-ct">押し出し 8.5秒／止め 10秒／爆発 30秒</p>
+        <h4 class="growth-heading">基本｜最初に身につけること</h4>
+        <div class="growth-grid"><div class="growth-item"><h4>基本返球</h4><p>止め → 通常攻撃 → 押し出し。止めた球を前に返し、押し出しで加速する。</p></div><div class="growth-item"><h4>押し出しを単独で使わない</h4><p>相手側から来る球への押し出し単体は弱い。通常攻撃と組み合わせて前出しに使う。</p></div><div class="growth-item"><h4>台風は守備を優先</h4><p>多くの高空攻撃に対応できるが、使用後の防衛も考える。序盤の部分が強いという実戦所感。</p></div></div>
+        <div class="growth-risk"><strong>注意したいこと</strong><p>継戦能力は低く、複数相手に攻め続けられると熟練者でも厳しい。</p></div>
+        <details class="growth-more"><summary>実戦・上級者向け｜応用と判断</summary><div class="growth-item"><h4>爆発の精度と変化</h4><p>突然の高い球への反応、台風コンボの精度・予測されにくい展開が熟練者の強み。爆発以外のコンボは上級者でも予測されやすい。</p></div><div class="growth-item"><h4>妨害される前提で考える</h4><p>台風が貫通されたり途中で止められたりしないか、次の手段が残るかを考える。通常攻撃で妨害されてコンボと防衛手段を同時に失うことがある。</p></div><div class="growth-item"><h4>味方との相互理解</h4><p>仲間の位置を知り、互いの意図を理解する。連携用や妨害だけに爆発を消費するリスクは大きい。自由にコンボできる時間は対戦相手次第で少なくなる。</p></div></details>
+        <div class="growth-review"><strong>試合後の振り返り</strong><p>基本コンボを使える時間と位置があったか。爆発後に次の守備手段を残せたか。</p></div>
+      </article>
+      <p class="growth-note">コミュニティの実戦経験に基づく定性的な攻略です。初心者の観察データや成功率は未測定。役職変更・編成の強制や固定スタイル分類は行いません。性能の8軸評価は「① 役職別パラメーター → GKパラメーター」で確認できます。</p>
+    </section>
     <div class="card">
       <div class="card-title">🛡️ GK 4役職の状況別評価（定性評価）</div>
       <div class="table-wrap">
@@ -2810,6 +2895,18 @@
     `).join('');
   }
 
+  function selectGrowthRole(role) {
+    const choices=Array.from(document.querySelectorAll('#gk-growth-guide [data-growth-role]'));
+    if(!choices.some(b=>b.dataset.growthRole===role))return;
+    choices.forEach(b=>{
+      const active=b.dataset.growthRole===role;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',String(active));
+      const panel=document.getElementById(b.getAttribute('aria-controls'));
+      if(panel)panel.hidden=!active;
+    });
+  }
+
   function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -3084,6 +3181,7 @@
 
     document.getElementById('vanguard-view').hidden = mode === 'gk';
     document.getElementById('gk25-view').hidden = mode !== 'gk';
+    document.getElementById('gk-growth-link').hidden = mode !== 'gk';
     if(mode === 'gk'){renderGK25();return;}
     renderRolePills();
     drawRadar();
