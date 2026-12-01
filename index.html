@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v26.1</title>
+  <title>キネティックキック 戦術・編成シミュレーター v26.1.1</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -1286,17 +1286,45 @@ body.compact-embed .shared-nav-hint{display:block}
 .growth-comparison .table-wrap{overflow-x:auto}
 .growth-method{font-size:.85rem}
 @media(max-width:640px){.growth-comparison table{min-width:570px}.growth-view-btn.preset-btn{font-size:.83rem}}
-  </style>
+  
+/* v26.1.1 noninteractive group labels */
+.shared-nav .nav-group-label{color:#a5b4fc;font-size:.7rem;font-weight:700;letter-spacing:.03em;cursor:default;user-select:none;background:none;border-radius:0;padding:0 5px 0 6px;border-left:2px solid #818cf8;line-height:1.4;white-space:nowrap}
+.shared-nav .nav-group-divider{color:#fcd34d;border-left:2px solid #d97706;margin-left:5px}
+.shared-nav .tab-btn:not(.active){background:var(--bg-inset);border:1px solid var(--border);color:var(--text-main)}
+.shared-nav .tab-btn:not(.active):hover{background:#26354d;border-color:var(--accent)}
+.shared-nav .tab-btn.active{border:1px solid var(--accent)}
+
+.growth-guide #growth-roles-title{font-size:1.05rem;color:var(--text-main);margin:12px 0 4px}
+.growth-guide .growth-role-picker{margin:8px 0 12px;gap:8px}
+.growth-guide .growth-choice{color:var(--growth-color);background:var(--bg-inset);border:1px solid var(--border);border-top:3px solid var(--growth-color);font-size:1.05rem;min-height:48px}
+.growth-guide .growth-choice.active{border-color:var(--growth-color);background:#26354d}
+.growth-guide .growth-view-picker{margin:8px 0 14px}
+.growth-guide .growth-view-btn:not(.active){background:var(--bg-inset);color:var(--text-main);border-color:#475569}
+.team-transfer-box{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--bg-inset);padding:12px;border-radius:10px;margin:0 0 14px}
+.team-transfer-box p{font-size:.86rem;color:var(--text-sub);margin:6px 0}
+.team-transfer-box .preset-btn{min-height:44px}
+.team-transfer-primary{background:var(--accent)!important;color:var(--bg-dark)!important;border-color:var(--accent)!important}
+.team-transfer-primary:disabled{opacity:.45;cursor:not-allowed}
+.team-transfer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.team-transfer-side{min-width:0;background:var(--bg-card);padding:10px;border-radius:8px;border-top:3px solid #ef4444}
+.team-transfer-side[data-team="blue"]{border-top-color:#3b82f6}
+.team-transfer-side h4{font-size:.95rem;margin:0 0 8px}
+.team-transfer-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(65px,.65fr) minmax(86px,.85fr);gap:5px;align-items:center;margin:5px 0}
+.team-transfer-row span{overflow-wrap:anywhere;font-size:.85rem}
+.team-transfer-row select{min-width:0;width:100%;background:var(--bg-dark);border:1px solid var(--border);color:var(--text-main);padding:6px 3px;border-radius:6px;min-height:40px}
+.team-transfer-row small{grid-column:1/-1;color:var(--text-sub);font-size:.75rem}
+@media(max-width:720px){.team-transfer-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
 <div id="toast-container"></div>
 
-<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.1｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
+<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.1.1｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
 
 <div class="container">
   <!-- Navigation -->
-  <nav class="nav-tabs shared-nav" aria-label="機能ナビゲーション"><span class="nav-group-label">メイン</span><button type="button" class="tab-btn active" aria-current="page" data-ui-nav="roles" data-tab-target="tab-roles" onclick="switchTab('tab-roles',this)">役職・コンボ</button><button type="button" class="tab-btn" data-ui-nav="party" data-tab-target="tab-party" onclick="switchTab('tab-party',this)">編成シミュ</button><button type="button" class="tab-btn" id="nav-gk-guide" data-ui-nav="guide" data-tab-target="tab-matchup" onclick="switchTab('tab-matchup',this)">GK攻略</button><a class="tab-btn" data-ui-nav="board" href="./tactical-board.html">戦術ボード ↗</a><a class="tab-btn" data-ui-nav="stats" href="./stats.html">実戦統計 ↗</a><span class="nav-group-label nav-group-divider">カスタム戦</span><button type="button" class="tab-btn" data-ui-nav="members" data-tab-target="tab-members" onclick="switchTab('tab-members',this)">チーム振り分け</button><button type="button" class="tab-btn" data-ui-nav="alerts" data-tab-target="tab-draft" onclick="switchTab('tab-draft',this)">事前アラート</button></nav><p class="shared-nav-hint">横にスライドして全機能を表示 →</p>
+  <nav class="nav-tabs shared-nav" aria-label="機能ナビゲーション"><span class="nav-group-label">メイン機能</span><button type="button" class="tab-btn active" aria-current="page" data-ui-nav="roles" data-tab-target="tab-roles" onclick="switchTab('tab-roles',this)">役職・コンボ</button><button type="button" class="tab-btn" data-ui-nav="party" data-tab-target="tab-party" onclick="switchTab('tab-party',this)">編成シミュ</button><button type="button" class="tab-btn" id="nav-gk-guide" data-ui-nav="guide" data-tab-target="tab-matchup" onclick="switchTab('tab-matchup',this)">GK攻略</button><a class="tab-btn" data-ui-nav="board" href="./tactical-board.html">戦術ボード ↗</a><a class="tab-btn" data-ui-nav="stats" href="./stats.html">実戦統計 ↗</a><span class="nav-group-label nav-group-divider">カスタム戦用</span><button type="button" class="tab-btn" data-ui-nav="members" data-tab-target="tab-members" onclick="switchTab('tab-members',this)">チーム振り分け</button><button type="button" class="tab-btn" data-ui-nav="alerts" data-tab-target="tab-draft" onclick="switchTab('tab-draft',this)">事前アラート</button></nav><p class="shared-nav-hint">横にスライドして全機能を表示 →</p>
 
   <!-- TAB 1: ROLE PARAMETERS & COMBOS -->
   <div id="tab-roles" class="tab-content active">
@@ -1570,8 +1598,11 @@ body.compact-embed .shared-nav-hint{display:block}
     <section class="card growth-guide" id="gk-growth-guide" aria-labelledby="growth-title">
       <div class="card-title"><h2 id="growth-title">GK攻略・上達ガイド</h2><span class="growth-kicker">基礎から実戦応用まで</span></div>
       <p class="growth-lead">好きな役職で上達しよう。球を止めるだけでなく、次の攻撃を減らすことが大切です。</p>
-      <div class="growth-view-picker" role="group" aria-label="攻略内容の切替"><button type="button" class="preset-btn growth-view-btn active" data-growth-view="basics" aria-pressed="true" aria-controls="growth-view-basics" onclick="selectGrowthView('basics')">共通基礎</button><button type="button" class="preset-btn growth-view-btn" data-growth-view="roles" aria-pressed="false" aria-controls="growth-view-roles" onclick="selectGrowthView('roles')">役職別攻略</button><button type="button" class="preset-btn growth-view-btn" data-growth-view="compare" aria-pressed="false" aria-controls="growth-view-compare" onclick="selectGrowthView('compare')">状況別比較</button></div>
-      <div id="growth-view-basics" data-growth-panel>
+      <h3 class="growth-heading" id="growth-roles-title">役職別攻略｜見たい役職をタップ</h3>
+      <p class="growth-note">弓・大剣・雷・風の攻略へ直接移動できます。</p>
+      <div class="growth-role-picker" role="group" aria-labelledby="growth-roles-title"><button type="button" class="preset-btn growth-choice active" data-growth-role="bow" aria-controls="growth-bow" aria-pressed="true" onclick="selectGrowthRole('bow')" style="--growth-color:#38bdf8">弓GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="clay" aria-controls="growth-clay" aria-pressed="false" onclick="selectGrowthRole('clay')" style="--growth-color:#fbbf24">大剣GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="electro" aria-controls="growth-electro" aria-pressed="false" onclick="selectGrowthRole('electro')" style="--growth-color:#c4a5ff">雷GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="wind" aria-controls="growth-wind" aria-pressed="false" onclick="selectGrowthRole('wind')" style="--growth-color:#34d399">風法器GK</button></div>
+      <div class="growth-view-picker" role="group" aria-label="攻略内容の切替"><button type="button" class="preset-btn growth-view-btn" data-growth-view="basics" aria-pressed="false" aria-controls="growth-view-basics" onclick="selectGrowthView('basics')">共通基礎</button><button type="button" class="preset-btn growth-view-btn active" data-growth-view="roles" aria-pressed="true" aria-controls="growth-view-roles" onclick="selectGrowthView('roles')">役職別攻略</button><button type="button" class="preset-btn growth-view-btn" data-growth-view="compare" aria-pressed="false" aria-controls="growth-view-compare" onclick="selectGrowthView('compare')">状況別比較</button></div>
+      <div id="growth-view-basics" data-growth-panel hidden>
       <h3 class="growth-heading">全GK共通｜まず意識したい4つ</h3>
       <div class="growth-grid"><div class="growth-item"><h4><span class="growth-step">01</span> 止めた後まで考える</h4><p>球を相手の近くに残さず、逆サイドなど触れにくい位置へ。次の攻撃を減らす。対面そのものを避けるという選択もある。</p></div><div class="growth-item"><h4><span class="growth-step">02</span> 通常攻撃を使い分ける</h4><p>地上球の多くは通常攻撃で止まる。ただし返球距離が短いことがあるので次の処理も考える。</p></div><div class="growth-item"><h4><span class="growth-step">03</span> CTを残す・時間を稼ぐ</h4><p>相手の次の攻撃、味方の戻り、スキル回復を考慮。無理なスキル使用を減らす。</p></div><div class="growth-item"><h4><span class="growth-step">04</span> 球だけでなく敵味方を見る</h4><p>位置、役職、使えるスキル、次の軌道を把握。状況が変われば予定していたコンボを中断する。</p></div></div>
       <details class="growth-more">
@@ -1595,10 +1626,7 @@ body.compact-embed .shared-nav-hint{display:block}
 
         <button class="preset-btn growth-next" type="button" onclick="selectGrowthView('roles')">役職別攻略へ →</button>
       </div>
-      <div id="growth-view-roles" data-growth-panel hidden>
-      <h3 class="growth-heading" id="growth-roles-title">自分の役職を選ぶ</h3>
-      <p class="growth-note">扱いやすさは入門時の所感。役職の強さ・推薦順位ではありません。</p>
-      <div class="growth-role-picker" role="group" aria-labelledby="growth-roles-title"><button type="button" class="preset-btn growth-choice active" data-growth-role="bow" aria-controls="growth-bow" aria-pressed="true" onclick="selectGrowthRole('bow')" style="--growth-color:#38bdf8">弓GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="clay" aria-controls="growth-clay" aria-pressed="false" onclick="selectGrowthRole('clay')" style="--growth-color:#fbbf24">大剣GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="electro" aria-controls="growth-electro" aria-pressed="false" onclick="selectGrowthRole('electro')" style="--growth-color:#c4a5ff">雷GK</button><button type="button" class="preset-btn growth-choice" data-growth-role="wind" aria-controls="growth-wind" aria-pressed="false" onclick="selectGrowthRole('wind')" style="--growth-color:#34d399">風法器GK</button></div>
+      <div id="growth-view-roles" data-growth-panel>
       <article class="slot-box growth-role" id="growth-bow" aria-labelledby="growth-bow-title" style="--growth-color:#38bdf8">
         <div class="growth-role-title"><h3 id="growth-bow-title">弓GK</h3><span>入門の操作感：難しい</span></div>
         <p class="growth-tag">撃つ判断と撃たない判断</p><p>遠くの球に介入し、相手の攻撃機会を減らす。エイムだけでなく、長いCTを管理する判断が大切。</p><div class="growth-ct" aria-label="スキルCT"><span>チャージ矢 11秒（非チャージ9秒）</span><span>投擲 8.5秒</span><span>爆発 35秒</span></div>
@@ -1726,6 +1754,18 @@ body.compact-embed .shared-nav-hint{display:block}
         </div>
       </div>
 
+      <div class="team-transfer-box" id="team-transfer-box">
+        <div class="card-title">戦術ボードにチームを反映</div>
+        <p id="team-transfer-status" role="status">赤・青それぞれ3人または4人に振り分けると転送できます。</p>
+        <button type="button" class="preset-btn team-transfer-primary" id="prepare-team-board" onclick="prepareTeamBoardTransfer()" disabled>戦術ボードへ反映する</button>
+        <div id="team-transfer-preview" hidden>
+          <p>赤青の所属・名前をそのまま反映します。闇鍋で決定済みの役職・ポジションは引き継ぎます。それ以外はボード初期値の仮設定です。好きな役職・ポジションに変更してください。</p>
+          <div id="team-transfer-list" class="team-transfer-list"></div>
+          <p>名前はこのブラウザに保存され、戦術JSON・SVGにも含まれます。共有時はご注意ください。既存ボードの上書きは移動先で確認します。</p>
+          <button type="button" class="preset-btn team-transfer-primary" onclick="sendTeamBoardTransfer()">この内容で戦術ボードを開く →</button>
+          <button type="button" class="preset-btn" onclick="cancelTeamBoardTransfer()">閉じる</button>
+        </div>
+      </div>
       <div class="share-sync-box">
         <div style="font-size:0.8rem; color:var(--text-sub);">
           <strong style="color:var(--accent);">💬 Discord・メンバー間同期：</strong>振り分け結果をテキストでコピーしたり、他の人が作ったチーム結果を読み込めます。
@@ -2934,6 +2974,12 @@ body.compact-embed .shared-nav-hint{display:block}
       const panel=document.getElementById(b.getAttribute('aria-controls'));
       if(panel)panel.hidden=!active;
     });
+    document.querySelectorAll('#gk-growth-guide [data-growth-role]').forEach(b=>{
+      const panel=document.getElementById(b.getAttribute('aria-controls'));
+      const active=view==='roles'&&panel&&!panel.hidden;
+      b.classList.toggle('active',Boolean(active));
+      b.setAttribute('aria-pressed',String(Boolean(active)));
+    });
   }
 
   function selectGrowthRole(role) {
@@ -2946,6 +2992,7 @@ body.compact-embed .shared-nav-hint{display:block}
       const panel=document.getElementById(b.getAttribute('aria-controls'));
       if(panel)panel.hidden=!active;
     });
+    selectGrowthView("roles");
   }
 
   function switchTab(tabId, btn) {
@@ -3475,6 +3522,7 @@ body.compact-embed .shared-nav-hint{display:block}
     
     const checkedMembers = MEMBERS.filter(m => m.checked);
     if (checkedMembers.length === 0) {
+      renderMembers();
       showToast("⚠️ チェックされたメンバーがいません。参加者にチェックを入れてください。", "warn");
       return;
     }
@@ -3601,6 +3649,86 @@ body.compact-embed .shared-nav-hint{display:block}
     renderMembers();
   }
 
+  const TEAM_BOARD_TRANSFER_KEY="kinetic-team-board-transfer-v1";
+  let boardTransferDraft=null;
+  function collectBoardTeams(){
+    return Object.fromEntries(["red","blue"].map(team=>[team,MEMBERS.filter(m=>memberTeams[m.name]===team)]));
+  }
+  function boardTeamCount(teams){
+    return teams.red.length===teams.blue.length&&[3,4].includes(teams.red.length)?teams.red.length:0;
+  }
+  function boardTeamSignature(teams){
+    return JSON.stringify(["red","blue"].map(team=>teams[team].map(m=>[m.name,currentChaosAssignments[m.name]||""])));
+  }
+  function makeBoardTransferDraft(teams,assignments){
+    const n=boardTeamCount(teams);
+    if(!n)throw Error("3対3または4対4の同人数で振り分けてください。");
+    const template={red:["大剣","大剣","雷","拳"],blue:["弓","大剣","風法器","水法器"]};
+    const draft={n,red:[],blue:[]};
+    for(const team of ["red","blue"]){
+      draft[team]=teams[team].map((m,i)=>{
+        const name=String(m.name||"").trim();
+        if(!name||Array.from(name).length>80||/[\u0000-\u001f\u007f]/.test(name))throw Error("名前は1〜80文字で入力してください（制御文字不可）。");
+        const match=String(assignments[m.name]||"").match(/^(GK|MF|FW)\s*[:：]\s*(.+)$/);
+        const aliases={"風":"風法器","剣":"剣士","水":"水法器"};
+        const raw=match?match[2].trim():"";
+        const role=Object.prototype.hasOwnProperty.call(aliases,raw)?aliases[raw]:raw;
+        const assigned=Boolean(match&&ALL_ROLES.includes(role));
+        return {name,role:assigned?role:template[team][i],pos:assigned?match[1]:i===0?"GK":"MF",provisional:!assigned};
+      });
+    }
+    return draft;
+  }
+  function cancelTeamBoardTransfer(){
+    boardTransferDraft=null;
+    const preview=document.getElementById("team-transfer-preview");
+    if(preview)preview.hidden=true;
+  }
+  function syncTeamBoardTransfer(){
+    const teams=collectBoardTeams(),n=boardTeamCount(teams);
+    const btn=document.getElementById("prepare-team-board"),status=document.getElementById("team-transfer-status");
+    if(!btn||!status)return;
+    btn.disabled=!n;
+    status.textContent=n?("赤 "+n+"人・青 "+n+"人｜"+n+"対"+n+"の配置に転送可能"):"赤・青をそれぞれ3人または4人の同人数にしてください。";
+    if(boardTransferDraft&&boardTransferDraft.signature!==boardTeamSignature(teams))cancelTeamBoardTransfer();
+  }
+  function prepareTeamBoardTransfer(){
+    try{
+      const teams=collectBoardTeams(),draft=makeBoardTransferDraft(teams,currentChaosAssignments);
+      boardTransferDraft={signature:boardTeamSignature(teams),draft};
+      const root=document.getElementById("team-transfer-list");root.replaceChildren();
+      for(const team of ["red","blue"]){
+        const side=document.createElement("section");side.className="team-transfer-side";side.dataset.team=team;
+        const title=document.createElement("h4");title.textContent=team==="red"?"赤チーム":"青チーム";side.append(title);
+        draft[team].forEach(p=>{
+          const row=document.createElement("div");row.className="team-transfer-row";
+          const name=document.createElement("span");name.textContent=p.name;
+          const select=(values,current,label,change)=>{
+            const el=document.createElement("select");el.setAttribute("aria-label",p.name+" "+label);
+            for(const v of values){const opt=document.createElement("option");opt.value=v;opt.textContent=v;el.append(opt);}
+            el.value=current;el.onchange=()=>change(el.value);return el;
+          };
+          const note=document.createElement("small");note.textContent=p.provisional?"仮設定（自由に変更可）":"振り分け時の決定内容";
+          const mark=()=>{note.textContent="手動調整済み";};
+          row.append(name,select(["GK","MF","FW"],p.pos,"ポジション",v=>{p.pos=v;mark();}),select(ALL_ROLES,p.role,"役職",v=>{p.role=v;mark();}),note);
+          side.append(row);
+        });
+        root.append(side);
+      }
+      document.getElementById("team-transfer-preview").hidden=false;
+    }catch(e){showToast(e.message,"warn");}
+  }
+  function sendTeamBoardTransfer(){
+    const teams=collectBoardTeams();
+    if(!boardTransferDraft||boardTransferDraft.signature!==boardTeamSignature(teams)){cancelTeamBoardTransfer();showToast("チーム分けが変わりました。もう一度反映してください。","warn");return;}
+    const {n,red,blue}=boardTransferDraft.draft;
+    const order={GK:0,MF:1,FW:2};
+    const clean=team=>[...team].sort((a,b)=>order[a.pos]-order[b.pos]).map(({name,role,pos})=>({name,role,pos}));
+    try{sessionStorage.setItem(TEAM_BOARD_TRANSFER_KEY,JSON.stringify({n,red:clean(red),blue:clean(blue)}));}
+    catch(e){showToast("この環境ではページ間転送ができません。ブラウザの保存設定を確認してください。","warn");return;}
+    location.href="./tactical-board.html?teamTransfer=1";
+  }
+
   function updateTeamBoard() {
     const checkedCount = MEMBERS.filter(m => m.checked).length;
     document.getElementById('checked-count').textContent = checkedCount;
@@ -3647,6 +3775,7 @@ body.compact-embed .shared-nav-hint{display:block}
     document.getElementById('red-team-list').innerHTML = redListHTML;
     document.getElementById('blue-team-list').innerHTML = blueListHTML;
     
+    syncTeamBoardTransfer();
     updateAlerts(reds, blues);
   }
 
