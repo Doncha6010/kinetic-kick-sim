@@ -144,7 +144,7 @@ body.compact-embed .board-workspace .zoom-slider{display:none}
   <div id="editorBody" class="editor-body">
     <div class="editor-tabs" role="group" aria-label="設定項目"><button data-editor="roster" aria-pressed="false">編成・選手</button><button data-editor="skills" aria-pressed="true">スキル範囲</button><button data-editor="share" aria-pressed="false">保存・共有</button></div>
     <div class="editor-scroll" id="editorScroll">
-      <section data-editor-panel="roster" hidden><label>人数<select id="format"><option value="3">3vs3</option><option value="4">4vs4</option></select></label><h2>チーム一覧</h2><p class="small">範囲のチェックで個別に表示・非表示を切り替えます。</p><div id="roster"></div><label>操作<select id="mode"><option value="move">移動</option><option value="arrow">自由矢印</option><option value="pan">表示移動</option><option value="aim">向き指定</option><option value="reflect">反射方向</option></select></label></section>
+      <section data-editor-panel="roster" hidden><label>人数<select id="format"><option value="3">3vs3</option><option value="4">4vs4</option></select></label><h2>チーム一覧</h2><p class="small">範囲のチェックで個別に表示・非表示を切り替えます。</p><div id="roster"></div><select id="mode" hidden aria-hidden="true" tabindex="-1"><option value="move">移動</option><option value="arrow">自由矢印</option><option value="pan">表示移動</option><option value="aim">向き指定</option><option value="reflect">反射方向</option></select></section>
       <section data-editor-panel="skills">
         <label class="target-label">編集対象<select id="object"></select></label>
         <div id="playerFields">
