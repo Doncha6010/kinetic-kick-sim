@@ -1,5 +1,5 @@
 # システム構成・データ互換性
-現行 main v26.2。HTMLは静的、サーバー/npm不要。index.html（7入口：役職、編成、GK解説、ランダム振り分け、アラート、戦術ボード、実戦統計）、tactical-board.html、stats.html、README。ロガーv6は別の単一HTML、GASとGoogleスプレッドシートへ書き込む。シミュレーターは書き込み不要。CSV分析はブラウザ内処理のみ。
+現行 main v26.2.1。HTMLは静的、サーバー/npm不要。index.html（7入口：役職、編成、GK解説、ランダム振り分け、アラート、戦術ボード、実戦統計）、tactical-board.html、stats.html、README。ロガーv6は別の単一HTML、GASとGoogleスプレッドシートへ書き込む。シミュレーターは書き込み不要。CSV分析はブラウザ内処理のみ。
 
 ## 変更禁止の保存キー
 |キー|用途|
