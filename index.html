@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v26.3（評価案）</title>
+  <title>キネティックキック 戦術・編成シミュレーター v26.3</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -1323,7 +1323,7 @@ body.compact-embed .shared-nav-hint{display:block}
 
 <div id="toast-container"></div>
 
-<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.3（評価案）｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
+<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.3｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
 
 <div class="container">
   <!-- Navigation -->
@@ -3114,8 +3114,8 @@ body.compact-embed .shared-nav-hint{display:block}
       allRoles.push(role);
       
       let stats = pos === 'MF' ? VANGUARD_DATA[role].mfStats : VANGUARD_DATA[role].fwStats;
-      let concept = pos === 'MF' ? VANGUARD_DATA[role].mfConcept : VANGUARD_DATA[role].fwConcept;
-      let desc = pos === 'MF' ? VANGUARD_DATA[role].mfDesc : VANGUARD_DATA[role].fwDesc;
+      let concept = role+" "+pos;
+      let desc = FIELD_RESEARCH[role][pos.toLowerCase()+"Text"];
       
       fieldData.push({ role, pos, stats });
       
@@ -3152,16 +3152,16 @@ body.compact-embed .shared-nav-hint{display:block}
     if (mfs.length >= 2) {
       synList.push({
         type: "special",
-        title: "🌐【ダブルMF編成：圧倒的な盤面支配】",
-        text: "MFが複数いることで中盤の支配力が非常に高くなります。前線の決定力は下がるものの、豊富なトスとパスカットで相手に攻める隙を与えません。"
+        title: "複数MF：流動的な攻守交代",
+        text: "MFが複数いる構成。機動力や連携による得点機会と、状況に応じた攻守の切り替えが重要。固定FWがいない場合も流動的な役割分担で対応できる。"
       });
     }
 
     if (fws.includes("水法器")) {
       synList.push({
         type: "special",
-        title: "🌊【FW水法器：最凶のゴール前圧殺＆オフサイド戦術】",
-        text: "水法器がFWに配置されています！相手ゴール前に設置罠を張るだけで回避を強制し、初動の乱戦やオフサイド戦術で相手が何もできないまま得点を量産できます。"
+        title: "水FW：罠と引き寄せの読み合い",
+        text: "罠の設置と温存の両方で相手に複数の展開を警戒させる。予測された球は通常攻撃でも止められるため、味方の供給と状況判断が重要。"
       });
     }
     if (mfs.includes("水法器")) {
@@ -3178,10 +3178,10 @@ body.compact-embed .shared-nav-hint{display:block}
       const electroPos = isThunderMF && isThunderFW ? "MFとFW" : (isThunderMF ? "MF" : "FW");
       synList.push({
         type: "special",
-        title: `⚡【${electroPos}に雷配置：プレイヤーの「型」で変化する多芸枠】`,
+        title: `雷（${electroPos}）：状況に応じた追従`,
         text: isThunderMF
-          ? "MF配置の雷は、クナイによるパス制限、裏抜けボールの即回収など「サポート・DF・妨害型」の立ち回りでコートを制圧します。"
-          : "FW配置の雷は、空中クナイワープ＋通常の死角シュートや、ゴール前で多彩な択を迫る「メインアタッカー特化型」として脅威になります。"
+          ? "味方の攻撃への追従や回収、妨害を状況に応じて選択。クナイの有効時間と次の処理に注意。"
+          : "味方からのパスや攻撃を活かせるが、MF/FWの境界はプレイヤーと状況に依存する。操作精度と連携タイミングが重要。"
       });
     }
 
@@ -3189,7 +3189,7 @@ body.compact-embed .shared-nav-hint{display:block}
       synList.push({
         type: "combo",
         title: "🎯【王道連携】風トス ➔ 弓チャージ矢レーザー＆爆発",
-        text: "風の王道コンボで高く浮いた球を、後方から弓のチャージ矢で射抜くガード不能級の連携！「風爆発＋弓爆発」も確定級の威力。"
+        text: "風による展開と弓の遠隔介入を組み合わせる。威力を増幅できる可能性があるが、位置・CT・相手の介入に左右される。"
       });
     }
     if (has("弓") && has("拳")) {
@@ -3203,7 +3203,7 @@ body.compact-embed .shared-nav-hint{display:block}
       synList.push({
         type: "combo",
         title: "💧【必殺セットプレイ】水王道コンボ ＋ 弓爆発",
-        text: "水の「引き寄せ＋設置」や浮かせに対し、弓の高速爆発を重ねることで相手GKが反応できない確定ゴールを狙えます。"
+        text: "水の展開や浮き球に弓の介入を合わせる連携候補。予測されると防がれる場合もある。"
       });
     }
 
@@ -3211,14 +3211,14 @@ body.compact-embed .shared-nav-hint{display:block}
       synList.push({
         type: "good",
         title: "🛡️【守備補完◎】大剣GKの対空・遠距離カバー成立",
-        text: "地上最強の大剣GKが苦手とする「超高空コンボや遠距離からの揺さぶり」を、剣士のアッパーや弓の対空射撃でしっかり補完できています。"
+        text: "大剣GKが苦手な複数人の高空連携へのカバー候補。剣士のアッパーは高さに制約があり、弓の遠隔介入もCT・軌道・命中に左右される。"
       });
     }
     if (gk === "弓" && mfs.includes("大剣")) {
       synList.push({
-        type: "good",
-        title: "🛡️【守備補完◎】弓GKの地上防衛をMF大剣の「関所」が護衛",
-        text: "弓GKが苦手な「地上からの連続押し込み」を、MF大剣が中間ラインの3溜めで遮断する理想的な縦のラインが形成されています。"
+        type: "warn",
+        title: "弓GK＋大剣MF：介入の干渉に注意",
+        text: "中盤の遮断に役立つ場合もあるが、停止で弓GKの予定した軌道・連携を崩したり、背後で球を止めてしまうことがある。処理の担当とタイミングを共有したい。"
       });
     }
 
@@ -3741,13 +3741,14 @@ body.compact-embed .shared-nav-hint{display:block}
 
 
 const FIELD_AXES=[["get","ボール獲得力","獲得","自力で球を確保する能力"],["local","局所維持力","局所維持","自分の周囲で球を保持する能力"],["front","前線維持力","前線維持","相手陣地に球を留める能力"],["advance","攻撃展開力","展開","球を運び得点機会を作る能力"],["finish","決定力","決定","得点機会を得点へ変える能力"],["defense","防衛・妨害力","妨害","相手の攻撃や連携への介入"],["support","連携・支援力","支援","味方の攻守を活かす能力"],["pressure","牽制・制圧力","牽制","相手の選択肢を制限する能力"]];
-const FIELD_RESEARCH={"弓":{"mf":[null,null,5,4,4,4,4.5,1.5],"fw":[null,null,null,null,4.5,null,null,1.5],"reason":["獲得・局所維持の比較材料不足","局所保持の比較材料不足","遠隔介入と投擲で前方の球を維持","前の球に対応し味方の攻撃を継続","速い爆発・GKの停止直後への介入。FWはパス依存","前方への遠隔妨害。後方対応は極めて弱い","剣・水の浮かせや雷のクナイとの連携","構えを回避されると不利。牽制は限定的"],"mfText":"前線維持・遠隔支援。得点だけでなく味方の攻撃を継続する。","fwText":"爆発の瞬間的な決定力が強いが、それ以外の価値は限定的。MFから必要時に前進する運用もある。","weak":"後方に抜けた球への対応、長いCT、溜めへの固執。爆発も予測されると通常攻撃で止まる場合がある。","learn":"味方の支援を優先し、確実な得点機会で決める。状況に応じて構えを捨てる。","burst":"位置依存","mode":"矢は簡易でも自動照準にならない。標準では投擲が意図しない方向に飛ぶという報告。原因は未確認。"},"大剣":{"mf":[null,5,4,4,4.5,4.5,3,5],"fw":[2,null,null,null,4.5,null,2.5,4],"reason":["FWは味方のパスに依存。MFの自力獲得の比較は未確認","短CTと停止・1溜めで維持","前に返す能力。遠隔維持とは異なる","自由時の3溜め・2溜めなど選択肢","強い3溜め。FWは供給と距離に依存、水の罠に注意","少ないスキルで球を処理。ただし停止後の放置リスク","MFからの展開は強いが味方GKとの介入干渉あり","3溜めによる圧。位置と人数で変化"],"mfText":"局所維持・牽制。短CTで相手の複数スキルによる展開を処理。","fwText":"パス供給時の決定力は高いが自力獲得は弱め。至近距離で妨害される。","weak":"横に広く前方は限定的な3溜め。背後の球を止めて危険を作る場合や味方の予定を崩す場合がある。多人数戦では妨害されやすい。","learn":"有効な位置で構え、来ない球を待ち続けない。必要なら溜めを捨てる。","burst":"低い","mode":"大きなモード差は未確認。ラグを性能評価に含めない。"},"雷":{"mf":[null,4.5,null,4.5,4.5,4,4.5,null],"fw":[null,4.5,null,4.5,4.5,4,4.5,null],"reason":["獲得力の比較は未確認","保持力は高いがスキル消費後の攻撃に制約","前線維持の比較は未確認","攻撃への追従と多択対応","黄金コンボの処理困難性。ただし成立難度が高い","多彩な介入、処理後の追撃には注意","多くの役職に合わせられるがタイミング依存","クナイの圧は状況依存。固定点は保留"],"mfText":"状況に応じて攻守へ参加。味方の攻撃に合わせる自由度が高い。","fwText":"MF/FWの固定的な区別は難しい。個人・状況で変化するため共通暫定値。","weak":"クナイの有効時間、ワープ後の空振り、敵味方クナイの識別、味方の攻撃を止めるリスク。","learn":"操作精度と状況判断を重ねて身につける。固定コンボだけに頼らない。","burst":"高め","mode":"簡易はクナイの水平オートエイム（発射時の位置）。標準は上下方向の自由度があるが予測・操作負担が増す。"},"風法器":{"mf":[null,2,null,5,4,3,5,null],"fw":[null,null,null,null,4.5,null,null,null],"reason":["自力獲得の比較は未確認","止め後に自分が触れないと相手有利","前線維持の独立した比較は未確認","中盤からの爆発・浮かせで攻撃展開","中盤から届く爆発。FWは至近距離で強いがサンプル不足","止め後の処理が必要。標準では上方向への押し出しも可能","味方攻撃の増幅、浮かせ、移動速度バフ","牽制の比較は未確認"],"mfText":"中盤からの展開・味方の性能増幅。通常だけで処理しにくい浮き球を作る。","fwText":"至近距離の爆発に可能性。ただしパス依存が非常に高くサンプル不足。","weak":"止め後に球を放置すると相手の機会になる。定番コンボの対策が普及。","learn":"爆発に目的を持たせる。通常攻撃による短縮と味方支援で次の機会を作る。","burst":"高い","mode":"簡易は止めを扱いやすいが爆発に威力減少。標準は減少効果なし、押し出しを上にも使える一方、止めは球の真下へ発動する必要があり難しい。"},"拳":{"mf":[4.5,null,null,4.5,5,4.5,null,null],"fw":[4.5,null,null,4.5,5,4,null,null],"reason":["単独で獲得から得点まで可能","保持・前線維持の比較は未確認","前線維持の比較は未確認","ダッシュの機動力と通常CT回復","高度・威力・速度の複合。爆発が主な得点源","アッパー命中時の前方防衛。FWは攻撃重視","単独成立と味方支援能力は別。比較は未確認","牽制の比較は未確認"],"mfText":"攻守両立。アッパーで前方の攻撃を処理しつつ単独で攻撃。","fwText":"攻撃重視。自力で得点までつなげられる。","weak":"爆発の背後判定と相手介入によるOG。アッパーの命中に依存。複数採用でGKの判断負担が増えるとの所感。","learn":"球の軌道を予測し、爆発のリスクを意識。OG後に無理に取り返そうとしない。","burst":"普通（通常CT回復で回しやすい）","mode":"簡易と標準で威力差があるとの所感。その他の差は重要視せず、数値補正なし。"},"剣士":{"mf":[null,3,4.5,4,null,4.5,5,null],"fw":[null,null,null,null,null,null,null,null],"reason":["自力獲得の比較は未確認","維持は普通との所感","浮きの継続と方向変更","ダッシュ斬りと前線での展開","単独決定力の比較は未確認。爆発単発は止まりやすい","コンボ妨害・逆利用。GK支援は中程度","前線で味方と合わせやすい","牽制の比較は未確認"],"mfText":"コンボ妨害・前線維持・既存の球の動きの利用。","fwText":"FW固有の情報が不足。全軸未評価。","weak":"ダッシュ斬りの硬直と末端判定、通常CT回復なし。アッパーは拳より低く横に広い。単発爆発は通常で止まりやすい。","learn":"浮き球の軌道予測、味方の攻撃への合わせ、単純な爆発を避ける判断。","burst":"普通","mode":"簡易は自動照準で意図せず後方に爆発が飛ぶことがある。標準の詳細比較は未確認。"},"水法器":{"mf":[null,2,null,4,3.5,4,5,4],"fw":[null,2,null,4,4,null,4,5],"reason":["自力獲得の比較は未確認","引き寄せ・罠・爆発は予測されると通常でも止まる","前線維持の独立した比較は未確認","引き寄せと罠で展開・逆サイドへの送球","複数択の読み合い。予測された攻撃には弱い","MFの引き寄せでGK救援。FW防衛は未確認","味方攻撃に引き寄せを重ねる。FWは読み合いも重視","罠設置・未設置両方の圧。FWはゴール前の揺さぶり"],"mfText":"引き寄せによるGK補助・味方との連携。爆発を使いやすい。","fwText":"ゴール前の罠と引き寄せの複数択。罠を温存することにも価値。","weak":"予測されると通常やスキルで処理されやすく維持力は低い。簡易の方向制約とOGに注意。","learn":"MFは味方との連携、FWは罠の設置と温存の読み合い。","burst":"高め","mode":"簡易は爆発が球方向・罠がゴール方向に制約。標準は位置や方向指定が自由になり防衛にも使えるが、引き寄せや視点操作が難化。簡易が主流だが標準が増加との所感。"}};
+const FIELD_RESEARCH={"弓":{"mf":[3,2.5,5,4,4,4,4.5,1.5],"fw":[2,2,3,3,4.5,2,3,1.5],"mfText":"遠隔介入で前線を維持。前方の球に矢・投擲を合わせて時間を稼ぎ、近くの球は爆発で前に戻す。混戦やGKが止めた直後の球にも介入できる。","fwText":"発生の速い爆発で味方のパスを得点につなぐ。予測されると通常攻撃でも止められ、爆発以外のFWとしての価値は限定的。MFから状況に応じて前に出る運用もある。","weak":"後方に抜けた球への対応、長いCT、溜めへの固執。爆発も予測されると通常攻撃で止まる場合がある。","learn":"エイムに加え溜めを捨てる判断、支援と妨害を優先する意識が重要。剣士・水の浮かせや雷のクナイとの連携を状況に応じて活かす。","burst":"位置依存","mode":"簡易でも矢はオートエイム対象外。投擲が意図しない方向に飛ぶとの報告あり（発生条件・原因未確認）。","mfEstimated":[true,true,false,false,false,false,false,false],"mfReasons":["遠隔介入と後方対応の弱さから中程度と推定。","投擲・爆発で返せるが長CTは継続保持に不利と推定。","遠隔介入と投擲で前方の球を維持","前の球に対応し味方の攻撃を継続","速い爆発・GKの停止直後への介入。FWはパス依存","前方への遠隔妨害。後方対応は極めて弱い","剣・水の浮かせや雷のクナイとの連携","構えを回避されると不利。牽制は限定的"],"fwEstimated":[true,true,true,true,false,true,true,false],"fwReasons":["前方待機と後方への弱さから低めと推定。","局所保持より瞬間的得点が主な仕事と推定。","遠隔維持の位置的利点がMFより減ると推定。","受けた球の処理が中心と推定。","速い爆発・GKの停止直後への介入。FWはパス依存","前方待機と後方対応の弱さを考慮。","攻撃への合わせは可能だが支援範囲が狭まると推定。","構えを回避されると不利。牽制は限定的"]},"大剣":{"mf":[4,5,4,4,4.5,4.5,3,5],"fw":[2,4,3.5,3,4.5,3,2.5,4],"mfText":"短CTの停止・1溜めで相手が複数スキルを費やした球を処理し、前線を維持する。中盤の3溜めは横に広い圧を作り、後方へのパスより味方が合わせやすい。壁方向、正面、2溜めのパスなど複数の展開を持つ。","fwText":"味方から球を受けた際の決定力が高い一方、自力で機会を作るのは比較的苦手。相手が近いと3溜めも妨害され、水の罠による逆利用に注意。","weak":"横に広く前方は限定的な3溜め。背後の球を止めて危険を作る場合や味方の予定を崩す場合がある。多人数戦では妨害されやすい。","learn":"3溜めを構えること自体を目的にせず、球が来る見込みのある位置へ。状況が変われば溜めを捨て、味方GKの予定を崩さないよう停止後の処理を考える。","burst":"低い","mode":"大きなモード差は未確認。ラグを性能評価に含めない。","mfEstimated":[true,false,false,false,false,false,false,false],"mfReasons":["短CT、停止・1溜めの周囲への介入から高めと推定。","短CTと停止・1溜めで維持","前に返す能力。遠隔維持とは異なる","自由時の3溜め・2溜めなど選択肢","強い3溜め。FWは供給と距離に依存、水の罠に注意","少ないスキルで球を処理。ただし停止後の放置リスク","MFからの展開は強いが味方GKとの介入干渉あり","3溜めによる圧。位置と人数で変化"],"fwEstimated":[false,true,true,true,false,true,false,false],"fwReasons":["FWは味方のパスに依存。MFの自力獲得の比較は未確認","停止・短CTを前方でも活用できるが近接妨害を考慮。","前方で返球可能だが自力獲得が弱いとの所感から推定。","供給された球の得点処理が中心と推定。","強い3溜め。FWは供給と距離に依存、水の罠に注意","停止・溜めによる介入は可能だが前方待機を考慮。","MFからの展開は強いが味方GKとの介入干渉あり","3溜めによる圧。位置と人数で変化"]},"雷":{"mf":[4.5,4.5,4,4.5,4.5,4,4.5,3.5],"fw":[4.5,4.5,4,4.5,4.5,4,4.5,3.5],"mfText":"固定的な型に分類しない。味方の攻撃への追従と多彩な介入が持ち味。混戦で能力を活かしやすいが保持にスキルを使うと攻撃の余裕が減る。","fwText":"MF/FWの境界は曖昧でプレイヤー・状況次第。味方からのパスやコンボを得点につなげる。黄金コンボは対処が難しいが成立難度も高い。","weak":"クナイの有効時間、ワープ後の空振り、敵味方クナイの識別、味方の攻撃を止めるリスク。","learn":"クナイの有効時間、味方の攻撃とワープのタイミング、ワープ後の通常攻撃の精度を意識。固定コンボだけでは対応できないため実戦経験を積む。","burst":"高め","mode":"簡易はクナイの水平オートエイム（発射時の位置）。標準は上下方向の自由度があるが予測・操作負担が増す。","mfEstimated":[true,false,true,false,false,false,false,true],"mfReasons":["ワープ等の介入手段から高めと推定。命中と操作精度が条件。","保持力は高いがスキル消費後の攻撃に制約","保持力と追従の自由度を考慮。スキル消費後の継続には制約。","攻撃への追従と多択対応","黄金コンボの処理困難性。ただし成立難度が高い","多彩な介入、処理後の追撃には注意","多くの役職に合わせられるがタイミング依存","クナイの圧は状況依存。即ワープが優先される場合もあるため推定。"],"fwEstimated":[true,false,true,false,false,false,false,true],"fwReasons":["MF/FWの境界が曖昧なためMFと共通の仮値。","保持力は高いがスキル消費後の攻撃に制約","MF/FWの境界が曖昧なためMFと共通の仮値。","攻撃への追従と多択対応","黄金コンボの処理困難性。ただし成立難度が高い","多彩な介入、処理後の追撃には注意","多くの役職に合わせられるがタイミング依存","MF/FWの境界が曖昧なためMFと共通の仮値。"]},"風法器":{"mf":[3,2,3.5,5,4,3,5,3],"fw":[2,2,3,3.5,4.5,2.5,4,3.5],"mfText":"中盤から浮き球や爆発で相手ゴールまで運び、相手にスキル消費を迫る。押し出しで味方の攻撃を増幅し、爆発の移動速度バフで前線を上げられる。","fwText":"至近距離の爆発は後出しの風爆発でも止めにくい場合がある。供給依存と予測の負担が大きく、使用例が少ないため評価は暫定。","weak":"止め後に球を放置すると相手の機会になる。定番コンボの対策が普及。","learn":"爆発を得点だけでなく時間稼ぎや状況作りにも活用。通常攻撃によるCT短縮を意識し、爆発がない時間は味方を頼る。","burst":"高い","mode":"簡易は止めが扱いやすい一方、爆発に威力減少があるとの所感。標準ではその減少がなく、上方向への押し出し・コンボの幅が増す。止めは球の真下を狙う必要があり難しい。簡易が主流だが標準への移行も見られる。","mfEstimated":[true,false,true,false,false,false,false,true],"mfReasons":["止め・押し出しを持つが停止後の回収に課題があるため推定。","止め後に自分が触れないと相手有利","味方支援・押し出しで前進できるが局所保持は苦手と推定。","中盤からの爆発・浮かせで攻撃展開","中盤から届く爆発。FWは至近距離で強いがサンプル不足","止め後の処理が必要。標準では上方向への押し出しも可能","味方攻撃の増幅、浮かせ、移動速度バフ","爆発への警戒と対策の普及を考慮。"],"fwEstimated":[true,true,true,true,false,true,true,true],"fwReasons":["パス依存が非常に高いとの所感から推定。","MFの局所保持の弱さを引き継ぐ仮値。","前方でも継続保持は限定的と推定。","近距離の爆発・押し出しと供給依存を考慮。","中盤から届く爆発。FWは至近距離で強いがサンプル不足","前方待機と止め後の処理の難しさから推定。","味方との攻撃増幅は可能だが中盤より支援範囲が限定的と推定。","至近距離の爆発による圧を考慮。"]},"拳":{"mf":[4.5,3.5,4,4.5,5,4.5,3.5,3.5],"fw":[4.5,3.5,4,4.5,5,4,3,3.5],"mfText":"自分で球を確保して攻撃へ移行できる。アッパーによる前方での防衛支援も重要で、命中時はGKの負担を減らす。","fwText":"前方で攻撃を重視し、自己完結したコンボを活かす。アッパーと爆発の高さ・速度・威力が得点源。","weak":"爆発の背後判定と相手介入によるOG。アッパーの命中に依存。複数採用でGKの判断負担が増えるとの所感。","learn":"アッパーの軌道予測と爆発の背後判定を意識。OG後は無理に得点を取り返そうとせず試合全体を見る。ダッシュによる通常CT回復も活用。","burst":"普通（通常CT回復で回しやすい）","mode":"簡易と標準で威力差があるとの所感。その他の差は重要視せず、数値補正なし。","mfEstimated":[false,true,true,false,false,false,true,true],"mfReasons":["単独で獲得から得点まで可能","アッパー・ダッシュと通常CT回復の手数から推定。","前方防衛・自己完結した攻撃を考慮。","ダッシュの機動力と通常CT回復","高度・威力・速度の複合。爆発が主な得点源","アッパー命中時の前方防衛。FWは攻撃重視","単独でも成立するがアッパートスなどの支援も可能と推定。","攻撃への警戒はあるが持続的な圧とは異なると推定。"],"fwEstimated":[false,true,true,false,false,false,true,true],"fwReasons":["単独で獲得から得点まで可能","MFと同じ保持手段を持つため共通仮値。","前方での攻撃・阻止能力から推定。","ダッシュの機動力と通常CT回復","高度・威力・速度の複合。爆発が主な得点源","アッパー命中時の前方防衛。FWは攻撃重視","単独攻撃を優先するFWとして推定。","MFと同様、攻撃への警戒を考慮。"]},"剣士":{"mf":[3.5,3,4.5,4,3.5,4.5,5,3.5],"fw":[3,3,4,3.5,4,3.5,4.5,3.5],"mfText":"横に広いアッパーで浮いた球の勢いを活かして方向を変え、浮きを継続する。遠隔爆発で相手のコンボを妨害し、味方の攻撃の締めに合わせられる。","fwText":"MFでの遠隔爆発・浮き球への介入を前方の得点機会に活かす想定。FW固有の聞き取りが不足しているため全軸は推定。","weak":"ダッシュ斬りの硬直と末端判定、通常CT回復なし。アッパーは拳より低く横に広い。単発爆発は通常で止まりやすい。","learn":"アッパーは予測・反応が必要。ダッシュ斬りには硬直があり、爆発単発は通常攻撃でも止まりやすいので、味方の展開や球の勢いを活かす。","burst":"普通","mode":"簡易は自動照準で意図せず後方に爆発が飛ぶことがある。標準の詳細比較は未確認。","mfEstimated":[true,false,false,false,true,false,false,true],"mfReasons":["横幅のあるアッパー・遠隔爆発とダッシュ硬直を考慮。","維持は普通との所感","浮きの継続と方向変更","ダッシュ斬りと前線での展開","単独爆発は予測されやすいが味方の攻撃への合わせは強い。","コンボ妨害・逆利用。GK支援は中程度","前線で味方と合わせやすい","ゴール正面への圧とコンボ妨害への警戒から推定。"],"fwEstimated":[true,true,true,true,true,true,true,true],"fwReasons":["MFの獲得手段を持つが前方待機の役割から推定。","MFの維持が普通という所感を暫定流用。","浮きの継続・前方での介入から推定。","ダッシュ斬りと味方への合わせ、硬直を考慮。","前方の機会を爆発などで処理する能力を推定。","妨害は強いがFWでは守備参加が少ないと推定。","MFの連携能力と前方待機を考慮。","ゴール正面への圧を考慮した推定。"]},"水法器":{"mf":[3,2,3.5,4,3.5,4,5,4],"fw":[3,2,3.5,4,4,2.5,4,5],"mfText":"引き寄せでGKを助け、味方の攻撃に合わせて展開する。罠・爆発を支援に活かしやすいが、予測された攻撃は通常でも止まりやすい。","fwText":"前方で罠の設置・温存と引き寄せの読み合いを行い、GKの判断を難しくする。罠未設置でも複数択の警戒を迫れる。","weak":"予測されると通常やスキルで処理されやすく維持力は低い。簡易の方向制約とOGに注意。","learn":"MFは味方と引き寄せを合わせる。FWは罠を置くか温存するかの読み合いを重視。後方に球があるときの爆発方向に注意。","burst":"高め","mode":"簡易は爆発が自分から球の方向、罠がゴール方向に制約されるため方向ずれ・OGに注意。標準は爆発の位置・罠の方向を自由に選べ、防衛にも応用できる一方、引き寄せや視点操作が難しい。簡易がまだ主流で標準が増加傾向。","mfEstimated":[true,false,true,false,false,false,false,false],"mfReasons":["引き寄せで介入できるが通常攻撃で止められやすいことを考慮。","引き寄せ・罠・爆発は予測されると通常でも止まる","罠・引き寄せで支援可能だが維持力は低いとの所感から推定。","引き寄せと罠で展開・逆サイドへの送球","複数択の読み合い。予測された攻撃には弱い","MFの引き寄せでGK救援。FW防衛は未確認","味方攻撃に引き寄せを重ねる。FWは読み合いも重視","罠設置・未設置両方の圧。FWはゴール前の揺さぶり"],"fwEstimated":[true,false,true,false,false,true,false,false],"fwReasons":["引き寄せと罠の読み合いを考慮。自力獲得の比較は未確認。","引き寄せ・罠・爆発は予測されると通常でも止まる","前方への圧は高いが継続保持とは異なるため推定。","引き寄せと罠で展開・逆サイドへの送球","複数択の読み合い。予測された攻撃には弱い","前方待機と標準モードの防衛への応用を考慮。","味方攻撃に引き寄せを重ねる。FWは読み合いも重視","罠設置・未設置両方の圧。FWはゴール前の揺さぶり"]}};
 
 const RESEARCH_COLORS={"弓":"#38bdf8","大剣":"#fbbf24","雷":"#c4a5ff","風法器":"#34d399","拳":"#f87171","剣士":"#cbd5e1","水法器":"#60a5fa"};
 let researchPos="MF",researchView="table",researchRole="大剣",researchGuidePos="GK",researchGuideRole="大剣";
 function researchRoles(pos){return pos==="GK"?Object.keys(GK_DATA):Object.keys(FIELD_RESEARCH);}
 function researchAxes(pos){return pos==="GK"?GK_AXES:FIELD_AXES;}
 function researchValues(role,pos){return pos==="GK"?GK_DATA[role].stats:FIELD_RESEARCH[role][pos.toLowerCase()];}
+function researchEstimated(role,pos,i){return pos!=="GK"&&FIELD_RESEARCH[role][pos.toLowerCase()+"Estimated"][i];}
 function researchButton(label,active,action){return '<button type="button" class="preset-btn '+(active?"active":"")+'" aria-pressed="'+String(active)+'" onclick="'+action+'">'+label+'</button>';}
 function setResearchPos(pos){if(!["GK","MF","FW"].includes(pos))return;researchPos=pos;if(!researchRoles(pos).includes(researchRole))researchRole="大剣";renderResearchComparison();}
 function setResearchView(view){if(!["table","radar","detail"].includes(view))return;researchView=view;renderResearchComparison();}
@@ -3756,11 +3757,11 @@ function researchRadar(role,pos){const ax=researchAxes(pos),vs=researchValues(ro
 for(let i=1;i<=5;i++)out+='<polygon points="'+poly(i/5)+'" fill="none" stroke="#475569"/>';
 ax.forEach((x,i)=>{out+='<path d="M180 146 L'+pt(i,1).join(" ")+'" stroke="#334155"/>';});
 if(vs.every(Number.isFinite))out+='<polygon points="'+vs.map((v,i)=>pt(i,v/5).join(",")).join(" ")+'" fill="'+c+'" fill-opacity=".20" stroke="'+c+'" stroke-width="2"/>';
-vs.forEach((v,i)=>{const p=positions[i];if(Number.isFinite(v)){const t=pt(i,v/5);out+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.5" fill="'+c+'"/>';}out+='<text x="'+p[0]+'" y="'+p[1]+'" fill="#e2e8f0" text-anchor="middle" font-size="12">'+ax[i][2]+'</text><text x="'+p[0]+'" y="'+(p[1]+17)+'" fill="'+c+'" text-anchor="middle" font-size="15" font-weight="700">'+(v===null?"—":v)+'</text>';});
-return out+'</svg>'+(vs.includes(null)?'<p class="research-note">未評価を0と扱わず、欠損のあるレーダーは点のみ表示します。</p>':'');}
-function researchFieldDetail(role,pos){const d=FIELD_RESEARCH[role],v=researchValues(role,pos);return '<div class="research-detail"><h3 style="color:'+RESEARCH_COLORS[role]+'">'+role+' '+pos+'</h3><p>'+d[pos.toLowerCase()+"Text"]+'</p><p><strong>課題：</strong>'+d.weak+'</p><p><strong>上達のポイント：</strong>'+d.learn+'</p><p><strong>爆発依存：</strong>'+d.burst+'</p><p><strong>操作モード：</strong>'+d.mode+'</p><details><summary>8軸の暫定評価と根拠</summary><div class="research-reasons">'+FIELD_AXES.map((a,i)=>'<div><strong>'+a[1]+' '+(v[i]===null?"未評価":v[i]+' / 5')+'</strong><p class="research-note">'+(v[i]===null?"この位置では数値化に十分な情報がない。 ":"")+d.reason[i]+'</p></div>').join("")+'</div></details></div>';}
-function renderResearchComparison(){const root=document.getElementById("research-compare");if(!root)return;const rs=researchRoles(researchPos),ax=researchAxes(researchPos);let h='<div class="card-title">役職比較｜8軸</div><div class="research-controls" role="group" aria-label="ポジション">'+["GK","MF","FW"].map(p=>researchButton(p,p===researchPos,"setResearchPos('"+p+"')")).join("")+'</div><div class="research-controls" role="group" aria-label="比較表示">'+[["table","比較表"],["radar","レーダー"],["detail","役職詳細・根拠"]].map(x=>researchButton(x[1],x[0]===researchView,"setResearchView('"+x[0]+"')")).join("")+'</div><p class="research-note">'+(researchPos==="GK"?"合意済みのGK評価値を維持。":"聞き取りに基づくAI暫定案（未承認）。未評価＝情報不足。雷はMF/FW共通の仮値、剣士FWは保留。")+' 1〜5の相対評価。勝率・公式性能・総合順位ではありません。</p>';
-if(researchView==="table"){h+='<div class="research-scroll"><table class="research-table"><thead><tr><th scope="col">評価項目</th>'+rs.map(r=>'<th scope="col" style="color:'+RESEARCH_COLORS[r]+'">'+r+'</th>').join("")+'</tr></thead><tbody>'+ax.map((a,i)=>'<tr><th scope="row">'+a[1]+'</th>'+rs.map(r=>{const v=researchValues(r,researchPos)[i];return '<td>'+(v===null?"—":'<strong style="color:'+RESEARCH_COLORS[r]+'">'+v+'</strong><div class="bar-bg"><div class="bar-fill" style="width:'+v*20+'%;background:'+RESEARCH_COLORS[r]+'"></div></div>')+'</td>';}).join("")+'</tr>').join("")+'</tbody></table></div><details><summary>評価軸の定義</summary>'+ax.map(a=>'<p class="research-note"><strong>'+a[1]+'：</strong>'+a[3]+'</p>').join("")+'</details>';}
+vs.forEach((v,i)=>{const p=positions[i];if(Number.isFinite(v)){const t=pt(i,v/5);out+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.5" fill="'+(researchEstimated(role,pos,i)?"#fcd34d":c)+'"/>';}out+='<text x="'+p[0]+'" y="'+p[1]+'" fill="#e2e8f0" text-anchor="middle" font-size="12">'+ax[i][2]+'</text><text x="'+p[0]+'" y="'+(p[1]+17)+'" fill="'+(researchEstimated(role,pos,i)?"#fcd34d":c)+'" text-anchor="middle" font-size="15" font-weight="700">'+(v===null?"—":v+(researchEstimated(role,pos,i)?"＊":""))+'</text>';});
+return out+'</svg>'+(pos!=="GK"?'<p class="research-note">黄色・＊は聞き取りが不足している項目を補完した推定値。すべて定性評価です。</p>':'');}
+function researchFieldDetail(role,pos){const d=FIELD_RESEARCH[role],v=researchValues(role,pos);return '<div class="research-detail"><h3 style="color:'+RESEARCH_COLORS[role]+'">'+role+' '+pos+'</h3><p>'+d[pos.toLowerCase()+"Text"]+'</p><p><strong>課題：</strong>'+d.weak+'</p><p><strong>上達のポイント：</strong>'+d.learn+'</p><p><strong>爆発依存：</strong>'+d.burst+'</p><p><strong>操作モード：</strong>'+d.mode+'</p><details><summary>8軸の暫定評価と根拠</summary><div class="research-reasons">'+FIELD_AXES.map((a,i)=>'<div><strong>'+a[1]+' '+(v[i]+' / 5'+(researchEstimated(role,pos,i)?" ＊推定評価":" 暫定評価"))+'</strong><p class="research-note">'+d[pos.toLowerCase()+"Reasons"][i]+'</p></div>').join("")+'</div></details></div>';}
+function renderResearchComparison(){const root=document.getElementById("research-compare");if(!root)return;const rs=researchRoles(researchPos),ax=researchAxes(researchPos);let h='<div class="card-title">役職比較｜8軸</div><div class="research-controls" role="group" aria-label="ポジション">'+["GK","MF","FW"].map(p=>researchButton(p,p===researchPos,"setResearchPos('"+p+"')")).join("")+'</div><div class="research-controls" role="group" aria-label="比較表示">'+[["table","比較表"],["radar","レーダー"],["detail","役職詳細・根拠"]].map(x=>researchButton(x[1],x[0]===researchView,"setResearchView('"+x[0]+"')")).join("")+'</div><p class="research-note">'+(researchPos==="GK"?"合意済みのGK評価値を維持。":"聞き取りに基づく暫定評価（試用了承済み）。＊は補完した推定値。雷はMF/FW共通の仮値、剣士FWは全軸推定。")+' 1〜5の相対評価。勝率・公式性能・総合順位ではありません。</p>';
+if(researchView==="table"){h+='<div class="research-scroll"><table class="research-table"><thead><tr><th scope="col">評価項目</th>'+rs.map(r=>'<th scope="col" style="color:'+RESEARCH_COLORS[r]+'">'+r+'</th>').join("")+'</tr></thead><tbody>'+ax.map((a,i)=>'<tr><th scope="row">'+a[1]+'</th>'+rs.map(r=>{const v=researchValues(r,researchPos)[i];return '<td>'+(v===null?"—":'<strong style="color:'+(researchEstimated(r,researchPos,i)?"#fcd34d":RESEARCH_COLORS[r])+'">'+v+(researchEstimated(r,researchPos,i)?"＊":"")+'</strong><div class="bar-bg"><div class="bar-fill" style="width:'+v*20+'%;background:'+RESEARCH_COLORS[r]+'"></div></div>')+'</td>';}).join("")+'</tr>').join("")+'</tbody></table></div><details><summary>評価軸の定義</summary>'+ax.map(a=>'<p class="research-note"><strong>'+a[1]+'：</strong>'+a[3]+'</p>').join("")+'<p class="research-note">基準：5=突出した強み、4.5=非常に高い、4=高い、3.5=やや高い、3=標準、2.5=やや苦手、2=苦手、1.5=非常に苦手、1=ほとんど発揮できない。操作難度や勝率ではありません。</p></details>';}
 else{h+='<div class="research-controls" role="group" aria-label="役職">'+rs.map(r=>researchButton(r,r===researchRole,"setResearchRole('"+r+"')")).join("")+'</div>';if(researchView==="radar")h+=researchRadar(researchRole,researchPos);else if(researchPos==="GK"){const d=GK_DATA[researchRole];h+='<div class="research-detail"><h3>'+researchRole+'GK</h3><p>'+d.concept+'</p><p>'+d.pros+'</p><p>'+d.cons+'</p><details><summary>評価軸の定義と値</summary>'+ax.map((a,i)=>'<p class="research-note">'+a[1]+' '+d.stats[i]+'：'+a[3]+'</p>').join("")+'</details></div>';}else h+=researchFieldDetail(researchRole,researchPos);h+='<div class="research-controls"><button type="button" class="preset-btn" onclick="openResearchGuide()">この役職の攻略へ</button><button type="button" class="preset-btn" onclick="filterResearchCombos(researchRole);document.getElementById(\'research-combo-list\').scrollIntoView({block:\'start\'})">CT・コンボへ</button></div>';}
 root.innerHTML=h;}
 function setResearchGuidePos(pos){if(!["GK","MF","FW"].includes(pos))return;researchGuidePos=pos;renderResearchGuide();}
@@ -3787,7 +3788,7 @@ let opponents=[{role:"大剣",pos:"GK"},{role:"大剣",pos:"MF"},{role:"雷",pos
 function diagnosis(own,opp){const out=[],has=(t,r)=>t.some(p=>p.role===r),gk=own[0].role,og=opp[0].role,clay=opp.filter(p=>p.role==="大剣").length;const say=(title,desc)=>out.push({title,desc});
 if(clay>=2)say("ダブル大剣への注意","地上での単発対面・中盤回収が厳しくなる可能性。孤立した選手で対面を続けず、複数人の連携と回収役を検討。");
 if(gk==="大剣"&&has(opp,"弓")&&(has(opp,"風法器")||has(opp,"雷")))say("大剣GKの高空連携対策","相手の風＋弓または雷＋弓の高空連携に注意。味方に遠隔・対空カバー役を確保する。");
-if(gk==="弓")say("弓GKの前線維持条件",own.some(p=>p.pos==="MF"&&p.role==="大剣")?"MF大剣による中盤遮断が弓GKの負担を軽減しうる。":"前線回収と連続攻撃への対応が重要。MFの回収役を確認。");
+if(gk==="弓")say("弓GKの前線維持条件",own.some(p=>p.pos==="MF"&&p.role==="大剣")?"大剣MFの中盤遮断は有効な場合もあるが、停止・溜めの判定による介入干渉に注意。":"前線回収と連続攻撃への対応が重要。MFの回収役を確認。");
 if(gk==="雷")say("雷GKの回収・追撃","クナイや止め後のボールに味方が追撃できる配置を確認。");
 if(gk==="風法器")say("風GKのCT管理","爆発が使える時は高空対応と前出しが安定しやすい。使用後の空白を味方で埋める。");
 if(og==="大剣"&&has(own,"弓")&&(has(own,"風法器")||has(own,"雷")))say("相手大剣GKへの高空連携","風＋弓・雷＋弓の連携が成立する候補。CT、位置、味方と相手の迎撃次第で成功は変わる。");
