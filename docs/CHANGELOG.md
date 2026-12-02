@@ -34,3 +34,12 @@
 ## Project Foundation 1.0 フェーズ2
 
 現在地・現行要件・設計判断・出典索引を整備。既存文書の旧記述を履歴として参照できるようにし、正式仕様への導線を統一。実装基準はv26.3.1。アプリ、評価、保存・外部連携の契約は同一。
+
+
+## Project Foundation 1.0 統合準備
+
+- [PR #12](https://github.com/Doncha6010/kinetic-kick-sim/pull/12)、`9b58507`。現状、旧資料、データ契約、UI基準候補と未確認事項を監査。
+- [PR #13](https://github.com/Doncha6010/kinetic-kick-sim/pull/13)、`d3d40d2`。現在地・要件・判断・出典の正本を整理し、Codex Cloudでの起動検証を記録。
+- [PR #14](https://github.com/Doncha6010/kinetic-kick-sim/pull/14)、`54e59cf`。ChatGPT・Gemini・Codexのレビュー手順、記録と依頼資料の下書き生成を追加。
+- [PR #15](https://github.com/Doncha6010/kinetic-kick-sim/pull/15)、`0ec6b15`。静的確認、Chromium操作テスト、GitHub Actionsを導入。[フェーズ4のCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46896022689) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件。
+- 上記のコミットと各PRを保持したままmain向け統合候補を準備。安定版v26.3.1のHTML3件をバイト単位で照合する。評価値・ゲーム仕様・データ契約は同一。統合PRではActionsを再実行し、結果をChecksで確認する。

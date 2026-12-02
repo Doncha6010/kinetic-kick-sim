@@ -19,8 +19,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - name: Verify release HTML for Foundation phase 4 or app-unchanged PRs
-        if: github.head_ref == 'test/foundation-1-0-quality' || contains(github.event.pull_request.labels.*.name, 'app-unchanged')
+      - name: Verify release HTML for Foundation or app-unchanged PRs
+        if: github.head_ref == 'test/foundation-1-0-quality' || github.head_ref == 'docs/foundation-1-0-integration' || contains(github.event.pull_request.labels.*.name, 'app-unchanged')
         run: npm run test:unchanged
       - run: npx playwright install --with-deps chromium
       - run: npm test
