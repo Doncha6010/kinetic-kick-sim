@@ -24,3 +24,6 @@ SRC-GOOGLE-CACHE: https://developers.google.com/apps-script/reference/cache/cach
 |DATA-06|P1|日時分単位で試合グループ化、matchIdはシート9列に保存されない|同分の別試合・コピー再出力を検証し、既存CSV互換を保つ方式を検討|
 ## 次の入力
 スプレッドシートのタブ名、A〜I列のヘッダー、集計・重複除外に関係する数式、可能なら匿名化した例を確認する。実URL、ID、認証情報、実メンバー名、戦績原本の公開は不要。現時点のデータ契約の照合はロガーと提示GASの2系統のみ。シート実体・デプロイ・本番動作は未検証。
+
+## Excel原本との追加照合
+SRC-SHEET-003を受領。戦績ログが先頭でGASの書込先と一致する。I列には846件の数値、I1は空欄。重複除外ログのA:H式でOGが除外されている。[SHEET_AUDIT.md](SHEET_AUDIT.md) を参照。ライブGoogle Sheetsの式・権限・デプロイは引き続き未確認。
