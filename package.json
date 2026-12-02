@@ -1,0 +1,17 @@
+{
+  "name": "kinetic-kick-sim-tests",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.22.3" },
+  "scripts": {
+    "test": "npm run test:static && npm run test:browser",
+    "test:static": "node --test tests/static.test.mjs",
+    "test:browser": "playwright test",
+    "test:unchanged": "node tests/unchanged.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "acorn": "8.15.0",
+    "parse5": "7.3.0"
+  }
+}

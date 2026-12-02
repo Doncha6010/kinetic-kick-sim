@@ -30,3 +30,16 @@
 利用者提供のUI修正仕様に基づき、index.htmlのみ変更。選択ボタンの明るい塗り・役職色と4+3配置、役割/上達/課題/操作モードの文章ブロック、定義dl・9段階凡例、推定値の「推」チップ・斜線バー・レーダー中抜き、FAB短縮と92px余白、コンボ絞り込み整列。評価値・研究本文・保存キー・データ契約・戦術ボード・統計は変更しない。旧比較UI削除に伴う memberTeams/currentChaosAssignments 宣言欠落を復元。実機確認は別途。
 
 検証結果：修正前の起動時 `ReferenceError: memberTeams is not defined` を模擬DOMで再現。修正後は起動、メンバー描画、手動赤青割当・解除、6/8人の3種振分、転送用データ生成、アラート開閉、リセット、GK/MF/FWと3ビュー、全役職の本文保持、推定表示、9段階凡例、コンボ絞り込み、3v3/4v4編成について227チェック通過。JS構文3本通過。FIELD_RESEARCH/FIELD_AXES/GK_DATA/旧編成計算不変。実ブラウザのCSS描画、Android・Discord小窓での実機確認、公開配信は未確認。
+
+## Project Foundation 1.0 フェーズ2
+
+現在地・現行要件・設計判断・出典索引を整備。既存文書の旧記述を履歴として参照できるようにし、正式仕様への導線を統一。実装基準はv26.3.1。アプリ、評価、保存・外部連携の契約は同一。
+
+
+## Project Foundation 1.0 統合準備
+
+- [PR #12](https://github.com/Doncha6010/kinetic-kick-sim/pull/12)、`9b58507`。現状、旧資料、データ契約、UI基準候補と未確認事項を監査。
+- [PR #13](https://github.com/Doncha6010/kinetic-kick-sim/pull/13)、`d3d40d2`。現在地・要件・判断・出典の正本を整理し、Codex Cloudでの起動検証を記録。
+- [PR #14](https://github.com/Doncha6010/kinetic-kick-sim/pull/14)、`54e59cf`。ChatGPT・Gemini・Codexのレビュー手順、記録と依頼資料の下書き生成を追加。
+- [PR #15](https://github.com/Doncha6010/kinetic-kick-sim/pull/15)、`0ec6b15`。静的確認、Chromium操作テスト、GitHub Actionsを導入。[フェーズ4のCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46896022689) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件。
+- 上記のコミットと各PRを保持したままmain向け統合候補を準備。安定版v26.3.1のHTML3件をバイト単位で照合する。評価値・ゲーム仕様・データ契約は同一。統合PRではActionsを再実行し、結果をChecksで確認する。
