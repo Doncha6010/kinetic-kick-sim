@@ -42,4 +42,4 @@
 - [PR #13](https://github.com/Doncha6010/kinetic-kick-sim/pull/13)、`d3d40d2`。現在地・要件・判断・出典の正本を整理し、Codex Cloudでの起動検証を記録。
 - [PR #14](https://github.com/Doncha6010/kinetic-kick-sim/pull/14)、`54e59cf`。ChatGPT・Gemini・Codexのレビュー手順、記録と依頼資料の下書き生成を追加。
 - [PR #15](https://github.com/Doncha6010/kinetic-kick-sim/pull/15)、`0ec6b15`。静的確認、Chromium操作テスト、GitHub Actionsを導入。[フェーズ4のCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46896022689) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件。
-- 上記のコミットと各PRを保持したままmain向け統合候補を準備。安定版v26.3.1のHTML3件をバイト単位で照合する。評価値・ゲーム仕様・データ契約は同一。統合PRではActionsを再実行し、結果をChecksで確認する。
+- 上記のコミットと各PRを保持し、[PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) をマージコミット `75e9eb76c0ef1880598b9a0dd422dd0e79312c6e` でmainへ統合。安定版v26.3.1のHTML3件はバイト単位で一致。[統合PRのCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46897347436) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件、想定外の失敗0件。
