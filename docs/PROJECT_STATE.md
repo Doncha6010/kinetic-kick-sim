@@ -1,6 +1,6 @@
 # 現在地 — Project Foundation 1.0
 
-2026-12-02時点。現行安定版は v26.3.1、実装基準は [main の固定コミット](https://github.com/Doncha6010/kinetic-kick-sim/tree/6fb5dc3f560d2809ed10e40de3d94e576bc851fd)。Foundation 1.0の4段階をmain向け統合PRにまとめ、マージ判断を待つ。各段階のPRと成果は [CHANGELOG.md](CHANGELOG.md) を参照。この文書は現在地の入口。タスク開始時に最新の参照を確認する。
+2026-12-02時点。現行安定版は v26.3.1、実装基準は [main の固定コミット](https://github.com/Doncha6010/kinetic-kick-sim/tree/6fb5dc3f560d2809ed10e40de3d94e576bc851fd)。Foundation 1.0の4段階は [PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) でmainへ統合済み。統合コミットは `75e9eb76c0ef1880598b9a0dd422dd0e79312c6e`。各段階のPRと成果は [CHANGELOG.md](CHANGELOG.md) を参照。この文書は現在地の入口。タスク開始時に最新の参照を確認する。
 
 ## 実装済み
 
@@ -30,7 +30,7 @@ GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定�
 
 ## 次の作業と未確認事項
 
-- 監査、知識基盤、共同レビュー、自動テストの4段階を統合候補に含めた。統合レビューではHTML3件の一致と自動テストの実行結果を確認する。運営者によるマージ判断と配信確認は別工程。
+- 運営者の承認を受け、監査・知識基盤・共同レビュー・自動テストをコミット履歴ごとmainへ統合した。HTML3件はv26.3.1と一致。[統合PRのCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46897347436) は成功。配信の確認結果はCIと区別する。
 - 共同レビューは [依頼テンプレート](REVIEW_REQUEST.md) から開始する。Codexが差分と確認結果を整理し、ChatGPTが仕様、[Gemini](../GEMINI.md) がUIを確認する。運営者は共有内容と、仕様変更・統合・公開の可否を判断する。指摘の採否と確認結果は [レビュー記録](REVIEW_LOG.md) を参照。
 - v26.4の編成は新8軸の使い方、人数・操作モード、相乗・介入の条件を合意する。v27の統計は旧8列／新9列、OG不明と0、負得点、分単位の日時衝突を扱う。現行の日時シリアル値の表示変換は実装済み。
 - フェーズ4の基準結果は静的8件・Chromiumの操作20件が成功、既知の失敗1件、想定外の失敗0件。主要画面の起動、比較、編成、転送、保存復元、合成CSVをカバーする。矢印・反射など未自動化の機能、Android Chrome・Discord実機、他ブラウザ、公開配信は未検証。[TEST_PLAN.md](TEST_PLAN.md) に対応表と実行手順を記録した。監査で示した入力処理の安全性レビューも未完了。

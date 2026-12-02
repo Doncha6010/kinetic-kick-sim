@@ -2,11 +2,11 @@
 
 開始時は [AGENTS.md](../AGENTS.md) と [PROJECT_STATE.md](PROJECT_STATE.md) を読み、最新の対象SHAと分野別の正式仕様を確認する。用件に応じて [要件](REQUIREMENTS.md)、[判断台帳](DECISIONS.md)、[出典索引](SOURCE_INDEX.md) を参照する。
 
-## 統合レビューの引き継ぎ
+## Foundation 1.0統合後の引き継ぎ
 
-1. [変更履歴](CHANGELOG.md) からPR #12〜15と各段階の成果を確認する。mainに含める変更の確認は統合PRの差分を使う。
+1. [変更履歴](CHANGELOG.md) からPR #12〜15と各段階の成果を確認する。mainへの統合差分は [PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) で確認できる。
 2. [テスト計画](TEST_PLAN.md) から再実行手順・合格範囲・未検証範囲を確認する。統合PRのChecksでHTMLの一致と自動テストの結果を確認する。
-3. UI-01は [ロードマップ](ROADMAP.md) の改善課題として引き継ぐ。統合・公開・次の機能開発は運営者がそれぞれ判断する。
+3. UI-01は [ロードマップ](ROADMAP.md) の改善課題として引き継ぐ。次の機能開発は運営者の着手判断を待つ。
 
 ## 新しいチャットの開始文
 
