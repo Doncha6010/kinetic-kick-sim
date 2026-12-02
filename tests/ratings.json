@@ -1,0 +1,340 @@
+{
+  "gk": {
+    "弓": [
+      2.5,
+      5.0,
+      2.0,
+      5.0,
+      3.0,
+      4.0,
+      2.0,
+      4.0
+    ],
+    "大剣": [
+      5.0,
+      2.0,
+      5.0,
+      3.0,
+      4.5,
+      3.0,
+      5.0,
+      4.5
+    ],
+    "雷": [
+      4.0,
+      3.5,
+      4.5,
+      3.5,
+      3.5,
+      5.0,
+      4.0,
+      5.0
+    ],
+    "風法器": [
+      3.5,
+      4.5,
+      2.0,
+      4.0,
+      5.0,
+      2.5,
+      3.0,
+      4.0
+    ]
+  },
+  "field": {
+    "弓": {
+      "mf": [
+        3.0,
+        2.5,
+        5.0,
+        4.0,
+        4.0,
+        4.0,
+        4.5,
+        1.5
+      ],
+      "mfEstimated": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fw": [
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        4.5,
+        2.0,
+        3.0,
+        1.5
+      ],
+      "fwEstimated": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    "大剣": {
+      "mf": [
+        4.0,
+        5.0,
+        4.0,
+        4.0,
+        4.5,
+        4.5,
+        3.0,
+        5.0
+      ],
+      "mfEstimated": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fw": [
+        2.0,
+        4.0,
+        3.5,
+        3.0,
+        4.5,
+        3.0,
+        2.5,
+        4.0
+      ],
+      "fwEstimated": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "雷": {
+      "mf": [
+        4.5,
+        4.5,
+        4.0,
+        4.5,
+        4.5,
+        4.0,
+        4.5,
+        3.5
+      ],
+      "mfEstimated": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "fw": [
+        4.5,
+        4.5,
+        4.0,
+        4.5,
+        4.5,
+        4.0,
+        4.5,
+        3.5
+      ],
+      "fwEstimated": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "風法器": {
+      "mf": [
+        3.0,
+        2.0,
+        3.5,
+        5.0,
+        4.0,
+        3.0,
+        5.0,
+        3.0
+      ],
+      "mfEstimated": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "fw": [
+        2.0,
+        2.0,
+        3.0,
+        3.5,
+        4.5,
+        2.5,
+        4.0,
+        3.5
+      ],
+      "fwEstimated": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "拳": {
+      "mf": [
+        4.5,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        4.5,
+        3.5,
+        3.5
+      ],
+      "mfEstimated": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "fw": [
+        4.5,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        4.0,
+        3.0,
+        3.5
+      ],
+      "fwEstimated": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    "剣士": {
+      "mf": [
+        3.5,
+        3.0,
+        4.5,
+        4.0,
+        3.5,
+        4.5,
+        5.0,
+        3.5
+      ],
+      "mfEstimated": [
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "fw": [
+        3.0,
+        3.0,
+        4.0,
+        3.5,
+        4.0,
+        3.5,
+        4.5,
+        3.5
+      ],
+      "fwEstimated": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "水法器": {
+      "mf": [
+        3.0,
+        2.0,
+        3.5,
+        4.0,
+        3.5,
+        4.0,
+        5.0,
+        4.0
+      ],
+      "mfEstimated": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "fw": [
+        3.0,
+        2.0,
+        3.5,
+        4.0,
+        4.0,
+        2.5,
+        4.0,
+        5.0
+      ],
+      "fwEstimated": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    }
+  }
+}
