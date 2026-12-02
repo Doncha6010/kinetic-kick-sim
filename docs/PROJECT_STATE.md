@@ -1,0 +1,39 @@
+# 現在地 — Project Foundation 1.0
+
+2026-12-02時点。現行安定版は v26.3.1、実装基準は [main の固定コミット](https://github.com/Doncha6010/kinetic-kick-sim/tree/6fb5dc3f560d2809ed10e40de3d94e576bc851fd)。フェーズ2の起点は [監査PR #12 の先端](https://github.com/Doncha6010/kinetic-kick-sim/tree/9b585078e2022a1dba4bef7cc6d12eb77057fb92)。この文書は現在地の入口。タスク開始時に最新の参照を確認する。
+
+## 実装済み
+
+| ページ | 現行機能 |
+|---|---|
+| [index.html](../index.html) | GK/MF/FWの比較表・単体レーダー・詳細、役職攻略、CT/コンボの絞り込み、3v3/4v4の編成・敵味方診断、チーム振り分け・共有、アラート、ボードへの転送。v26.3.1でAndroidのフィードバックに基づき比較UIを改善し、起動時に必要なチーム状態の宣言を復元 |
+| [tactical-board.html](../tactical-board.html) | SVGコート、配置、矢印と向き、3枠のスキル範囲、拡大・回転、2D壁反射、JSON/SVG出力。機能・レイアウト基準はv26.2.1、表示版はv26.3 |
+| [stats.html](../stats.html) | 8必須列のCSVをブラウザ内で集計。実人数で形式を判定し、日時で試合をまとめ、勝敗と重複を確認。OGは未参照 |
+
+GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定性8軸（112項目、うち推定53）。編成計算はGK8軸とフィールド旧5軸の加重モデル。合意済み評価・暫定評価・推定の区分は [EVALUATION.md](EVALUATION.md) と [FIELD_RESEARCH.md](FIELD_RESEARCH.md) を参照。
+
+## 正式な参照先
+
+| 確認したいこと | 正本・参照先 |
+|---|---|
+| 現在地・次の段階 | この文書、次期作業の順序は [ROADMAP.md](ROADMAP.md) |
+| 有効な要件と保護対象 | [REQUIREMENTS.md](REQUIREMENTS.md) |
+| 仕様を選んだ理由と証拠の範囲 | [DECISIONS.md](DECISIONS.md)、[SOURCE_INDEX.md](SOURCE_INDEX.md) |
+| ゲームルール・CT・コート | [GAME_SPEC.md](GAME_SPEC.md)。実測・画像近似・未測定の区分も参照 |
+| 攻略と研究本文 | [GK_GROWTH.md](GK_GROWTH.md)、[FIELD_RESEARCH.md](FIELD_RESEARCH.md)、定性的な戦術背景は [TACTICS.md](TACTICS.md) |
+| 評価値・編成計算 | GK値・編成式は [EVALUATION.md](EVALUATION.md)。MF/FWの値・確度・根拠は [FIELD_RESEARCH.md](FIELD_RESEARCH.md)。EVALUATIONのフィールド表は照合用。実装済み処理の確認は基準SHAのHTML |
+| 保存・データ契約 | [SYSTEM_SPEC.md](SYSTEM_SPEC.md)。ロガーと提示GASの照合証跡は [DATA_CONTRACT_AUDIT.md](DATA_CONTRACT_AUDIT.md) |
+| 現行UI・検証 | [UI_GUIDELINES.md](UI_GUIDELINES.md)、[TEST_PLAN.md](TEST_PLAN.md)。画像資料と候補は [DESIGN_BASELINE.md](DESIGN_BASELINE.md) |
+| 変更履歴・旧判断 | [CHANGELOG.md](CHANGELOG.md)、[HISTORICAL_RECONCILIATION.md](HISTORICAL_RECONCILIATION.md) |
+
+仕様とコードの食い違いは、両方の参照と影響を記録して運営者と確認する。試用・推定・旧仕様・未確認の扱いは [REQUIREMENTS.md](REQUIREMENTS.md) を参照。
+
+## 次の作業と未確認事項
+
+- フェーズ2の文書をレビューする。後続のフェーズ3（共同レビュー運用）、フェーズ4（再実行可能なテストとCI）、機能変更には別途着手判断が必要。
+- v26.4の編成は新8軸の使い方、人数・操作モード、相乗・介入の条件を合意する。v27の統計は旧8列／新9列、OG不明と0、負得点、分単位の日時衝突を扱う。現行の日時シリアル値の表示変換は実装済み。
+- 過去の模擬DOM227チェックは履歴上の実績。現行の全機能のブラウザ回帰、Android Chrome・Discord実機、公開配信の確認は残る。監査で示した入力処理の安全性レビューも未完了。
+- ロガー原本と提示GAS、Excelエクスポートは既存監査で照合済み。ライブSheetsの式・列・権限、実デプロイとの一致、記録成功、重複制御の実環境挙動は未確認。
+- コート測定・概略図・SVG実装は実施済み。再提出・再測定はFoundationの前提から外す。未測定の射程・CT短縮条件、ゲーム更新時の差、過去分析の完全再現は未確認として保持する。
+
+課題の詳細は [FOUNDATION_AUDIT.md](FOUNDATION_AUDIT.md) の AUD-01〜15 と後段の追補を参照。
