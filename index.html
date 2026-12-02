@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v26.3</title>
+  <title>キネティックキック 戦術・編成シミュレーター v26.3.1</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -35,7 +35,7 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
-      padding-bottom: 80px;
+      padding-bottom: 92px;
     }
 
     header {
@@ -1317,13 +1317,65 @@ body.compact-embed .shared-nav-hint{display:block}
 
 /* v26.3 research comparison: mobile-first, scoped */
 #research-compare,#research-field-guide{min-width:0;overflow-wrap:anywhere} .research-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0} .research-controls .preset-btn{min-height:38px;white-space:normal} .research-controls .slot-select{width:auto;max-width:100%;min-width:100px;flex:1} .research-scroll{overflow-x:auto;max-width:100%;margin:8px 0} .research-table{min-width:620px;width:100%;border-collapse:separate;border-spacing:0} .research-table th:first-child{position:sticky;left:0;z-index:1;background:#1e293b;min-width:96px;max-width:125px;white-space:normal} .research-table td{min-width:64px;text-align:center} .research-table .bar-bg{height:5px;margin:4px 0} .research-note{color:var(--text-sub);font-size:.85rem;margin:6px 0} .research-detail{padding:10px;border:1px solid var(--border);border-radius:8px;margin:8px 0} .research-detail p{margin:6px 0} .research-radar{display:block;width:min(100%,380px);height:auto;margin:8px auto} .research-combos tr[hidden],#research-field-guide[hidden],#gk-growth-guide[hidden]{display:none!important} .research-reasons{display:grid;gap:6px;margin:8px 0} .research-reasons div{border-bottom:1px solid var(--border);padding:4px 0} @media(max-width:640px){.research-table{min-width:560px}.research-table th,.research-table td{padding:6px 4px;font-size:.8rem}.research-combos table,.research-combos tbody,.research-combos tr,.research-combos td{display:block;width:100%;min-width:0!important;white-space:normal}.research-combos thead{display:none}.research-combos tr{border:1px solid var(--border);border-radius:8px;margin:8px 0;padding:8px}.research-combos td{padding:4px;border:0;text-align:left}.research-controls .preset-btn{flex:0 1 auto}}
+/* v26.3.1 Android feedback: scoped to research views and FAB. */
+#research-compare .research-controls .preset-btn.active,#research-guide-tabs .preset-btn.active,#research-field-guide .research-controls .preset-btn.active{background:var(--accent);color:#0f172a;font-weight:800;border-color:var(--accent)}
+#research-compare .research-controls .preset-btn,#research-guide-tabs .preset-btn,#research-field-guide .research-controls .preset-btn,.research-combo-controls .preset-btn,.research-combo-controls select{min-height:44px}
+.research-controls.research-role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.research-role-grid .preset-btn{min-width:0;width:100%;padding:7px 4px;overflow-wrap:anywhere;border-color:var(--role-color);color:var(--text-main);background:#0f172a;line-height:1.35}
+#research-compare .research-role-grid .preset-btn.active,#research-field-guide .research-role-grid .preset-btn.active{background:var(--role-color);border-color:var(--role-color);color:#0f172a;font-weight:800}
+.research-role-grid .preset-btn.active::before{content:"✓ ";font-weight:800}
+@media(min-width:1000px){body:not(.compact-embed) .research-role-grid.seven{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.research-detail{display:grid;gap:10px;background:#0f172a;padding:12px}
+.research-detail-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.research-detail-head h3{font-size:1.12rem;line-height:1.4;margin:0}
+.research-burst-pill{font-size:.75rem;font-weight:700;background:#1e293b;border:1px solid var(--border);border-radius:999px;color:#e2e8f0;padding:4px 9px}
+.research-block{min-width:0;border-radius:8px;padding:10px 12px;border-left:3px solid var(--role-color);background:#152033}
+.research-block h4{color:#f8fafc;font-size:.91rem;font-weight:800;margin:0 0 6px;line-height:1.4}
+.research-detail .research-block p{font-size:.9rem;line-height:1.7;color:#e2e8f0;margin:0;overflow-wrap:anywhere}
+.research-block.review{background:#173044;border-left-color:var(--accent)}
+.research-block.risk{background:#3b3022;border-left-color:#fbbf24}
+.research-block.mode{background:#0b1222;border:1px solid var(--border)}
+.research-disclosure>summary{display:list-item;list-style-position:inside;background:#1e293b;border:1px solid var(--border);color:var(--accent);border-radius:8px;padding:10px 12px;min-height:44px;font-weight:700;cursor:pointer;line-height:1.5}
+.research-disclosure[open]>summary{margin-bottom:10px}
+.research-def-list{margin:8px 0}
+.research-def-list dt{color:var(--text-main);font-weight:700;font-size:.9rem}
+.research-def-list dd{color:#cbd5e1;font-size:.84rem;margin:2px 0 10px;padding-bottom:8px;border-bottom:1px solid rgba(51,65,85,.6);line-height:1.65}
+.research-scale{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.research-scale-item{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:#0b1222;color:#e2e8f0;font-size:.8rem;line-height:1.5}
+.research-scale-item b{min-width:2.1em;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
+.research-table th:first-child{color:#e2e8f0}
+.research-table thead th:not(:first-child){border-top:3px solid var(--role-color)}
+.research-table .bar-bg{height:8px}
+.research-score{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap}
+.research-score strong{font-variant-numeric:tabular-nums}
+.est-badge{display:inline-block;vertical-align:middle;border:1px dashed #94a3b8;border-radius:4px;color:#cbd5e1;font-size:.64rem;line-height:1.1;padding:2px 3px;white-space:nowrap;font-weight:600}
+.research-table .bar-fill.estimated{background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(15,23,42,.58) 3px 6px)!important}
+.research-annotation{color:#cbd5e1;font-size:.82rem;margin:6px 0;line-height:1.5}
+.research-reasons>div{padding:8px 0}
+.research-reasons strong{color:#f8fafc;font-size:.86rem}
+.research-reasons p{color:#cbd5e1;line-height:1.65}
+.fab-btn .fab-short{display:none}
+body.compact-embed{padding-bottom:92px}
+body.compact-embed .fab-btn{padding:10px 14px;font-size:.82rem;bottom:12px;right:12px;min-height:44px}
+body.compact-embed .fab-btn .fab-full{display:none}
+body.compact-embed .fab-btn .fab-short{display:inline}
+@media(max-width:640px){
+.research-role-grid .preset-btn{font-size:.82rem;min-height:44px}
+.research-controls.research-combo-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.research-combo-controls label{grid-column:1/-1;color:#e2e8f0;font-size:.85rem}
+.research-combo-controls .slot-select{width:100%;min-width:0}
+.research-combo-controls .preset-btn{white-space:nowrap}
+.fab-btn{padding:10px 14px;font-size:.82rem;bottom:12px;right:12px;min-height:44px}
+.fab-btn .fab-full{display:none}
+.fab-btn .fab-short{display:inline}
+}
 </style>
 </head>
 <body>
 
 <div id="toast-container"></div>
 
-<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.3｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
+<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.3.1｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
 
 <div class="container">
   <!-- Navigation -->
@@ -1338,7 +1390,7 @@ body.compact-embed .shared-nav-hint{display:block}
       <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:12px;">
         王道・基本・実戦派生の候補。成立にはCT・位置・球の軌道・相手の介入が関係し、得点を保証しません。
       </p>
-      <div class="research-controls"><label for="research-combo-filter">役職を絞り込む</label><select id="research-combo-filter" class="slot-select" onchange="filterResearchCombos(this.value)"></select><button class="preset-btn" type="button" onclick="filterResearchCombos('all')">全役職</button></div>
+      <div class="research-controls research-combo-controls"><label for="research-combo-filter">役職を絞り込む</label><select id="research-combo-filter" class="slot-select" onchange="filterResearchCombos(this.value)"></select><button class="preset-btn" type="button" onclick="filterResearchCombos('all')">全役職</button></div>
       <p class="gk25-note" id="research-combo-note"></p>
       <div class="table-wrap research-combos" id="research-combo-list">
         <table>
@@ -1811,8 +1863,8 @@ body.compact-embed .shared-nav-hint{display:block}
   </div>
 </div>
 
-<button class="fab-btn" onclick="openAlertModal()">
-  <span>⚠️ 試合中アラート確認</span>
+<button type="button" class="fab-btn" aria-label="試合中アラート確認" onclick="openAlertModal()">
+  <span class="fab-full" aria-hidden="true">⚠️ 試合中アラート確認</span><span class="fab-short" aria-hidden="true">⚠️ 対策</span>
 </button>
 
 <div id="alert-modal" class="modal-overlay" onclick="closeAlertModal(event)">
@@ -3246,6 +3298,10 @@ body.compact-embed .shared-nav-hint{display:block}
   }
 
 
+  // v26.3.1: restore team state declarations.
+  let memberTeams = {};
+  let currentChaosAssignments = {};
+
   function renderMembers() {
     const grid = document.getElementById('member-grid');
     grid.innerHTML = MEMBERS.map((m, idx) => {
@@ -3749,7 +3805,7 @@ function researchRoles(pos){return pos==="GK"?Object.keys(GK_DATA):Object.keys(F
 function researchAxes(pos){return pos==="GK"?GK_AXES:FIELD_AXES;}
 function researchValues(role,pos){return pos==="GK"?GK_DATA[role].stats:FIELD_RESEARCH[role][pos.toLowerCase()];}
 function researchEstimated(role,pos,i){return pos!=="GK"&&FIELD_RESEARCH[role][pos.toLowerCase()+"Estimated"][i];}
-function researchButton(label,active,action){return '<button type="button" class="preset-btn '+(active?"active":"")+'" aria-pressed="'+String(active)+'" onclick="'+action+'">'+label+'</button>';}
+function researchButton(label,active,action,role){return '<button type="button" class="preset-btn '+(active?"active":"")+'"'+(role?' style="--role-color:'+RESEARCH_COLORS[role]+'"':'')+' aria-pressed="'+String(active)+'" onclick="'+action+'">'+label+'</button>';}
 function setResearchPos(pos){if(!["GK","MF","FW"].includes(pos))return;researchPos=pos;if(!researchRoles(pos).includes(researchRole))researchRole="大剣";renderResearchComparison();}
 function setResearchView(view){if(!["table","radar","detail"].includes(view))return;researchView=view;renderResearchComparison();}
 function setResearchRole(role){if(!researchRoles(researchPos).includes(role))return;researchRole=role;renderResearchComparison();}
@@ -3757,16 +3813,40 @@ function researchRadar(role,pos){const ax=researchAxes(pos),vs=researchValues(ro
 for(let i=1;i<=5;i++)out+='<polygon points="'+poly(i/5)+'" fill="none" stroke="#475569"/>';
 ax.forEach((x,i)=>{out+='<path d="M180 146 L'+pt(i,1).join(" ")+'" stroke="#334155"/>';});
 if(vs.every(Number.isFinite))out+='<polygon points="'+vs.map((v,i)=>pt(i,v/5).join(",")).join(" ")+'" fill="'+c+'" fill-opacity=".20" stroke="'+c+'" stroke-width="2"/>';
-vs.forEach((v,i)=>{const p=positions[i];if(Number.isFinite(v)){const t=pt(i,v/5);out+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.5" fill="'+(researchEstimated(role,pos,i)?"#fcd34d":c)+'"/>';}out+='<text x="'+p[0]+'" y="'+p[1]+'" fill="#e2e8f0" text-anchor="middle" font-size="12">'+ax[i][2]+'</text><text x="'+p[0]+'" y="'+(p[1]+17)+'" fill="'+(researchEstimated(role,pos,i)?"#fcd34d":c)+'" text-anchor="middle" font-size="15" font-weight="700">'+(v===null?"—":v+(researchEstimated(role,pos,i)?"＊":""))+'</text>';});
-return out+'</svg>'+(pos!=="GK"?'<p class="research-note">黄色・＊は聞き取りが不足している項目を補完した推定値。すべて定性評価です。</p>':'');}
-function researchFieldDetail(role,pos){const d=FIELD_RESEARCH[role],v=researchValues(role,pos);return '<div class="research-detail"><h3 style="color:'+RESEARCH_COLORS[role]+'">'+role+' '+pos+'</h3><p>'+d[pos.toLowerCase()+"Text"]+'</p><p><strong>課題：</strong>'+d.weak+'</p><p><strong>上達のポイント：</strong>'+d.learn+'</p><p><strong>爆発依存：</strong>'+d.burst+'</p><p><strong>操作モード：</strong>'+d.mode+'</p><details><summary>8軸の暫定評価と根拠</summary><div class="research-reasons">'+FIELD_AXES.map((a,i)=>'<div><strong>'+a[1]+' '+(v[i]+' / 5'+(researchEstimated(role,pos,i)?" ＊推定評価":" 暫定評価"))+'</strong><p class="research-note">'+d[pos.toLowerCase()+"Reasons"][i]+'</p></div>').join("")+'</div></details></div>';}
-function renderResearchComparison(){const root=document.getElementById("research-compare");if(!root)return;const rs=researchRoles(researchPos),ax=researchAxes(researchPos);let h='<div class="card-title">役職比較｜8軸</div><div class="research-controls" role="group" aria-label="ポジション">'+["GK","MF","FW"].map(p=>researchButton(p,p===researchPos,"setResearchPos('"+p+"')")).join("")+'</div><div class="research-controls" role="group" aria-label="比較表示">'+[["table","比較表"],["radar","レーダー"],["detail","役職詳細・根拠"]].map(x=>researchButton(x[1],x[0]===researchView,"setResearchView('"+x[0]+"')")).join("")+'</div><p class="research-note">'+(researchPos==="GK"?"合意済みのGK評価値を維持。":"聞き取りに基づく暫定評価（試用了承済み）。＊は補完した推定値。雷はMF/FW共通の仮値、剣士FWは全軸推定。")+' 1〜5の相対評価。勝率・公式性能・総合順位ではありません。</p>';
-if(researchView==="table"){h+='<div class="research-scroll"><table class="research-table"><thead><tr><th scope="col">評価項目</th>'+rs.map(r=>'<th scope="col" style="color:'+RESEARCH_COLORS[r]+'">'+r+'</th>').join("")+'</tr></thead><tbody>'+ax.map((a,i)=>'<tr><th scope="row">'+a[1]+'</th>'+rs.map(r=>{const v=researchValues(r,researchPos)[i];return '<td>'+(v===null?"—":'<strong style="color:'+(researchEstimated(r,researchPos,i)?"#fcd34d":RESEARCH_COLORS[r])+'">'+v+(researchEstimated(r,researchPos,i)?"＊":"")+'</strong><div class="bar-bg"><div class="bar-fill" style="width:'+v*20+'%;background:'+RESEARCH_COLORS[r]+'"></div></div>')+'</td>';}).join("")+'</tr>').join("")+'</tbody></table></div><details><summary>評価軸の定義</summary>'+ax.map(a=>'<p class="research-note"><strong>'+a[1]+'：</strong>'+a[3]+'</p>').join("")+'<p class="research-note">基準：5=突出した強み、4.5=非常に高い、4=高い、3.5=やや高い、3=標準、2.5=やや苦手、2=苦手、1.5=非常に苦手、1=ほとんど発揮できない。操作難度や勝率ではありません。</p></details>';}
-else{h+='<div class="research-controls" role="group" aria-label="役職">'+rs.map(r=>researchButton(r,r===researchRole,"setResearchRole('"+r+"')")).join("")+'</div>';if(researchView==="radar")h+=researchRadar(researchRole,researchPos);else if(researchPos==="GK"){const d=GK_DATA[researchRole];h+='<div class="research-detail"><h3>'+researchRole+'GK</h3><p>'+d.concept+'</p><p>'+d.pros+'</p><p>'+d.cons+'</p><details><summary>評価軸の定義と値</summary>'+ax.map((a,i)=>'<p class="research-note">'+a[1]+' '+d.stats[i]+'：'+a[3]+'</p>').join("")+'</details></div>';}else h+=researchFieldDetail(researchRole,researchPos);h+='<div class="research-controls"><button type="button" class="preset-btn" onclick="openResearchGuide()">この役職の攻略へ</button><button type="button" class="preset-btn" onclick="filterResearchCombos(researchRole);document.getElementById(\'research-combo-list\').scrollIntoView({block:\'start\'})">CT・コンボへ</button></div>';}
-root.innerHTML=h;}
+vs.forEach((v,i)=>{const p=positions[i];if(Number.isFinite(v)){const t=pt(i,v/5);out+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.5" fill="'+(researchEstimated(role,pos,i)?"#0f172a":c)+'" stroke="'+c+'" stroke-width="1.6"/>';}out+='<text x="'+p[0]+'" y="'+p[1]+'" fill="#e2e8f0" text-anchor="middle" font-size="12">'+ax[i][2]+'</text><text x="'+p[0]+'" y="'+(p[1]+17)+'" fill="'+c+'" text-anchor="middle" font-size="15" font-weight="700">'+(v===null?"—":v+(researchEstimated(role,pos,i)?"○":""))+'</text>';});
+return out+'</svg>'+(pos!=="GK"?'<p class="research-note">○（中抜き）は聞き取りが不足している項目を補完した推定値。すべて定性評価です。</p>':'');}
+function researchEstimateBadge(){return '<span class="est-badge" aria-label="推定評価" title="補完した推定値">推</span>';}
+function researchFieldDetail(role,pos){
+  const d=FIELD_RESEARCH[role],v=researchValues(role,pos);
+  const block=(kind,title,body)=>'<section class="research-block '+kind+'"><h4>'+title+'</h4><p>'+body+'</p></section>';
+  return '<div class="research-detail" style="--role-color:'+RESEARCH_COLORS[role]+'"><div class="research-detail-head"><h3 style="color:'+RESEARCH_COLORS[role]+'">'+role+' '+pos+'</h3><span class="research-burst-pill">爆発依存: '+d.burst+'</span></div>'
+    +block("","役割・立ち回り",d[pos.toLowerCase()+"Text"])
+    +block("review","💡 上達のポイント",d.learn)
+    +block("risk","⚠️ 課題・注意点",d.weak)
+    +block("mode","🎮 操作モード",d.mode)
+    +'<details class="research-disclosure"><summary>8軸の暫定評価と根拠</summary><div class="research-reasons">'+FIELD_AXES.map((a,i)=>'<div><strong>'+a[1]+' '+v[i]+' / 5 '+(researchEstimated(role,pos,i)?researchEstimateBadge()+' 推定評価':'暫定評価')+'</strong><p class="research-note">'+d[pos.toLowerCase()+"Reasons"][i]+'</p></div>').join("")+'</div></details></div>';
+}
+function researchDefinitions(ax,pos){
+  const scale=[[5,"突出した強み"],[4.5,"非常に高い"],[4,"高い"],[3.5,"やや高い"],[3,"標準"],[2.5,"やや苦手"],[2,"苦手"],[1.5,"非常に苦手"],[1,"ほとんど発揮できない"]];
+  return '<details class="research-disclosure"><summary>評価軸の定義・評価の前提</summary><dl class="research-def-list">'+ax.map(a=>'<dt>'+a[1]+'</dt><dd>'+a[3]+'</dd>').join("")+'</dl><h4>評価基準</h4><div class="research-scale">'+scale.map(([n,t])=>'<div class="research-scale-item"><b>'+n+'</b><span>'+t+'</span></div>').join("")+'</div><p class="research-annotation">'+(pos==="GK"?"合意済みのGK評価値を維持。":"聞き取りに基づく暫定評価（試用了承済み）。推は補完した推定値。雷はMF/FW共通の仮値、剣士FWは全軸推定。")+' 1〜5の相対評価。勝率・公式性能・総合順位ではありません。操作難度や勝率ではありません。</p></details>';
+}
+function renderResearchComparison(){
+  const root=document.getElementById("research-compare");if(!root)return;const rs=researchRoles(researchPos),ax=researchAxes(researchPos);
+  let h='<div class="card-title">役職比較｜8軸</div><div class="research-controls" role="group" aria-label="ポジション">'+["GK","MF","FW"].map(p=>researchButton(p,p===researchPos,"setResearchPos('"+p+"')")).join("")+'</div><div class="research-controls" role="group" aria-label="比較表示">'+[["table","比較表"],["radar","レーダー"],["detail","役職詳細・根拠"]].map(x=>researchButton(x[1],x[0]===researchView,"setResearchView('"+x[0]+"')")).join("")+'</div><p class="research-annotation">聞き取りに基づく暫定評価（1〜5相対値）'+(researchPos==="GK"?"":" ／ "+researchEstimateBadge()+"は補完した推定値")+'</p>';
+  if(researchView==="table"){
+    h+='<div class="research-scroll"><table class="research-table"><thead><tr><th scope="col">評価項目</th>'+rs.map(r=>'<th scope="col" style="--role-color:'+RESEARCH_COLORS[r]+';color:'+RESEARCH_COLORS[r]+'">'+r+'</th>').join("")+'</tr></thead><tbody>'+ax.map((a,i)=>'<tr><th scope="row">'+a[1]+'</th>'+rs.map(r=>{const v=researchValues(r,researchPos)[i],est=researchEstimated(r,researchPos,i);return '<td>'+(v===null?"—":'<div class="research-score"><strong style="color:'+RESEARCH_COLORS[r]+'">'+v+'</strong>'+(est?researchEstimateBadge():"")+'</div><div class="bar-bg"><div class="bar-fill'+(est?' estimated':'')+'" style="width:'+v*20+'%;background:'+RESEARCH_COLORS[r]+'"></div></div>')+'</td>';}).join("")+'</tr>').join("")+'</tbody></table></div>'+researchDefinitions(ax,researchPos);
+  }else{
+    h+='<div class="research-controls research-role-grid'+(rs.length===7?' seven':'')+'" role="group" aria-label="役職">'+rs.map(r=>researchButton(r,r===researchRole,"setResearchRole('"+r+"')",r)).join("")+'</div>';
+    if(researchView==="radar")h+=researchRadar(researchRole,researchPos);
+    else if(researchPos==="GK"){const d=GK_DATA[researchRole];h+='<div class="research-detail"><h3>'+researchRole+'GK</h3><p>'+d.concept+'</p><p>'+d.pros+'</p><p>'+d.cons+'</p><details class="research-disclosure"><summary>評価軸の定義と値</summary><dl class="research-def-list">'+ax.map((a,i)=>'<dt>'+a[1]+' '+d.stats[i]+'</dt><dd>'+a[3]+'</dd>').join("")+'</dl></details></div>';}
+    else h+=researchFieldDetail(researchRole,researchPos);
+    h+='<div class="research-controls"><button type="button" class="preset-btn" onclick="openResearchGuide()">この役職の攻略へ</button><button type="button" class="preset-btn" onclick="filterResearchCombos(researchRole);document.getElementById(\'research-combo-list\').scrollIntoView({block:\'start\'})">CT・コンボへ</button></div>'+researchDefinitions(ax,researchPos);
+  }
+  root.innerHTML=h;
+}
 function setResearchGuidePos(pos){if(!["GK","MF","FW"].includes(pos))return;researchGuidePos=pos;renderResearchGuide();}
 function setResearchGuideRole(role){if(!Object.hasOwn(FIELD_RESEARCH,role))return;researchGuideRole=role;renderResearchGuide();}
-function renderResearchGuide(){const nav=document.getElementById("research-guide-tabs"),panel=document.getElementById("research-field-guide"),gk=document.getElementById("gk-growth-guide");if(!nav||!panel||!gk)return;nav.innerHTML=["GK","MF","FW"].map(p=>researchButton(p+"攻略",researchGuidePos===p,"setResearchGuidePos('"+p+"')")).join("");gk.hidden=researchGuidePos!=="GK";panel.hidden=researchGuidePos==="GK";if(panel.hidden)return;panel.innerHTML='<p class="research-note">MFは攻守を切り替える。FWは前方で供給・カウンターを待つ。3MFは機動力・連携と熟練者の柔軟な役割交代が重要。</p><div class="research-controls">'+Object.keys(FIELD_RESEARCH).map(r=>researchButton(r,r===researchGuideRole,"setResearchGuideRole('"+r+"')")).join("")+'</div>'+researchFieldDetail(researchGuideRole,researchGuidePos)+'<p class="research-note">プレイヤーの実戦所感。未測定の性能は断定しない。</p>';}
+function renderResearchGuide(){const nav=document.getElementById("research-guide-tabs"),panel=document.getElementById("research-field-guide"),gk=document.getElementById("gk-growth-guide");if(!nav||!panel||!gk)return;nav.innerHTML=["GK","MF","FW"].map(p=>researchButton(p+"攻略",researchGuidePos===p,"setResearchGuidePos('"+p+"')")).join("");gk.hidden=researchGuidePos!=="GK";panel.hidden=researchGuidePos==="GK";if(panel.hidden)return;panel.innerHTML='<p class="research-note">MFは攻守を切り替える。FWは前方で供給・カウンターを待つ。3MFは機動力・連携と熟練者の柔軟な役割交代が重要。</p><div class="research-controls research-role-grid seven" role="group" aria-label="役職">'+Object.keys(FIELD_RESEARCH).map(r=>researchButton(r,r===researchGuideRole,"setResearchGuideRole('"+r+"')",r)).join("")+'</div>'+researchFieldDetail(researchGuideRole,researchGuidePos)+'<p class="research-note">プレイヤーの実戦所感。未測定の性能は断定しない。</p>';}
 function openResearchGuide(){switchTab("tab-matchup",document.getElementById("nav-gk-guide"));researchGuideRole=researchRole;setResearchGuidePos(researchPos);if(researchPos==="GK")selectGrowthRole({"弓":"bow","大剣":"clay","雷":"electro","風法器":"wind"}[researchRole]);}
 function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEARCH,role))return;const sel=document.getElementById("research-combo-filter"),root=document.getElementById("research-combo-list"),note=document.getElementById("research-combo-note");if(!sel||!root||!note)return;if(!sel.options.length)sel.innerHTML='<option value="all">全役職</option>'+Object.keys(FIELD_RESEARCH).map(r=>'<option>'+r+'</option>').join("");sel.value=role;root.querySelectorAll("tbody tr").forEach(tr=>{tr.hidden=role!=="all"&&tr.cells[0].textContent.trim()!==role;});note.textContent=role==="all"?"役職を選択すると成立条件・注意点を確認できます。":FIELD_RESEARCH[role].weak+" "+FIELD_RESEARCH[role].mode;}
 
