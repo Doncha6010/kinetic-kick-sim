@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>キネティックキック 戦術・編成シミュレーター v26.2.1</title>
+  <title>キネティックキック 戦術・編成シミュレーター v26.3（評価案）</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -1314,50 +1314,33 @@ body.compact-embed .shared-nav-hint{display:block}
 .team-transfer-row select{min-width:0;width:100%;background:var(--bg-dark);border:1px solid var(--border);color:var(--text-main);padding:6px 3px;border-radius:6px;min-height:40px}
 .team-transfer-row small{grid-column:1/-1;color:var(--text-sub);font-size:.75rem}
 @media(max-width:720px){.team-transfer-list{grid-template-columns:1fr}}
+
+/* v26.3 research comparison: mobile-first, scoped */
+#research-compare,#research-field-guide{min-width:0;overflow-wrap:anywhere} .research-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0} .research-controls .preset-btn{min-height:38px;white-space:normal} .research-controls .slot-select{width:auto;max-width:100%;min-width:100px;flex:1} .research-scroll{overflow-x:auto;max-width:100%;margin:8px 0} .research-table{min-width:620px;width:100%;border-collapse:separate;border-spacing:0} .research-table th:first-child{position:sticky;left:0;z-index:1;background:#1e293b;min-width:96px;max-width:125px;white-space:normal} .research-table td{min-width:64px;text-align:center} .research-table .bar-bg{height:5px;margin:4px 0} .research-note{color:var(--text-sub);font-size:.85rem;margin:6px 0} .research-detail{padding:10px;border:1px solid var(--border);border-radius:8px;margin:8px 0} .research-detail p{margin:6px 0} .research-radar{display:block;width:min(100%,380px);height:auto;margin:8px auto} .research-combos tr[hidden],#research-field-guide[hidden],#gk-growth-guide[hidden]{display:none!important} .research-reasons{display:grid;gap:6px;margin:8px 0} .research-reasons div{border-bottom:1px solid var(--border);padding:4px 0} @media(max-width:640px){.research-table{min-width:560px}.research-table th,.research-table td{padding:6px 4px;font-size:.8rem}.research-combos table,.research-combos tbody,.research-combos tr,.research-combos td{display:block;width:100%;min-width:0!important;white-space:normal}.research-combos thead{display:none}.research-combos tr{border:1px solid var(--border);border-radius:8px;margin:8px 0;padding:8px}.research-combos td{padding:4px;border:0;text-align:left}.research-controls .preset-btn{flex:0 1 auto}}
 </style>
 </head>
 <body>
 
 <div id="toast-container"></div>
 
-<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.2.1｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
+<header class="shared-header"><div class="shared-head-row"><h1>⚽ キネティックキック</h1><button type="button" class="shared-compact" aria-pressed="false" onclick="toggleCompactEmbedMode()">小窓表示</button></div><p class="shared-head-sub">v26.3（評価案）｜戦術・編成・上達支援ツール（コミュニティ制作）</p></header>
 
 <div class="container">
   <!-- Navigation -->
-  <nav class="nav-tabs shared-nav" aria-label="機能ナビゲーション"><span class="nav-group-label">メイン機能</span><button type="button" class="tab-btn active" aria-current="page" data-ui-nav="roles" data-tab-target="tab-roles" onclick="switchTab('tab-roles',this)">役職・コンボ</button><button type="button" class="tab-btn" data-ui-nav="party" data-tab-target="tab-party" onclick="switchTab('tab-party',this)">編成シミュ</button><button type="button" class="tab-btn" id="nav-gk-guide" data-ui-nav="guide" data-tab-target="tab-matchup" onclick="switchTab('tab-matchup',this)">GK攻略</button><a class="tab-btn" data-ui-nav="board" href="./tactical-board.html">戦術ボード ↗</a><a class="tab-btn" data-ui-nav="stats" href="./stats.html">実戦統計 ↗</a><span class="nav-group-label nav-group-divider">カスタム戦用</span><button type="button" class="tab-btn" data-ui-nav="members" data-tab-target="tab-members" onclick="switchTab('tab-members',this)">チーム振り分け</button><button type="button" class="tab-btn" data-ui-nav="alerts" data-tab-target="tab-draft" onclick="switchTab('tab-draft',this)">事前アラート</button></nav><p class="shared-nav-hint">横にスライドして全機能を表示 →</p>
+  <nav class="nav-tabs shared-nav" aria-label="機能ナビゲーション"><span class="nav-group-label">メイン機能</span><button type="button" class="tab-btn active" aria-current="page" data-ui-nav="roles" data-tab-target="tab-roles" onclick="switchTab('tab-roles',this)">役職・コンボ</button><button type="button" class="tab-btn" data-ui-nav="party" data-tab-target="tab-party" onclick="switchTab('tab-party',this)">編成シミュ</button><button type="button" class="tab-btn" id="nav-gk-guide" data-ui-nav="guide" data-tab-target="tab-matchup" onclick="switchTab('tab-matchup',this)">役職攻略</button><a class="tab-btn" data-ui-nav="board" href="./tactical-board.html">戦術ボード ↗</a><a class="tab-btn" data-ui-nav="stats" href="./stats.html">実戦統計 ↗</a><span class="nav-group-label nav-group-divider">カスタム戦用</span><button type="button" class="tab-btn" data-ui-nav="members" data-tab-target="tab-members" onclick="switchTab('tab-members',this)">チーム振り分け</button><button type="button" class="tab-btn" data-ui-nav="alerts" data-tab-target="tab-draft" onclick="switchTab('tab-draft',this)">事前アラート</button></nav><p class="shared-nav-hint">横にスライドして全機能を表示 →</p>
 
   <!-- TAB 1: ROLE PARAMETERS & COMBOS -->
   <div id="tab-roles" class="tab-content active">
-    <div class="card">
-      <div class="card-title">
-        <span>🔍 ポジション＆役職パラメーター比較（実戦反映版）</span>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <button id="mode-vanguard-btn" class="preset-btn active" onclick="setRoleMode('vanguard')">⚔️ フィールド（MF / FW）パラメーター（全7役職）</button>
-        <button id="mode-gk-btn" class="preset-btn" onclick="setRoleMode('gk')">🛡️ GKパラメーター（4役職）</button>
-      </div>
-
-      <div id="vanguard-view">
-      <div id="role-Selector-pills" class="role-pills"></div>
-
-      <div class="grid-2" style="align-items: center;">
-        <div class="canvas-container">
-          <canvas id="radarCanvas" width="360" height="340"></canvas>
-          <p style="font-size:0.75rem; color:var(--text-sub); margin-top:4px;">※複数役職をONにすると重ねて比較できます</p>
-        </div>
-        <div id="role-detail-panel"></div>
-      </div>
-      </div>
-      <div id="gk25-view" hidden></div>
-      <button id="gk-growth-link" class="preset-btn" type="button" hidden style="margin-top:12px;min-height:44px;" onclick="switchTab('tab-matchup',document.getElementById('nav-gk-guide'));selectGrowthView('roles')">GK攻略・上達ガイドを見る →</button>
-    </div>
+    <section class="card" id="research-compare" aria-label="役職比較"></section>
 
     <div class="card">
-      <div class="card-title">📖 全7役職 スキルCT＆網羅コンボリスト（通常1回＝爆発1.5秒短縮 / 通常CT 1.5秒）</div>
+      <div class="card-title">スキルCT・コンボ一覧（通常CT 1.5秒／通常命中で爆発CT 1.5秒短縮）</div>
       <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:12px;">
-        <span class="combo-badge badge-gold">王道コンボ</span>：キネティックキックで超有名。決まれば確定級だが警戒もされやすい。／ <span class="combo-badge badge-basic">基本コンボ</span>：これがないと役職が成立しない基本の型。
+        王道・基本・実戦派生の候補。成立にはCT・位置・球の軌道・相手の介入が関係し、得点を保証しません。
       </p>
-      <div class="table-wrap">
+      <div class="research-controls"><label for="research-combo-filter">役職を絞り込む</label><select id="research-combo-filter" class="slot-select" onchange="filterResearchCombos(this.value)"></select><button class="preset-btn" type="button" onclick="filterResearchCombos('all')">全役職</button></div>
+      <p class="gk25-note" id="research-combo-note"></p>
+      <div class="table-wrap research-combos" id="research-combo-list">
         <table>
           <thead>
             <tr>
@@ -1418,7 +1401,7 @@ body.compact-embed .shared-nav-hint{display:block}
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-gold">王道</span>爆発 ＋ 通常 ＋ クナイ ＋ ワープ ＋ 通常</div>
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-basic">基本</span>クナイ ＋ ワープ ＋ 通常</div>
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-basic">実戦</span>ワープ ＋ 通常 ／ ワープ ＋ 通常 ＋ クナイ</div>
-                <div style="font-size:0.78rem; color:var(--text-sub);">💡 備考：一つのコンボだけでもシュートの択が非常に多く、（おそらく）全武器種で最も型が分かれる武器。サポート型、メインアタッカー型、妨害特化型、GK型、DF型、連携型など様々な型がありパラメーターだけでは測れない奥深さがある。</div>
+                <div style="font-size:0.78rem; color:var(--text-sub);">状況・味方の攻撃に合わせる自由度が高い。クナイの有効時間とワープ後の操作精度に注意。固定タイプ分類はしない。</div>
               </td>
             </tr>
             <tr>
@@ -1460,7 +1443,7 @@ body.compact-embed .shared-nav-hint{display:block}
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-gold">王道</span>引き寄せ ＋ 設置 ＋ 爆発</div>
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-basic">基本</span>引き寄せ ＋ 設置 ／ 設置 ＋ 引き寄せ</div>
                 <div style="margin-bottom:4px;"><span class="combo-badge badge-basic">実戦</span>引き寄せ ＋ 設置 ＋ 通常 ／ 設置 ＋ 引き寄せ ＋ 通常 ／ 通常 ＋ 爆発</div>
-                <div style="font-size:0.78rem; color:var(--text-sub);">💡 備考：MF時は引き寄せカバーや設置パス、サポート爆発が光る万能型。FW時はGKの隙を突く引き寄せ、設置罠の強烈な圧、初動乱戦の爆発、オフサイド戦術で無双する凶暴な点取り屋に変貌する。</div>
+                <div style="font-size:0.78rem; color:var(--text-sub);">MFは引き寄せによる支援、FWは罠設置・温存の読み合い。予測されると通常攻撃でも処理されることがある。</div>
               </td>
             </tr>
           </tbody>
@@ -1594,6 +1577,7 @@ body.compact-embed .shared-nav-hint{display:block}
 
   <!-- TAB 3: GK MATCHUP & TIPS -->
   <div id="tab-matchup" class="tab-content">
+    <section class="card"><div class="card-title">役職攻略・上達ガイド</div><div id="research-guide-tabs" class="research-controls"></div><div id="research-field-guide" hidden></div></section>
     <!-- v26.1: three views, preserve all role-specific text -->
     <section class="card growth-guide" id="gk-growth-guide" aria-labelledby="growth-title">
       <div class="card-title"><h2 id="growth-title">GK攻略・上達ガイド</h2><span class="growth-kicker">基礎から実戦応用まで</span></div>
@@ -2010,6 +1994,7 @@ body.compact-embed .shared-nav-hint{display:block}
     }
   };
 
+  // v26.3: 旧5軸はv26.4の編成刷新まで既存計算互換用。
   const VANGUARD_DATA = {
     "拳": {
       concept: "インファイト・爆速回転王",
@@ -3001,9 +2986,7 @@ body.compact-embed .shared-nav-hint{display:block}
     document.getElementById(tabId).classList.add('active');
     btn.classList.add('active');
     btn.setAttribute('aria-current','page');
-    if (tabId === 'tab-roles') {
-      drawRadar();
-    }
+    if (tabId === 'tab-roles') renderResearchComparison();
   }
 
   let currentMatchFormat = '4v4';
@@ -3145,6 +3128,7 @@ body.compact-embed .shared-nav-hint{display:block}
     document.getElementById('gk-concept').textContent = GK_DATA[gk].concept;
     document.getElementById('desc-gk').textContent = GK_DATA[gk].shortDesc;
 
+    // v26.3 では旧編成計算を維持。新8軸は承認後にv26.4で連携。
     const metrics = calculatePartyMetrics(gk, fieldData);
 
     const barsContainer = document.getElementById('party-bars');
@@ -3260,183 +3244,6 @@ body.compact-embed .shared-nav-hint{display:block}
     `).join('');
   }
 
-  let currentRoleMode = 'vanguard';
-  let selectedRoles = ['拳', '弓', '大剣'];
-
-  function setRoleMode(mode) {
-    currentRoleMode = mode;
-    document.getElementById('mode-vanguard-btn').classList.toggle('active', mode === 'vanguard');
-    document.getElementById('mode-gk-btn').classList.toggle('active', mode === 'gk');
-
-    document.getElementById('vanguard-view').hidden = mode === 'gk';
-    document.getElementById('gk25-view').hidden = mode !== 'gk';
-    document.getElementById('gk-growth-link').hidden = mode !== 'gk';
-    if(mode === 'gk'){renderGK25();return;}
-    renderRolePills();
-    drawRadar();
-    renderRoleDetails();
-  }
-
-  function renderGK25(){
- const root=document.getElementById("gk25-view");if(root.dataset.ready)return;
- const roles=Object.keys(GK_DATA),color=r=>({"弓":"#38bdf8","大剣":"#fbbf24","雷":"#c4a5ff","風法器":"#34d399"})[r],name=r=>r==="風法器"?"風":r;
- const score=v=>Number.isInteger(v)?String(v):v.toFixed(1);
- const data={"弓":["前線維持・高空連携への対応","単騎の連続防衛、命中難度、長いCT","味方が前線を維持し、遠隔介入できる状況","エイム：高い／軌道予測：高い／味方依存：高い／チャージ矢CT：11秒"],
- "大剣":["単騎対面拒否・継戦・自己完結","複数人の高空連携","軌道を予測し、短CTと3溜めで自力処理できる状況","軌道予測と反応・経験が重要。遠隔連携への対応は軌道次第。"],
- "雷":["多択対応・手数・カウンター","クナイの命中・射程、止め後の追撃","対応手段を使い分け、止めから次の処理へつなげられる状況","エイム要求が高い。自己完結性4でも全状況で単独処理できるわけではない。"],
- "風法器":["前出し・高空対応・連携","爆発CT中の守備、継戦","爆発が使用可能で、味方との前線連携が成立する状況","高空対応は爆発に大きく依存。CT中は同じ評価を保証しない。"]};
- function radar(r){
-  const d=GK_DATA[r],c=color(r),pt=(i,n)=>[180+91*n*Math.sin(i*Math.PI/4),154-91*n*Math.cos(i*Math.PI/4)],poly=n=>GK_AXES.map((_,i)=>pt(i,n).join(",")).join(" ");
-  const labels=[["単騎防衛",180,18],["対高空連携",279,46],["継戦能力",312,145],["前線維持",279,252],["前出し",180,282],["対応の多様性",81,252],["自己完結性",48,145],["カウンター",81,46]];
-  return `<svg viewBox="0 0 360 316" role="img" aria-label="${name(r)}GKの8軸評価（${GK_AXES.map((a,i)=>a[1]+score(d.stats[i])).join("、")}）">
-  ${[1,2,3,4,5].map(n=>`<polygon points="${poly(n/5)}" fill="none" stroke="${n===5?"#64748b":"#334155"}" stroke-width="${n===5?1.4:1}"/>`).join("")}
-  ${GK_AXES.map((_,i)=>`<path d="M180 154 L${pt(i,1).join(" ")}" stroke="#334155" stroke-width="1"/>`).join("")}
-  <polygon points="${d.stats.map((v,i)=>pt(i,v/5).join(",")).join(" ")}" fill="${c}" fill-opacity=".23" stroke="${c}" stroke-width="2.7"/>
-  ${d.stats.map((v,i)=>`<circle cx="${pt(i,v/5)[0]}" cy="${pt(i,v/5)[1]}" r="3.6" fill="${c}"/>`).join("")}
-  ${labels.map(([label,x,y],i)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">${label}</text><text x="${x}" y="${y+18}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">${score(d.stats[i])}</text>`).join("")}</svg>`;
- }
- const table=`<table class="gk25-table" aria-label="GK性能比較"><thead><tr><th scope="col">評価項目</th>${roles.map(r=>`<th scope="col" style="--gk-role:${color(r)};color:${color(r)}">${name(r)}</th>`).join("")}</tr></thead><tbody>${GK_AXES.map((a,i)=>`<tr><th scope="row">${a[1]}</th>${roles.map(r=>{const v=GK_DATA[r].stats[i];return `<td><span class="gk25-value">${score(v)}</span><div class="bar-bg" aria-hidden="true"><div class="bar-fill" style="width:${v*20}%;background:${color(r)}"></div></div></td>`;}).join("")}</tr>`).join("")}</tbody></table>`;
- const cards=roles.map(r=>`<article class="slot-box gk25-card" style="--gk-role:${color(r)}"><div class="card-title"><h4 style="color:${color(r)}">${name(r)}GK</h4></div><div class="concept">${GK_DATA[r].concept}</div>${radar(r)}<p><strong style="color:#10b981">◎ 強み：</strong>${data[r][0]}</p><p><strong style="color:#ef4444">✕ 課題：</strong>${data[r][1]}</p><details><summary>発揮条件・詳細</summary><p><strong>条件：</strong>${data[r][2]}</p><p>${data[r][3]}</p><p>${GK_DATA[r].pros}</p><p>${GK_DATA[r].cons}</p></details></article>`).join("");
- const scenarios=GK_AXES.slice(0,5).map((a,i)=>`<div class="gk25-scenario"><h4>${a[1]}</h4>${roles.map(r=>{const v=GK_DATA[r].stats[i];return `<div class="gk25-bar"><span>${name(r)}</span><div class="gk25-track"><i style="width:${v*20}%;background:${color(r)}"></i></div><span>${score(v)}</span></div>`;}).join("")}</div>`).join("");
- root.innerHTML=`<h3 class="gk25-heading">GK性能比較｜全4役職・8項目</h3><p class="gk25-note">5段階の相対評価。数値とバーの長さで比較できます（5が最大）。公式性能値・勝率ではありません。</p>${table}<h3 class="gk25-heading">役職別プロフィール</h3><div class="gk25-grid">${cards}</div><details class="gk25-details"><summary>状況別の棒グラフ比較（5項目を一覧表示）</summary><p class="gk25-note">比較表と同じ数値を別形式で表示。CT中や技の不発時には性能が変わります。</p><div class="gk25-scenarios">${scenarios}</div></details><details class="gk25-details"><summary>評価項目の定義・評価根拠</summary><dl class="gk25-defs">${GK_AXES.map(a=>`<div><dt>${a[1]}</dt><dd>${a[3]}</dd></div>`).join("")}</dl><p class="gk25-note">根拠：コミュニティでの実戦経験と定性的な戦術検討。弓の対高空連携は5、雷の自己完結性は4に修正済み。成功率の測定は未実施。</p></details><p class="gk25-note">v25.1・2026-11-30：比較表とレーダーの表示改善（評価値はv25と同じ）。個人メタは従来のまま。掲載許可を得たコミュニティ制作ツールであり、ゲーム公式の性能評価ではありません。</p>`;
- root.dataset.ready="1";
-}
-
-  function toggleRoleSelection(role) {
-    if (selectedRoles.includes(role)) {
-      if (selectedRoles.length > 1) {
-        selectedRoles = selectedRoles.filter(r => r !== role);
-      }
-    } else {
-      selectedRoles.push(role);
-    }
-    renderRolePills();
-    drawRadar();
-    renderRoleDetails();
-  }
-
-  function renderRolePills() {
-    const dataObj = VANGUARD_DATA;
-    const container = document.getElementById('role-Selector-pills');
-    container.innerHTML = Object.keys(dataObj).map(role => {
-      const active = selectedRoles.includes(role);
-      const bg = active ? ROLE_COLORS[role] : '#0f172a';
-      return `<button class="role-pill ${active ? 'active' : ''}" style="background:${bg}; border-color:${ROLE_COLORS[role]}" onclick="toggleRoleSelection('${role}')">${role}</button>`;
-    }).join('');
-  }
-
-  function drawRadar() {
-    if(currentRoleMode === 'gk')return;
-    const canvas = document.getElementById('radarCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    const cx = w / 2;
-    const cy = h / 2 + 6;
-    const radius = 115;
-
-    const labels = ["突破・決定力", "機動力・展開", "連携・トス", "制圧・防衛干渉", "手数・爆発回転"];
-
-    const dataObj = VANGUARD_DATA;
-
-    for (let step = 1; step <= 5; step++) {
-      const r = (radius / 5) * step;
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = step === 5 ? "#475569" : "#334155";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "bold 12px sans-serif";
-    ctx.textAlign = "center";
-    for (let i = 0; i < 5; i++) {
-      const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-      const x = cx + radius * Math.cos(angle);
-      const y = cy + radius * Math.sin(angle);
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = "#334155";
-      ctx.stroke();
-
-      const lx = cx + (radius + 28) * Math.cos(angle);
-      const ly = cy + (radius + 20) * Math.sin(angle);
-      ctx.fillText(labels[i], lx, ly + 4);
-    }
-
-    selectedRoles.forEach(role => {
-      const d = dataObj[role];
-      if (!d) return;
-      const stats = d.stats;
-      const color = ROLE_COLORS[role];
-
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const r = (radius / 5) * stats[i];
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = color + "44";
-      ctx.fill();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      for (let i = 0; i < 5; i++) {
-        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const r = (radius / 5) * stats[i];
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-      }
-    });
-  }
-
-  function renderRoleDetails() {
-    if(currentRoleMode === 'gk')return;
-    const dataObj = VANGUARD_DATA;
-    const labels = ["突破・決定力", "機動力・展開", "連携・トス", "制圧・防衛干渉", "手数・爆発回転"];
-
-    const container = document.getElementById('role-detail-panel');
-    container.innerHTML = selectedRoles.map(role => {
-      const d = dataObj[role];
-      if (!d) return '';
-      const statBadges = d.stats.map((v, idx) => `<span class="badge" style="background:#0f172a; border:1px solid #334155; margin-right:4px; margin-bottom:4px;">${labels[idx]}: <strong style="color:${ROLE_COLORS[role]}">${v}</strong></span>`).join('');
-      return `
-        <div class="slot-box" style="margin-bottom:10px; border-left: 4px solid ${ROLE_COLORS[role]};">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:1rem; color:${ROLE_COLORS[role]}">${role}（${currentRoleMode === 'gk' ? 'GK' : 'MF / FW'}）</strong>
-            <span class="badge" style="background:${ROLE_COLORS[role]}22; color:${ROLE_COLORS[role]}">${d.concept}</span>
-          </div>
-          <div style="margin-bottom:8px;">${statBadges}</div>
-          <p style="font-size:0.8rem; margin-bottom:4px;"><strong style="color:#10b981;">◎ 強み：</strong>${d.pros}</p>
-          <p style="font-size:0.8rem; color:var(--text-sub);"><strong style="color:#ef4444;">✕ 弱み：</strong>${d.cons}</p>
-        </div>
-      `;
-    }).join('');
-  }
-
-  let memberTeams = {};
-  let currentChaosAssignments = {};
 
   function renderMembers() {
     const grid = document.getElementById('member-grid');
@@ -3931,14 +3738,44 @@ body.compact-embed .shared-nav-hint{display:block}
     blueAlertsDiv.innerHTML = generateAlerts(blues, blueRoles, reds, redRoles);
   }
 
+
+const FIELD_AXES=[["get","ボール獲得力","獲得","自力で球を確保する能力"],["local","局所維持力","局所維持","自分の周囲で球を保持する能力"],["front","前線維持力","前線維持","相手陣地に球を留める能力"],["advance","攻撃展開力","展開","球を運び得点機会を作る能力"],["finish","決定力","決定","得点機会を得点へ変える能力"],["defense","防衛・妨害力","妨害","相手の攻撃や連携への介入"],["support","連携・支援力","支援","味方の攻守を活かす能力"],["pressure","牽制・制圧力","牽制","相手の選択肢を制限する能力"]];
+const FIELD_RESEARCH={"弓":{"mf":[null,null,5,4,4,4,4.5,1.5],"fw":[null,null,null,null,4.5,null,null,1.5],"reason":["獲得・局所維持の比較材料不足","局所保持の比較材料不足","遠隔介入と投擲で前方の球を維持","前の球に対応し味方の攻撃を継続","速い爆発・GKの停止直後への介入。FWはパス依存","前方への遠隔妨害。後方対応は極めて弱い","剣・水の浮かせや雷のクナイとの連携","構えを回避されると不利。牽制は限定的"],"mfText":"前線維持・遠隔支援。得点だけでなく味方の攻撃を継続する。","fwText":"爆発の瞬間的な決定力が強いが、それ以外の価値は限定的。MFから必要時に前進する運用もある。","weak":"後方に抜けた球への対応、長いCT、溜めへの固執。爆発も予測されると通常攻撃で止まる場合がある。","learn":"味方の支援を優先し、確実な得点機会で決める。状況に応じて構えを捨てる。","burst":"位置依存","mode":"矢は簡易でも自動照準にならない。標準では投擲が意図しない方向に飛ぶという報告。原因は未確認。"},"大剣":{"mf":[null,5,4,4,4.5,4.5,3,5],"fw":[2,null,null,null,4.5,null,2.5,4],"reason":["FWは味方のパスに依存。MFの自力獲得の比較は未確認","短CTと停止・1溜めで維持","前に返す能力。遠隔維持とは異なる","自由時の3溜め・2溜めなど選択肢","強い3溜め。FWは供給と距離に依存、水の罠に注意","少ないスキルで球を処理。ただし停止後の放置リスク","MFからの展開は強いが味方GKとの介入干渉あり","3溜めによる圧。位置と人数で変化"],"mfText":"局所維持・牽制。短CTで相手の複数スキルによる展開を処理。","fwText":"パス供給時の決定力は高いが自力獲得は弱め。至近距離で妨害される。","weak":"横に広く前方は限定的な3溜め。背後の球を止めて危険を作る場合や味方の予定を崩す場合がある。多人数戦では妨害されやすい。","learn":"有効な位置で構え、来ない球を待ち続けない。必要なら溜めを捨てる。","burst":"低い","mode":"大きなモード差は未確認。ラグを性能評価に含めない。"},"雷":{"mf":[null,4.5,null,4.5,4.5,4,4.5,null],"fw":[null,4.5,null,4.5,4.5,4,4.5,null],"reason":["獲得力の比較は未確認","保持力は高いがスキル消費後の攻撃に制約","前線維持の比較は未確認","攻撃への追従と多択対応","黄金コンボの処理困難性。ただし成立難度が高い","多彩な介入、処理後の追撃には注意","多くの役職に合わせられるがタイミング依存","クナイの圧は状況依存。固定点は保留"],"mfText":"状況に応じて攻守へ参加。味方の攻撃に合わせる自由度が高い。","fwText":"MF/FWの固定的な区別は難しい。個人・状況で変化するため共通暫定値。","weak":"クナイの有効時間、ワープ後の空振り、敵味方クナイの識別、味方の攻撃を止めるリスク。","learn":"操作精度と状況判断を重ねて身につける。固定コンボだけに頼らない。","burst":"高め","mode":"簡易はクナイの水平オートエイム（発射時の位置）。標準は上下方向の自由度があるが予測・操作負担が増す。"},"風法器":{"mf":[null,2,null,5,4,3,5,null],"fw":[null,null,null,null,4.5,null,null,null],"reason":["自力獲得の比較は未確認","止め後に自分が触れないと相手有利","前線維持の独立した比較は未確認","中盤からの爆発・浮かせで攻撃展開","中盤から届く爆発。FWは至近距離で強いがサンプル不足","止め後の処理が必要。標準では上方向への押し出しも可能","味方攻撃の増幅、浮かせ、移動速度バフ","牽制の比較は未確認"],"mfText":"中盤からの展開・味方の性能増幅。通常だけで処理しにくい浮き球を作る。","fwText":"至近距離の爆発に可能性。ただしパス依存が非常に高くサンプル不足。","weak":"止め後に球を放置すると相手の機会になる。定番コンボの対策が普及。","learn":"爆発に目的を持たせる。通常攻撃による短縮と味方支援で次の機会を作る。","burst":"高い","mode":"簡易は止めを扱いやすいが爆発に威力減少。標準は減少効果なし、押し出しを上にも使える一方、止めは球の真下へ発動する必要があり難しい。"},"拳":{"mf":[4.5,null,null,4.5,5,4.5,null,null],"fw":[4.5,null,null,4.5,5,4,null,null],"reason":["単独で獲得から得点まで可能","保持・前線維持の比較は未確認","前線維持の比較は未確認","ダッシュの機動力と通常CT回復","高度・威力・速度の複合。爆発が主な得点源","アッパー命中時の前方防衛。FWは攻撃重視","単独成立と味方支援能力は別。比較は未確認","牽制の比較は未確認"],"mfText":"攻守両立。アッパーで前方の攻撃を処理しつつ単独で攻撃。","fwText":"攻撃重視。自力で得点までつなげられる。","weak":"爆発の背後判定と相手介入によるOG。アッパーの命中に依存。複数採用でGKの判断負担が増えるとの所感。","learn":"球の軌道を予測し、爆発のリスクを意識。OG後に無理に取り返そうとしない。","burst":"普通（通常CT回復で回しやすい）","mode":"簡易と標準で威力差があるとの所感。その他の差は重要視せず、数値補正なし。"},"剣士":{"mf":[null,3,4.5,4,null,4.5,5,null],"fw":[null,null,null,null,null,null,null,null],"reason":["自力獲得の比較は未確認","維持は普通との所感","浮きの継続と方向変更","ダッシュ斬りと前線での展開","単独決定力の比較は未確認。爆発単発は止まりやすい","コンボ妨害・逆利用。GK支援は中程度","前線で味方と合わせやすい","牽制の比較は未確認"],"mfText":"コンボ妨害・前線維持・既存の球の動きの利用。","fwText":"FW固有の情報が不足。全軸未評価。","weak":"ダッシュ斬りの硬直と末端判定、通常CT回復なし。アッパーは拳より低く横に広い。単発爆発は通常で止まりやすい。","learn":"浮き球の軌道予測、味方の攻撃への合わせ、単純な爆発を避ける判断。","burst":"普通","mode":"簡易は自動照準で意図せず後方に爆発が飛ぶことがある。標準の詳細比較は未確認。"},"水法器":{"mf":[null,2,null,4,3.5,4,5,4],"fw":[null,2,null,4,4,null,4,5],"reason":["自力獲得の比較は未確認","引き寄せ・罠・爆発は予測されると通常でも止まる","前線維持の独立した比較は未確認","引き寄せと罠で展開・逆サイドへの送球","複数択の読み合い。予測された攻撃には弱い","MFの引き寄せでGK救援。FW防衛は未確認","味方攻撃に引き寄せを重ねる。FWは読み合いも重視","罠設置・未設置両方の圧。FWはゴール前の揺さぶり"],"mfText":"引き寄せによるGK補助・味方との連携。爆発を使いやすい。","fwText":"ゴール前の罠と引き寄せの複数択。罠を温存することにも価値。","weak":"予測されると通常やスキルで処理されやすく維持力は低い。簡易の方向制約とOGに注意。","learn":"MFは味方との連携、FWは罠の設置と温存の読み合い。","burst":"高め","mode":"簡易は爆発が球方向・罠がゴール方向に制約。標準は位置や方向指定が自由になり防衛にも使えるが、引き寄せや視点操作が難化。簡易が主流だが標準が増加との所感。"}};
+
+const RESEARCH_COLORS={"弓":"#38bdf8","大剣":"#fbbf24","雷":"#c4a5ff","風法器":"#34d399","拳":"#f87171","剣士":"#cbd5e1","水法器":"#60a5fa"};
+let researchPos="MF",researchView="table",researchRole="大剣",researchGuidePos="GK",researchGuideRole="大剣";
+function researchRoles(pos){return pos==="GK"?Object.keys(GK_DATA):Object.keys(FIELD_RESEARCH);}
+function researchAxes(pos){return pos==="GK"?GK_AXES:FIELD_AXES;}
+function researchValues(role,pos){return pos==="GK"?GK_DATA[role].stats:FIELD_RESEARCH[role][pos.toLowerCase()];}
+function researchButton(label,active,action){return '<button type="button" class="preset-btn '+(active?"active":"")+'" aria-pressed="'+String(active)+'" onclick="'+action+'">'+label+'</button>';}
+function setResearchPos(pos){if(!["GK","MF","FW"].includes(pos))return;researchPos=pos;if(!researchRoles(pos).includes(researchRole))researchRole="大剣";renderResearchComparison();}
+function setResearchView(view){if(!["table","radar","detail"].includes(view))return;researchView=view;renderResearchComparison();}
+function setResearchRole(role){if(!researchRoles(researchPos).includes(role))return;researchRole=role;renderResearchComparison();}
+function researchRadar(role,pos){const ax=researchAxes(pos),vs=researchValues(role,pos),c=RESEARCH_COLORS[role],pt=(i,n)=>[180+88*n*Math.sin(i*Math.PI/4),146-88*n*Math.cos(i*Math.PI/4)],poly=n=>ax.map((_,i)=>pt(i,n).join(",")).join(" ");const positions=[[180,20],[275,43],[313,139],[275,249],[180,273],[85,249],[47,139],[85,43]];let out='<svg class="research-radar" viewBox="0 0 360 300" role="img" aria-label="'+role+' '+pos+' 8軸評価">';
+for(let i=1;i<=5;i++)out+='<polygon points="'+poly(i/5)+'" fill="none" stroke="#475569"/>';
+ax.forEach((x,i)=>{out+='<path d="M180 146 L'+pt(i,1).join(" ")+'" stroke="#334155"/>';});
+if(vs.every(Number.isFinite))out+='<polygon points="'+vs.map((v,i)=>pt(i,v/5).join(",")).join(" ")+'" fill="'+c+'" fill-opacity=".20" stroke="'+c+'" stroke-width="2"/>';
+vs.forEach((v,i)=>{const p=positions[i];if(Number.isFinite(v)){const t=pt(i,v/5);out+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.5" fill="'+c+'"/>';}out+='<text x="'+p[0]+'" y="'+p[1]+'" fill="#e2e8f0" text-anchor="middle" font-size="12">'+ax[i][2]+'</text><text x="'+p[0]+'" y="'+(p[1]+17)+'" fill="'+c+'" text-anchor="middle" font-size="15" font-weight="700">'+(v===null?"—":v)+'</text>';});
+return out+'</svg>'+(vs.includes(null)?'<p class="research-note">未評価を0と扱わず、欠損のあるレーダーは点のみ表示します。</p>':'');}
+function researchFieldDetail(role,pos){const d=FIELD_RESEARCH[role],v=researchValues(role,pos);return '<div class="research-detail"><h3 style="color:'+RESEARCH_COLORS[role]+'">'+role+' '+pos+'</h3><p>'+d[pos.toLowerCase()+"Text"]+'</p><p><strong>課題：</strong>'+d.weak+'</p><p><strong>上達のポイント：</strong>'+d.learn+'</p><p><strong>爆発依存：</strong>'+d.burst+'</p><p><strong>操作モード：</strong>'+d.mode+'</p><details><summary>8軸の暫定評価と根拠</summary><div class="research-reasons">'+FIELD_AXES.map((a,i)=>'<div><strong>'+a[1]+' '+(v[i]===null?"未評価":v[i]+' / 5')+'</strong><p class="research-note">'+(v[i]===null?"この位置では数値化に十分な情報がない。 ":"")+d.reason[i]+'</p></div>').join("")+'</div></details></div>';}
+function renderResearchComparison(){const root=document.getElementById("research-compare");if(!root)return;const rs=researchRoles(researchPos),ax=researchAxes(researchPos);let h='<div class="card-title">役職比較｜8軸</div><div class="research-controls" role="group" aria-label="ポジション">'+["GK","MF","FW"].map(p=>researchButton(p,p===researchPos,"setResearchPos('"+p+"')")).join("")+'</div><div class="research-controls" role="group" aria-label="比較表示">'+[["table","比較表"],["radar","レーダー"],["detail","役職詳細・根拠"]].map(x=>researchButton(x[1],x[0]===researchView,"setResearchView('"+x[0]+"')")).join("")+'</div><p class="research-note">'+(researchPos==="GK"?"合意済みのGK評価値を維持。":"聞き取りに基づくAI暫定案（未承認）。未評価＝情報不足。雷はMF/FW共通の仮値、剣士FWは保留。")+' 1〜5の相対評価。勝率・公式性能・総合順位ではありません。</p>';
+if(researchView==="table"){h+='<div class="research-scroll"><table class="research-table"><thead><tr><th scope="col">評価項目</th>'+rs.map(r=>'<th scope="col" style="color:'+RESEARCH_COLORS[r]+'">'+r+'</th>').join("")+'</tr></thead><tbody>'+ax.map((a,i)=>'<tr><th scope="row">'+a[1]+'</th>'+rs.map(r=>{const v=researchValues(r,researchPos)[i];return '<td>'+(v===null?"—":'<strong style="color:'+RESEARCH_COLORS[r]+'">'+v+'</strong><div class="bar-bg"><div class="bar-fill" style="width:'+v*20+'%;background:'+RESEARCH_COLORS[r]+'"></div></div>')+'</td>';}).join("")+'</tr>').join("")+'</tbody></table></div><details><summary>評価軸の定義</summary>'+ax.map(a=>'<p class="research-note"><strong>'+a[1]+'：</strong>'+a[3]+'</p>').join("")+'</details>';}
+else{h+='<div class="research-controls" role="group" aria-label="役職">'+rs.map(r=>researchButton(r,r===researchRole,"setResearchRole('"+r+"')")).join("")+'</div>';if(researchView==="radar")h+=researchRadar(researchRole,researchPos);else if(researchPos==="GK"){const d=GK_DATA[researchRole];h+='<div class="research-detail"><h3>'+researchRole+'GK</h3><p>'+d.concept+'</p><p>'+d.pros+'</p><p>'+d.cons+'</p><details><summary>評価軸の定義と値</summary>'+ax.map((a,i)=>'<p class="research-note">'+a[1]+' '+d.stats[i]+'：'+a[3]+'</p>').join("")+'</details></div>';}else h+=researchFieldDetail(researchRole,researchPos);h+='<div class="research-controls"><button type="button" class="preset-btn" onclick="openResearchGuide()">この役職の攻略へ</button><button type="button" class="preset-btn" onclick="filterResearchCombos(researchRole);document.getElementById(\'research-combo-list\').scrollIntoView({block:\'start\'})">CT・コンボへ</button></div>';}
+root.innerHTML=h;}
+function setResearchGuidePos(pos){if(!["GK","MF","FW"].includes(pos))return;researchGuidePos=pos;renderResearchGuide();}
+function setResearchGuideRole(role){if(!Object.hasOwn(FIELD_RESEARCH,role))return;researchGuideRole=role;renderResearchGuide();}
+function renderResearchGuide(){const nav=document.getElementById("research-guide-tabs"),panel=document.getElementById("research-field-guide"),gk=document.getElementById("gk-growth-guide");if(!nav||!panel||!gk)return;nav.innerHTML=["GK","MF","FW"].map(p=>researchButton(p+"攻略",researchGuidePos===p,"setResearchGuidePos('"+p+"')")).join("");gk.hidden=researchGuidePos!=="GK";panel.hidden=researchGuidePos==="GK";if(panel.hidden)return;panel.innerHTML='<p class="research-note">MFは攻守を切り替える。FWは前方で供給・カウンターを待つ。3MFは機動力・連携と熟練者の柔軟な役割交代が重要。</p><div class="research-controls">'+Object.keys(FIELD_RESEARCH).map(r=>researchButton(r,r===researchGuideRole,"setResearchGuideRole('"+r+"')")).join("")+'</div>'+researchFieldDetail(researchGuideRole,researchGuidePos)+'<p class="research-note">プレイヤーの実戦所感。未測定の性能は断定しない。</p>';}
+function openResearchGuide(){switchTab("tab-matchup",document.getElementById("nav-gk-guide"));researchGuideRole=researchRole;setResearchGuidePos(researchPos);if(researchPos==="GK")selectGrowthRole({"弓":"bow","大剣":"clay","雷":"electro","風法器":"wind"}[researchRole]);}
+function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEARCH,role))return;const sel=document.getElementById("research-combo-filter"),root=document.getElementById("research-combo-list"),note=document.getElementById("research-combo-note");if(!sel||!root||!note)return;if(!sel.options.length)sel.innerHTML='<option value="all">全役職</option>'+Object.keys(FIELD_RESEARCH).map(r=>'<option>'+r+'</option>').join("");sel.value=role;root.querySelectorAll("tbody tr").forEach(tr=>{tr.hidden=role!=="all"||false; if(role==="all"||tr.cells[0].textContent.trim()===role)tr.hidden=false;});note.textContent=role==="all"?"役職を選択すると成立条件・注意点を確認できます。":FIELD_RESEARCH[role].weak+" "+FIELD_RESEARCH[role].mode;}
+
   window.addEventListener('DOMContentLoaded', () => {
     initDiscordAndIframeSupport();
     loadCustomMembersFromStorage();
     renderPresetButtons();
     updatePartySim();
-    renderRolePills();
-    drawRadar();
-    renderRoleDetails();
+    renderResearchComparison();
+    renderResearchGuide();
+    filterResearchCombos('all');
     renderMembers();
   });
 </script>
