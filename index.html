@@ -1369,6 +1369,32 @@ body.compact-embed .fab-btn .fab-short{display:inline}
 .fab-btn .fab-full{display:none}
 .fab-btn .fab-short{display:inline}
 }
+    /* v26.4 formation only */
+    #formation264 { display:grid; grid-template-columns:minmax(15rem, 1fr) minmax(0, 2fr); gap:12px; align-items:start; padding-bottom:92px; }
+    #formation264 [hidden] { display:none !important; }
+    #formation264 .card { min-width:0; overflow-wrap:anywhere; }
+    #formation264 h2 { font-size:1.06rem; margin:.65rem 0; }
+    #formation264 h3 { font-size:.98rem; margin:.8rem 0 .45rem; }
+    #formation264 p { margin:.45rem 0; }
+    #formation264 button, #formation264 select { min-height:44px; max-width:100%; color:var(--text-main); background:#0f172a; border:1px solid #475569; border-radius:8px; padding:5px 8px; font:inherit; }
+    #formation264 button:disabled { opacity:.55; cursor:default; }
+    #formation264 button[aria-pressed="true"] { background:var(--role-color, #38bdf8); border-color:var(--role-color, #38bdf8); color:#0f172a; font-weight:bold; }
+    #formation264 :focus-visible { outline:2px solid #f8fafc; outline-offset:2px; }
+    .f264-actions { display:flex; flex-wrap:wrap; gap:6px; margin:.45rem 0; }
+    .f264-slots, .f264-roles { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .f264-roles { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .f264-slots button { text-align:left; min-width:0; }
+    .f264-slots small { display:block; }
+    #formation264 .f264-panel, #formation264 article { border:1px solid #334155; border-radius:8px; padding:8px; margin:.45rem 0; }
+    #formation264 article[data-interference] { border-inline-start:3px solid #fbbf24; }
+    #formation264 summary { cursor:pointer; margin:.4rem 0; }
+    .f264-axis { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; margin:.5rem 0; }
+    .f264-track { grid-column:1/-1; background:#0f172a; border-radius:4px; overflow:hidden; }
+    .f264-bar { display:block; height:8px; background:var(--role-color); }
+    .f264-bar.estimated { background-image:repeating-linear-gradient(135deg,transparent 0 4px,#0f172a 4px 6px); }
+    .f264-muted { color:#cbd5e1; font-size:.88rem; }
+    body.compact-embed #formation264 { grid-template-columns:minmax(0,1fr); }
+    @media(max-width:760px) { #formation264 { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -1506,125 +1532,36 @@ body.compact-embed .fab-btn .fab-short{display:inline}
 
   <!-- TAB 2: PARTY SIMULATOR -->
   <div id="tab-party" class="tab-content">
-    <div class="card">
-      <div class="card-title">
-        <span>⚽ 対戦人数モード＆おすすめ編成プリセット</span>
-        <span style="font-size:0.78rem; color:var(--text-sub);">※MF/FWのポジションはスロットごとに自由に変更可能です</span>
-      </div>
-
-      <div class="mode-switch-bar">
-        <button id="btn-mode-4v4" class="mode-switch-btn active" onclick="setMatchFormat('4v4')">🏟️ 4vs4 モード（フィールド3枠）</button>
-        <button id="btn-mode-3v3" class="mode-switch-btn" onclick="setMatchFormat('3v3')">⚡ 3vs3 モード（フィールド2枠）</button>
-      </div>
-
-      <div id="preset-container" class="preset-group"></div>
-
-      <div class="party-grid">
-        <div class="slot-box slot-gk">
-          <div class="slot-label">
-            <span>🛡️ GK（ゴールキーパー）</span>
-            <span id="gk-concept" style="color:#10b981; font-size:0.72rem;"></span>
-          </div>
-          <select id="slot-gk" class="slot-select" onchange="updatePartySim()">
-            <option value="大剣">大剣（粘り・高威圧）</option>
-            <option value="弓">弓（妨害・遠距離サポート）</option>
-            <option value="雷">雷（初動奪取・高機動カバー）</option>
-            <option value="風法器">風法器（爆発カウンター・連携）</option>
-          </select>
-          <div id="desc-gk" class="slot-desc"></div>
+    <div id="formation264" class="f264-layout">
+      <section class="card f264-editor" aria-label="味方編成">
+        <h2>味方編成</h2>
+        <div class="f264-actions" role="group" aria-label="人数">
+          <button type="button" data-f264="size" data-value="3">3v3</button>
+          <button type="button" data-f264="size" data-value="4">4v4</button>
         </div>
-
-        <div class="slot-box slot-mf" id="box-field1">
-          <div class="slot-label">
-            <span>
-              <select id="pos-field1" class="pos-select" onchange="updatePartySim(); updateBoxColors();">
-                <option value="MF" selected>MF</option>
-                <option value="FW">FW</option>
-              </select>
-            </span>
-            <span id="field1-concept" style="color:var(--accent); font-size:0.72rem;"></span>
-          </div>
-          <select id="slot-field1" class="slot-select" onchange="updatePartySim()">
-            <option value="風法器" selected>風法器</option>
-            <option value="水法器">水法器</option>
-            <option value="弓">弓</option>
-            <option value="大剣">大剣</option>
-            <option value="雷">雷</option>
-            <option value="剣士">剣士（片手剣）</option>
-            <option value="拳">拳</option>
-          </select>
-          <div id="desc-field1" class="slot-desc"></div>
+        <div id="f264-own"></div>
+        <p id="f264-opponent-summary"></p>
+        <button type="button" data-f264="tab" data-value="opponent">相手編成を編集</button>
+        <div class="f264-actions">
+          <button type="button" id="open-formation-board" data-f264="transfer">戦術ボードへ転送</button>
         </div>
-
-        <div class="slot-box slot-fw" id="box-field2">
-          <div class="slot-label">
-            <span>
-              <select id="pos-field2" class="pos-select" onchange="updatePartySim(); updateBoxColors();">
-                <option value="MF">MF</option>
-                <option value="FW" selected>FW</option>
-              </select>
-            </span>
-            <span id="field2-concept" style="color:#f87171; font-size:0.72rem;"></span>
-          </div>
-          <select id="slot-field2" class="slot-select" onchange="updatePartySim()">
-            <option value="拳" selected>拳</option>
-            <option value="水法器">水法器</option>
-            <option value="雷">雷</option>
-            <option value="大剣">大剣</option>
-            <option value="剣士">剣士（片手剣）</option>
-            <option value="弓">弓</option>
-            <option value="風法器">風法器</option>
-          </select>
-          <div id="desc-field2" class="slot-desc"></div>
+        <p id="f264-transfer-note" role="status"></p>
+      </section>
+      <section class="card f264-output" aria-label="編成の分析">
+        <div class="f264-actions" role="group" aria-label="分析画面">
+          <button type="button" data-f264="tab" data-value="tactics">戦術診断</button>
+          <button type="button" data-f264="tab" data-value="opponent">相手への対応</button>
+          <button type="button" data-f264="tab" data-value="details">詳細分析</button>
         </div>
-
-        <div id="box-field3" class="slot-box slot-fw">
-          <div class="slot-label">
-            <span>
-              <select id="pos-field3" class="pos-select" onchange="updatePartySim(); updateBoxColors();">
-                <option value="MF">MF</option>
-                <option value="FW" selected>FW</option>
-              </select>
-            </span>
-            <span id="field3-concept" style="color:#f87171; font-size:0.72rem;"></span>
-          </div>
-          <select id="slot-field3" class="slot-select" onchange="updatePartySim()">
-            <option value="弓" selected>弓</option>
-            <option value="水法器">水法器</option>
-            <option value="拳">拳</option>
-            <option value="雷">雷</option>
-            <option value="大剣">大剣</option>
-            <option value="剣士">剣士（片手剣）</option>
-            <option value="風法器">風法器</option>
-          </select>
-          <div id="desc-field3" class="slot-desc"></div>
+        <div id="f264-tactics"></div>
+        <div id="f264-opponent" hidden>
+          <h2>相手編成</h2>
+          <div id="f264-enemy"></div>
+          <div id="f264-counter"></div>
         </div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">
-          <span>📊 編成の特徴（GK新8軸・フィールド旧指標による暫定評価）</span>
-          <span id="party-mode-badge" class="badge" style="background:rgba(56,189,248,0.2); color:var(--accent);">4vs4 基準</span>
-        </div>
-        <p class="gk25-note">選択した役職を活かすための参考指標です。勝率・総合順位・役職変更の推奨ではありません。</p>
-        <p class="research-note">編成指標は旧5軸の暫定計算（v26.4で新8軸と連携予定）。役職比較の新評価とは別です。</p>
-        <div id="party-bars"></div>
-        <details class="gk25-details"><summary>編成指標の算出方法</summary><p class="gk25-note">各項目は関連するGK評価とフィールド役職の暫定評価を、MF/FWの既存重みで加重平均し100点換算。対高空連携はGKの対高空連携と既存フィールド対空補助指標、単騎・継戦はGK単騎防衛・継戦とフィールド制圧、突破はGK反撃とフィールド突破、機動はフィールドのみ、連携・展開はGK前出しとフィールド連携、盤面維持はGK前線維持とフィールド制圧、手数はGK継戦とフィールド回転を使用。自己完結性・対応の多様性は個別比較用で、編成指標に無理に加算しません。重みは設計上の仮定で、実戦統計から推定した値ではありません。</p></details>
-      </div>
-
-      <div class="card">
-        <div class="card-title">⚡ 発動する連携コンボ＆ポジション別・編成診断</div>
-        <div id="party-synergies" class="synergy-list"></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">敵味方編成比較（定性・暫定）</div>
-      <p style="font-size:.8rem;color:var(--text-sub)">上の味方編成に対し、相手の役職とポジションを選択してください。個人メタは利用しません。</p>
-      <div id="opponent-slots" class="party-grid"></div>
-      <div id="opponent-analysis" class="synergy-list" style="margin-top:12px"></div>
-      <button class="preset-btn" id="open-formation-board">敵味方編成を戦術ボードへ転送</button>
+        <div id="f264-details" hidden></div>
+        <button type="button" data-f264="back">味方の枠を再編集</button>
+      </section>
     </div>
   </div>
 
@@ -3042,262 +2979,6 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     if (tabId === 'tab-roles') renderResearchComparison();
   }
 
-  let currentMatchFormat = '4v4';
-
-  const PRESETS_4V4 = [
-    { key: "royal", label: "① 王道バランス (1MF/2FW) GK大剣/風/拳/弓", gk: "大剣", f1: {r:"風法器", p:"MF"}, f2: {r:"拳", p:"FW"}, f3: {r:"弓", p:"FW"} },
-    { key: "toss", label: "② トス＆レーザー (1MF/2FW) GK弓/風/拳/大剣", gk: "弓", f1: {r:"風法器", p:"MF"}, f2: {r:"拳", p:"FW"}, f3: {r:"大剣", p:"FW"} },
-    { key: "hydro_fw", label: "③ 水前線圧殺 (1MF/2FW) GK大剣/風/水/拳", gk: "大剣", f1: {r:"風法器", p:"MF"}, f2: {r:"水法器", p:"FW"}, f3: {r:"拳", p:"FW"} },
-    { key: "hydro_mf", label: "④ 水盤面支配 (1MF/2FW) GK弓/水/大剣/雷", gk: "弓", f1: {r:"水法器", p:"MF"}, f2: {r:"大剣", p:"FW"}, f3: {r:"雷", p:"FW"} },
-    { key: "double_electro", label: "⑤ 雷2段ワープ (1MF/2FW) GK弓/雷/雷/大剣", gk: "弓", f1: {r:"雷", p:"MF"}, f2: {r:"雷", p:"FW"}, f3: {r:"大剣", p:"FW"} },
-    { key: "double_mf", label: "⑥ ダブルMF盤面制圧 (2MF/1FW) GK大剣/風/水/拳", gk: "大剣", f1: {r:"風法器", p:"MF"}, f2: {r:"水法器", p:"MF"}, f3: {r:"拳", p:"FW"} }
-  ];
-
-  const PRESETS_3V3 = [
-    { key: "3v3_royal", label: "① 3vs3 王道トス狙撃 (1MF/1FW) GK弓/風/拳", gk: "弓", f1: {r:"風法器", p:"MF"}, f2: {r:"拳", p:"FW"} },
-    { key: "3v3_cannon", label: "② 3vs3 堅守カウンター (1MF/1FW) GK大剣/風/弓", gk: "大剣", f1: {r:"風法器", p:"MF"}, f2: {r:"弓", p:"FW"} },
-    { key: "3v3_hydro_fw", label: "③ 3vs3 FW水圧殺 (1MF/1FW) GK大剣/雷/水", gk: "大剣", f1: {r:"雷", p:"MF"}, f2: {r:"水法器", p:"FW"} },
-    { key: "3v3_hydro_mf", label: "④ 3vs3 MF水・万能 (1MF/1FW) GK弓/水/大剣", gk: "弓", f1: {r:"水法器", p:"MF"}, f2: {r:"大剣", p:"FW"} },
-    { key: "3v3_double_mf", label: "⑤ 3vs3 2MF変則制圧 (2MF) GK大剣/風/水", gk: "大剣", f1: {r:"風法器", p:"MF"}, f2: {r:"水法器", p:"MF"} }
-  ];
-
-  function setMatchFormat(format) {
-    currentMatchFormat = format;
-    document.getElementById('btn-mode-4v4').classList.toggle('active', format === '4v4');
-    document.getElementById('btn-mode-3v3').classList.toggle('active', format === '3v3');
-
-    const f3Box = document.getElementById('box-field3');
-    const modeBadge = document.getElementById('party-mode-badge');
-
-    if (format === '3v3') {
-      f3Box.style.display = 'none';
-      modeBadge.textContent = '3vs3 基準';
-    } else {
-      f3Box.style.display = 'block';
-      modeBadge.textContent = '4vs4 基準';
-    }
-
-    renderPresetButtons();
-    const firstPreset = format === '4v4' ? PRESETS_4V4[0] : PRESETS_3V3[0];
-    applyPresetObj(firstPreset, 0);
-  }
-
-  function renderPresetButtons() {
-    const list = currentMatchFormat === '4v4' ? PRESETS_4V4 : PRESETS_3V3;
-    const container = document.getElementById('preset-container');
-    container.innerHTML = list.map((p, idx) => `
-      <button class="preset-btn ${idx === 0 ? 'active' : ''}" onclick="selectPreset(${idx})">${p.label}</button>
-    `).join('');
-  }
-
-  function selectPreset(idx) {
-    const list = currentMatchFormat === '4v4' ? PRESETS_4V4 : PRESETS_3V3;
-    applyPresetObj(list[idx], idx);
-  }
-
-  function applyPresetObj(p, activeIdx) {
-    const btns = document.querySelectorAll('#preset-container .preset-btn');
-    btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
-
-    document.getElementById('slot-gk').value = p.gk;
-    document.getElementById('slot-field1').value = p.f1.r;
-    document.getElementById('pos-field1').value = p.f1.p;
-    document.getElementById('slot-field2').value = p.f2.r;
-    document.getElementById('pos-field2').value = p.f2.p;
-    
-    if (currentMatchFormat === '4v4' && p.f3) {
-      document.getElementById('slot-field3').value = p.f3.r;
-      document.getElementById('pos-field3').value = p.f3.p;
-    }
-    
-    updateBoxColors();
-    updatePartySim();
-  }
-
-  function updateBoxColors() {
-    for (let i = 1; i <= 3; i++) {
-      const box = document.getElementById(`box-field${i}`);
-      if (!box) continue;
-      const pos = document.getElementById(`pos-field${i}`).value;
-      const concept = document.getElementById(`field${i}-concept`);
-      if (pos === 'MF') {
-        box.classList.remove('slot-fw');
-        box.classList.add('slot-mf');
-        concept.style.color = "var(--accent)";
-      } else {
-        box.classList.remove('slot-mf');
-        box.classList.add('slot-fw');
-        concept.style.color = "#f87171";
-      }
-    }
-  }
-
-  function calculatePartyMetrics(gk,fieldData){
- const g=Object.fromEntries(GK_AXES.map(([key],i)=>[key,GK_DATA[gk].stats[i]]));
- // Field ratings retained from v24; GK axes are addressed by name, not legacy offsets.
- const weighted=(gkTerms,fieldValue,fieldWeight)=>{let sum=0,weight=0;for(const [key,w] of gkTerms){sum+=g[key]*w;weight+=w;}for(const d of fieldData){const w=fieldWeight(d.pos==="MF");sum+=fieldValue(d)*w;weight+=w;}return weight?Math.round(Math.max(0,Math.min(100,sum/weight*20))):0;};
- const aa=d=>5*(d.role==="剣士"||d.role==="弓"?3.2:d.role==="風法器"||d.role==="雷"?2.2:d.role==="水法器"||d.role==="大剣"?1.6:1)/3.2;
- return [
- {name:"対高空連携・対空カバー",val:weighted([["air",2]],aa,m=>m?1.25:.85)},
- {name:"単騎防衛・継戦支援",val:weighted([["solo",1],["endurance",1]],d=>d.stats[3],m=>m?1.1:.45)},
- {name:"突破・反撃",val:weighted([["counter",.7]],d=>d.stats[0],m=>m?.75:1.3)},
- {name:"フィールド機動力",val:weighted([],d=>d.stats[1],m=>m?1.15:1)},
- {name:"連携・前線への展開",val:weighted([["advance",.9]],d=>d.stats[2],m=>m?1.4:.85)},
- {name:"盤面制圧・前線維持",val:weighted([["hold",.85]],d=>d.stats[3],m=>m?1.2:1.05)},
- {name:"手数・継戦",val:weighted([["endurance",.75]],d=>d.stats[4],m=>m?1:1.15)}
- ];
-}
-
-  function updatePartySim() {
-    const gk = document.getElementById('slot-gk').value;
-    const is4v4 = currentMatchFormat === '4v4';
-    const numFields = is4v4 ? 3 : 2;
-    
-    let fieldPlayers = [];
-    let fieldData = [];
-    let mfs = [];
-    let fws = [];
-    let allRoles = [gk];
-
-    for (let i = 1; i <= numFields; i++) {
-      let role = document.getElementById(`slot-field${i}`).value;
-      let pos = document.getElementById(`pos-field${i}`).value;
-      fieldPlayers.push(role);
-      allRoles.push(role);
-      
-      let stats = pos === 'MF' ? VANGUARD_DATA[role].mfStats : VANGUARD_DATA[role].fwStats;
-      let concept = role+" "+pos;
-      let desc = FIELD_RESEARCH[role][pos.toLowerCase()+"Text"];
-      
-      fieldData.push({ role, pos, stats });
-      
-      document.getElementById(`field${i}-concept`).textContent = concept;
-      document.getElementById(`desc-field${i}`).textContent = desc;
-      
-      if (pos === 'MF') mfs.push(role);
-      if (pos === 'FW') fws.push(role);
-    }
-
-    document.getElementById('gk-concept').textContent = GK_DATA[gk].concept;
-    document.getElementById('desc-gk').textContent = GK_DATA[gk].shortDesc;
-
-    // v26.3 では旧編成計算を維持。新8軸は承認後にv26.4で連携。
-    const metrics = calculatePartyMetrics(gk, fieldData);
-
-    const barsContainer = document.getElementById('party-bars');
-    barsContainer.innerHTML = metrics.map(m => {
-      let color = "#38bdf8";
-      if (m.val >= 80) color = "#10b981";
-      else if (m.val < 55) color = "#f59e0b";
-      return `
-        <div class="stat-row">
-          <div class="stat-header"><span>${m.name}</span><span>${m.val} / 100</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${m.val}%; background:${color};"></div></div>
-        </div>
-      `;
-    }).join('');
-
-    const synList = [];
-    const has = (r) => allRoles.includes(r);
-    const count = (r) => allRoles.filter(x => x === r).length;
-
-    if (mfs.length >= 2) {
-      synList.push({
-        type: "special",
-        title: "複数MF：流動的な攻守交代",
-        text: "MFが複数いる構成。機動力や連携による得点機会と、状況に応じた攻守の切り替えが重要。固定FWがいない場合も流動的な役割分担で対応できる。"
-      });
-    }
-
-    if (fws.includes("水法器")) {
-      synList.push({
-        type: "special",
-        title: "水FW：罠と引き寄せの読み合い",
-        text: "罠の設置と温存の両方で相手に複数の展開を警戒させる。予測された球は通常攻撃でも止められるため、味方の供給と状況判断が重要。"
-      });
-    }
-    if (mfs.includes("水法器")) {
-      synList.push({
-        type: "good",
-        title: "💧【MF水法器：万能サポート＆緊急引き寄せカバー】",
-        text: "水法器がMFに配置されています。自陣ピンチを引き寄せ（CT8秒）で救出し、設置で前線へパスを送り、爆発で味方をサポートする司令塔として機能します。"
-      });
-    }
-
-    if (fieldPlayers.includes("雷")) {
-      const isThunderMF = mfs.includes("雷");
-      const isThunderFW = fws.includes("雷");
-      const electroPos = isThunderMF && isThunderFW ? "MFとFW" : (isThunderMF ? "MF" : "FW");
-      synList.push({
-        type: "special",
-        title: `雷（${electroPos}）：状況に応じた追従`,
-        text: isThunderMF
-          ? "味方の攻撃への追従や回収、妨害を状況に応じて選択。クナイの有効時間と次の処理に注意。"
-          : "味方からのパスや攻撃を活かせるが、MF/FWの境界はプレイヤーと状況に依存する。操作精度と連携タイミングが重要。"
-      });
-    }
-
-    if (has("弓") && has("風法器")) {
-      synList.push({
-        type: "combo",
-        title: "🎯【王道連携】風トス ➔ 弓チャージ矢レーザー＆爆発",
-        text: "風による展開と弓の遠隔介入を組み合わせる。威力を増幅できる可能性があるが、位置・CT・相手の介入に左右される。"
-      });
-    }
-    if (has("弓") && has("拳")) {
-      synList.push({
-        type: "combo",
-        title: "🎯【高速連携】拳アッパートス ➔ 弓チャージ矢スパイク",
-        text: "拳が「アッパー＋通常」で打ち上げたボールに、あらかじめチャージした弓が合わせて射抜く超高速レーザー連携が成立！"
-      });
-    }
-    if (has("水法器") && has("弓")) {
-      synList.push({
-        type: "combo",
-        title: "💧【必殺セットプレイ】水王道コンボ ＋ 弓爆発",
-        text: "水の展開や浮き球に弓の介入を合わせる連携候補。予測されると防がれる場合もある。"
-      });
-    }
-
-    if (gk === "大剣" && (fieldPlayers.includes("剣士") || fieldPlayers.includes("弓"))) {
-      synList.push({
-        type: "good",
-        title: "🛡️【守備補完◎】大剣GKの対空・遠距離カバー成立",
-        text: "大剣GKが苦手な複数人の高空連携へのカバー候補。剣士のアッパーは高さに制約があり、弓の遠隔介入もCT・軌道・命中に左右される。"
-      });
-    }
-    if (gk === "弓" && mfs.includes("大剣")) {
-      synList.push({
-        type: "warn",
-        title: "弓GK＋大剣MF：介入の干渉に注意",
-        text: "中盤の遮断に役立つ場合もあるが、停止で弓GKの予定した軌道・連携を崩したり、背後で球を止めてしまうことがある。処理の担当とタイミングを共有したい。"
-      });
-    }
-
-    if (count("雷") >= 2) {
-      synList.push({
-        type: "warn",
-        title: "⚠️【注意＆ロマン】雷が複数編成されています（クナイ色識別不可）",
-        text: "クナイの色判別が難しく、味方のコンボをワープで止めるリスクがあります。ただし「自陣ワープクリア➔味方雷ワープ追撃」の2段リレーが決まれば一瞬で逆転も！"
-      });
-    }
-    if (gk === "大剣" && !fieldPlayers.includes("弓") && !fieldPlayers.includes("剣士") && !fieldPlayers.includes("風法器")) {
-      synList.push({
-        type: "warn",
-        title: "⚠️【弱点警告】高空の浮き球に対する対空ケアが薄めです",
-        text: "相手が「風＋弓」や「雷の空中ワープ」で頭上を攻めてきた場合、大剣GKの3溜めだけでは届かない場面が出やすいです。"
-      });
-    }
-
-    document.getElementById('party-synergies').innerHTML = synList.map(s => `
-      <div class="synergy-item ${s.type === 'combo' ? 'combo' : (s.type === 'special' ? 'special' : (s.type === 'warn' ? 'warn' : ''))}">
-        <strong>${s.title}</strong>
-        <span>${s.text}</span>
-      </div>
-    `).join('');
-  }
-
-
   // v26.3.1: restore team state declarations.
   let memberTeams = {};
   let currentChaosAssignments = {};
@@ -3853,8 +3534,6 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   window.addEventListener('DOMContentLoaded', () => {
     initDiscordAndIframeSupport();
     loadCustomMembersFromStorage();
-    renderPresetButtons();
-    updatePartySim();
     renderResearchComparison();
     renderResearchGuide();
     filterResearchCombos('all');
@@ -3862,24 +3541,321 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   });
 </script>
 
-<script>(function(){
-const $=id=>document.getElementById(id),roles=["弓","大剣","雷","風法器","拳","剣士","水法器"],gks=roles.slice(0,4);
-let opponents=[{role:"大剣",pos:"GK"},{role:"大剣",pos:"MF"},{role:"雷",pos:"MF"},{role:"拳",pos:"MF"}];
-function diagnosis(own,opp){const out=[],has=(t,r)=>t.some(p=>p.role===r),gk=own[0].role,og=opp[0].role,clay=opp.filter(p=>p.role==="大剣").length;const say=(title,desc)=>out.push({title,desc});
-if(clay>=2)say("ダブル大剣への注意","地上での単発対面・中盤回収が厳しくなる可能性。孤立した選手で対面を続けず、複数人の連携と回収役を検討。");
-if(gk==="大剣"&&has(opp,"弓")&&(has(opp,"風法器")||has(opp,"雷")))say("大剣GKの高空連携対策","相手の風＋弓または雷＋弓の高空連携に注意。味方に遠隔・対空カバー役を確保する。");
-if(gk==="弓")say("弓GKの前線維持条件",own.some(p=>p.pos==="MF"&&p.role==="大剣")?"大剣MFの中盤遮断は有効な場合もあるが、停止・溜めの判定による介入干渉に注意。":"前線回収と連続攻撃への対応が重要。MFの回収役を確認。");
-if(gk==="雷")say("雷GKの回収・追撃","クナイや止め後のボールに味方が追撃できる配置を確認。");
-if(gk==="風法器")say("風GKのCT管理","爆発が使える時は高空対応と前出しが安定しやすい。使用後の空白を味方で埋める。");
-if(og==="大剣"&&has(own,"弓")&&(has(own,"風法器")||has(own,"雷")))say("相手大剣GKへの高空連携","風＋弓・雷＋弓の連携が成立する候補。CT、位置、味方と相手の迎撃次第で成功は変わる。");
-if(own.filter(p=>p.pos==="MF").length>=2)say("複数MF","中盤を厚くする構成。前線への接続・フィニッシュ役は別途確認。");
-if(!out.length)say("編成の確認","特定の相性ルールに該当しません。役職性能や連携を個別に確認してください。");return out;}
-function ownTeam(n){return [{role:$("slot-gk").value,pos:"GK"},...Array.from({length:n-1},(_,i)=>({role:$("slot-field"+(i+1)).value,pos:$("pos-field"+(i+1)).value}))];}
-function nPlayers(){return currentMatchFormat==="4v4"?4:3;}
-function render(){const n=nPlayers(),own=ownTeam(n),opp=opponents.slice(0,n),out=$("opponent-analysis");out.replaceChildren();for(const [team,a,b] of [["味方",own,opp],["相手",opp,own]]){for(const d of diagnosis(a,b)){const box=document.createElement("div");box.className="synergy-item";const title=document.createElement("strong"),desc=document.createElement("span");title.textContent=team+"｜"+d.title;desc.textContent=d.desc;box.append(title,desc);out.append(box);}}}
-function controls(){const n=nPlayers(),box=$("opponent-slots");box.replaceChildren();for(let i=0;i<n;i++){const p=opponents[i],wrap=document.createElement("div");wrap.className="slot-box";const label=document.createElement("label");label.textContent="相手 "+(i+1);const role=document.createElement("select");role.className="slot-select";role.setAttribute("aria-label","相手"+(i+1)+"役職");for(const v of i===0?gks:roles){const o=document.createElement("option");o.value=v;o.textContent=v;role.append(o);}role.value=p.role;role.onchange=()=>{p.role=role.value;render();};wrap.append(label,role);if(i){const pos=document.createElement("select");pos.className="pos-select";pos.setAttribute("aria-label","相手"+(i+1)+"ポジション");for(const v of ["MF","FW"]){const o=document.createElement("option");o.value=v;o.textContent=v;pos.append(o);}pos.value=p.pos;pos.onchange=()=>{p.pos=pos.value;render();};wrap.append(pos);}else{const span=document.createElement("span");span.textContent=" GK";wrap.append(span);}box.append(wrap);}render();}
-document.addEventListener("DOMContentLoaded",()=>{controls();const prev=window.updatePartySim;window.updatePartySim=function(){const ret=prev.apply(this,arguments);if($("opponent-slots").children.length!==nPlayers())controls();else render();return ret;};$("open-formation-board").onclick=()=>{const n=nPlayers(),q=new URLSearchParams({formation:JSON.stringify({n,red:opponents.slice(0,n),blue:ownTeam(n)})});location.href="./tactical-board.html?"+q.toString();};});
-})();</script>
+<script>
+// v26.4: formation rules and transient state only. Other entry points retain their state.
+(function(){
+  const root = document.getElementById("formation264");
+  const byId = id => document.getElementById("f264-" + id);
+  const roles = Object.keys(FIELD_RESEARCH);
+  const keepers = Object.keys(GK_DATA);
+  const modes = { "": "未指定", simple: "簡易", standard: "標準" };
+  const labels = { own: "味方", enemy: "相手" };
+  const tabs = ["tactics", "opponent", "details"];
+  const phases = {
+    recovery: "ボール争奪・回収", build: "攻撃展開", score: "得点機会",
+    pressure: "前線維持", defend: "自陣防衛", transition: "攻守転換"
+  };
+  const filters = {
+    all: ["すべて", Object.keys(phases)], attack: ["攻撃・得点", ["build", "score"]],
+    sustain: ["争奪・維持", ["recovery", "pressure"]], defense: ["防衛・転換", ["defend", "transition"]]
+  };
+  const slotsFor = side => Array.from({length:4}, (_, i) => ({
+    id: side + (i + 1), role: "", pos: i ? "MF" : "GK", mode: ""
+  }));
+  const state = { n:4, tab:"tactics", filter:"all", editing:null, own:slotsFor("own"), enemy:slotsFor("enemy") };
+  const active = side => state[side].slice(0, state.n);
+  const selected = side => active(side).filter(slot => slot.role);
+  const slotName = slot => labels[slot.id.startsWith("own") ? "own" : "enemy"] + " " + slot.id.at(-1);
+  const label = slot => slotName(slot) + " " + slot.pos + " " + slot.role;
+
+  // Participants are matched by distinct slot IDs. Rule IDs and research IDs stay independent.
+  const rule = (id, people, relations, phase, title, effect, condition, response, extra = {}) => ({
+    id, people, relations, phase, title, effect, condition, response, evidence:"実戦所感・定性的な候補",
+    research:[id], ...extra
+  });
+  const duplicate = (id, role, relations, phase, effect, condition, response, extra) =>
+    rule(id, [[role],[role]], relations, phase, role + "を2枠選んだとき", effect, condition, response, extra);
+  const rules = [
+    duplicate("D01","弓","依存・干渉・相乗候補",["pressure","defend"],"前線での遠隔介入を重ねられる可能性。","前線が安定している場面。完全な連携の実戦例は未確認。","自陣に戻ったときの介入担当を共有する。",{evidence:"実戦所感と相乗仮説"}),
+    duplicate("D02","大剣","補完・干渉",["pressure"],"離れた位置からの溜めが圧力を補いうる。","混戦では停止や処理が競合する場合がある。","位置と回収担当を分ける。"),
+    duplicate("D03","雷","相乗候補・干渉",["build","transition"],"クナイ・ワープのリレー候補。","クナイの識別やリレーの成立条件が未確認。","設置と処理の担当を共有する。",{evidence:"既存研究・旧候補、リレーは未検証"}),
+    duplicate("D04","風法器","補完・干渉",["build","transition"],"返球や爆発の手段が増える一方、同時停止や同方向の爆発で次の手を失う場合がある。","同じ球へ同時に介入する場合。","片方が処理、もう片方が回収を担う案。時間差の有効性は未測定。"),
+    duplicate("D05","拳","干渉・補完候補",["score","defend"],"各自に攻撃手段があるが、OGとGKの判断負担に注意。","前方防衛は命中や状況に依存する。","攻撃と回収の分担を検討する（仮説）。",{evidence:"既存研究と分担の仮説"}),
+    duplicate("D06","剣士","相乗・干渉",["score","pressure"],"爆発を重ねる候補がある。通常スキルは重複して次の手を失う場合がある。","爆発と通常時を分けて判断。正確な成立条件は未確認。","通常時は介入と回収を分担する。"),
+    duplicate("D07","水法器","相乗・干渉",["pressure","score"],"罠の圧力を重ねられるが、引き寄せは競合する場合がある。","罠の設置・温存の使い分けは未確認。","担当範囲と引き寄せの順を共有する。"),
+    rule("P01",[["雷","GK"],["弓","MF"]],"相乗・依存",["transition","build"],"雷GKから弓MFにつなぐ反撃","雷の爆発コンボに弓の介入を合わせる。迎撃後にワープや弓の手段が残れば再展開候補。","位置、CT、信頼、相手の迎撃。成立難度が高い。","雷が起点となり、弓が介入できるタイミングを共有する。",{ct:true}),
+    rule("P02",[["雷","MF"],["剣士","FW"]],"相乗",["score"],"雷MFから剣士FWにつなぐ攻撃","雷の爆発に剣士のアッパーを合わせる候補。","前方で追従可能な位置と爆発。逆向きや再展開性は未確認。","雷の起点に対し剣士が追従位置を確認する。",{ct:true}),
+    rule("P03",[["風法器"],["水法器"]],"相乗・補完",["build","score"],"風と水の双方向の展開支援","風が対策された後に水でつなぐ、水の爆発などに風の押し出しを合わせる。","位置と残存スキルを確認。魔法系統が理由という説明は仮説。","処理の順を共有して次の手を残す。",{research:["P03","M01"],ct:true}),
+    rule("P04",[["弓","GK"],["大剣","MF"]],"補完・干渉",["pressure","defend"],"弓GKと大剣MFの中盤処理","中盤遮断と遠隔介入が補い合う一方、大剣の停止が弓の予定軌道を変える場合がある。","処理の時機と停止後に回収できるか。","停止を優先する場面と後続の回収担当を共有する。",{research:["P04","P13","G01"]}),
+    rule("P06",[["風法器"],["弓"]],"相乗候補",["build","score"],"風のトスと弓","トスに矢や爆発を合わせる旧候補。","位置・CT・敵の迎撃。具体条件は要再検証。","位置とスキルが揃う場面を見極める。",{evidence:"旧候補",ct:true}),
+    rule("P07",[["拳"],["弓"]],"相乗候補・干渉",["score"],"拳の浮かせと弓の予定軌道","アッパートスは旧候補。拳の爆発の停止だけが作用し、後続判定が当たらないと弓の処理を中断しうる。","停止と後続判定を区別する。時間・寸法は未測定。","必要な介入かを見極め、止めた後の手を用意する。",{evidence:"旧候補と実戦所感"}),
+    rule("P08",[["水法器"],["弓"]],"相乗候補",["build"],"水の浮き球と弓","引き寄せや設置による浮き球を弓爆発につなぐ旧候補。","位置・CT・順序は未確認。","次の処理を共有できる場面で検討する。",{evidence:"旧候補",ct:true}),
+    rule("P09",[["剣士"],["弓"]],"相乗候補",["pressure","build"],"剣士の浮き球と遠隔介入","浮きが続く球に遠隔から介入する候補。","ポジション別の条件と詳細手順は未確認。","球を保持できる時間と次の介入を確認する。",{evidence:"既存研究の定性候補"}),
+    rule("P10",[["風法器"],["大剣"]],"相乗候補",["build"],"風と大剣の展開","既存研究の条件付き候補。","特別な自然連携の成立条件は未確認。","個々の返球と回収の役割を確認する。",{evidence:"旧候補"}),
+    rule("P11",[["拳"],["剣士"]],"干渉",["recovery","build"],"拳と剣士の介入の重複","似た手段で同じ球へ介入し、片方の行動が結果につながらない場合がある。","処理の判断が重なったとき。","回収と介入の担当を分ける。"),
+    rule("P12",[["風法器"],["雷"]],"干渉",["build"],"風と雷の予定変更","互いの介入で予定が崩れるが、残存スキルで雷が立て直せる場合がある。","次の処理手段が残るか。具体判定は未確認。","次に処理する側を共有する。",{ct:true}),
+    rule("P13",[["大剣","field"],[]],"干渉",["defend","pressure"],"大剣フィールドの停止","停止が味方の予定軌道へ干渉する場合がある。雷は対応手段が残れば立て直せる可能性がある。","停止が必要か、後続処理が可能か。雷GKの例外条件は不明。","止める前後の受け渡しを共有する。",{exclude:(from,to) => from.pos==="MF" && to.role==="弓" && to.pos==="GK"}),
+    rule("P14",[["雷"],[]],"干渉",["score"],"雷の追加介入の判断","不要なワープやその後の処理で、得点につながる球を止める場合がある。","追加介入の必要性と後続処理。技量は入力から不明。","介入を見送る選択肢と回収を共有する。"),
+    rule("G01",[["弓","GK"]],"依存",["defend","pressure"],"弓GKの回収支援","後方の回収手段が不足する場合に味方の支援を活かす。","前線維持と自陣回収の両方が必要なとき。","回収時だけ後方へ回れる選手を確認する。"),
+    rule("G02",[["大剣","GK"]],"補完候補",["defend"],"大剣GKの独立した処理","単騎防衛を活かせる局面がある。遠隔介入は複数人高空連携への補完候補。","高さ・射程・CT・命中に依存。単発対空全般や常時の守備不要を意味しない。","高空連携に備え、回収と支援の位置を確認する。",{research:["G02","P05"]}),
+    rule("G03",[["雷","GK"]],"依存",["transition"],"雷GKの次の処理","連携用のスキルが残ると、処理後の手をつなげる候補。","必要な防衛を犠牲にできない場面もある。","次に支援できる場面のため残す手段を相談する。",{ct:true}),
+    rule("G04",[["風法器","GK"]],"依存",["defend","transition"],"風GKの消費後のカバー","自力で返せる場面と、スキル消費後に支援が要る場面がある。","爆発が残っているかは不明。","必要時に後方へ回り、一時的にカバーする。",{ct:true}),
+    rule("E01",[["水法器","FW","other"]],"依存",["defend"],"相手の水FWと引き寄せ","前に出たGKへの引き寄せから逆サイドなどを狙う可能性。","位置・引き寄せの残存は不明。通常攻撃での対応は状況次第。","GK視点で、前へ出る前に位置と戻り方を確認する。",{scope:"opponent",ct:true}),
+    rule("E02",[["雷"],["雷",null,"other"]],"干渉",["defend","recovery"],"敵味方両方の雷とクナイ識別","後方のクナイの所有者が分からず、支援でも判断負担が増える場合がある。","設置位置・所有者・スキル残存は入力から不明。","後方へ置く必要性を確認し、味方に位置を共有する。",{scope:"opponent"}),
+    rule("E03",[["弓","GK"],["風法器",null,"other"]],"依存",["defend"],"風の爆発に備える弓GK","矢を高空対応に残す選択肢がある。","相手の爆発が残り、対応手段が必要になる場合。","他の迎撃手段と相談し、矢を使う時機を選ぶ。",{scope:"opponent",ct:true}),
+    rule("E04",[[["雷","弓","水法器","剣士"],null,"other"]],"依存",["defend"],"相手の爆発と残存手段","使用前と使用後で警戒する展開が異なる。","現在のCTは不明。","使用を見た後も残る手段への対応を準備する。",{scope:"opponent",ct:true}),
+    rule("E05",[["拳",null,"other"]],"依存",["defend"],"相手の拳の回転に備える","回転が軽く感じられるとの所感。基礎CTは30秒（風・剣士と同じ）。","実効回転率は未測定。使用可否は不明。","残存の可能性を念頭に位置と回収を整える。",{scope:"opponent",ct:true}),
+    rule("E06",[["大剣","GK"],[["風法器","雷"],null,"other"],["弓",null,"other"]],"依存",["defend","score"],"大剣GKへの複数人高空連携","複数人の高空連携は警戒候補。単発対空とは別。","位置・CT・迎撃次第。個別連携の成立は未確認。","カバーする位置と迎撃後の回収を意識する。",{scope:"opponent",ct:true,symmetric:true})
+  ];
+  const contextRules = [
+    ["M02","風法器","standard","停止の信頼性が下がるとの所感。高さのある爆発コンボは中盤・後方からも狙える場合があり、前線運用もあり得る。位置は固定しない。"],
+    ["M03","水法器","standard","罠の方向や爆発位置の自由度を前方で活かしやすいとの所感。後方防衛にも応用できる。"],
+    ["M03","水法器","simple","方向の制約とOGに注意する。"],
+    ["M04","雷","simple","安定を重視した前方運用も候補。"],
+    ["M04","雷","standard","上下方向などの対応幅を活かすGK・後方運用も候補。処理の信頼性との兼ね合いがある。"],
+    ["M05","弓","simple","矢は簡易でもオートエイムの対象外。"],
+    ["M05","剣士","simple","爆発が意図しない方向に出る場合がある。"]
+  ];
+  function match(rule, team, other, allowUnknown = false) {
+    const tuples = [];
+    function visit(slots) {
+      if (slots.length === rule.people.length) {
+        if (!rule.exclude?.(...slots)) tuples.push(slots);
+        return;
+      }
+      const [roles, pos, side] = rule.people[slots.length];
+      for (const slot of side === "other" ? other : team) {
+        if ((!slot.role && !allowUnknown) || slots.some(chosen => chosen.id === slot.id)) continue;
+        if (roles) {
+          const options = [roles].flat();
+          if (slot.role ? !options.includes(slot.role) : slot.pos === "GK" && !options.some(role => keepers.includes(role))) continue;
+        }
+        if (pos && !(pos === "field" ? slot.pos !== "GK" : slot.pos === pos)) continue;
+        visit([...slots,slot]);
+      }
+    }
+    visit([]);
+    return [...new Map(tuples.map(group => [group.map(p=>p.id).sort().join(","),group])).values()];
+  }
+  const researchLinks = ids => ids.map(id => '<code>R264-' + id + '</code>').join('・');
+  const card = (rule, tuples) => {
+    const directional = ["P01","P02","P13","P14","E06"].includes(rule.id);
+    const participants = tuples.map(tuple => {
+      if (rule.id === "E06") return tuple.slice(1).map(label).join(" ＋ ") + " → " + label(tuple[0]);
+      return tuple.map(label).join(directional ? " → " : " ／ ");
+    });
+    return '<article data-rule="' + rule.id + '"' + (rule.relations.includes("干渉")?' data-interference':'') +
+      '><strong>' + rule.title + '</strong><p>' + rule.effect + '</p><p>' + rule.response +
+      '</p><details><summary>成立条件・根拠</summary><p>' + rule.condition + '</p><p>' +
+      rule.relations + '｜' + rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") +
+      '</p><p>' + (directional ? '行動起点 → 対象（恩恵の方向とは別）' : '関与する枠') + '：' + participants.join(" / ") +
+      '</p><p>' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) +
+      '</p><p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
+  };
+  const pressed = value => ' aria-pressed="' + String(value) + '"';
+  const button = (action, value, text, active, attrs = "") =>
+    '<button type="button" data-f264="' + action + '" data-value="' + value + '"' +
+    (active === undefined ? "" : pressed(active)) + attrs + '>' + text + '</button>';
+  function editor(side) {
+    const { editing } = state;
+    const slot = active(side).find(item => item.id === editing);
+    const hidden = state[side][3];
+    const hold = state.n === 3 && (hidden.role || hidden.mode || hidden.pos !== "MF");
+    return '<div class="f264-slots">' + active(side).map(item =>
+      button("edit", item.id, '<strong>' + item.pos + '｜' + (item.role||"未選択") +
+        '</strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
+        ' aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===slot) + '"')
+    ).join("") + '</div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
+      (slot ? '<section class="f264-panel" aria-label="' + slotName(slot) + 'を編集"><h3>' + slotName(slot) +
+        'を編集</h3><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
+          button("role",role,role + (role===slot.role?' ✓':''),role===slot.role,
+            ' aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
+        ).join("") + '</div><div class="f264-actions">' + button("role","","役職を解除") +
+        (slot.pos==="GK" ? '' : '<div class="f264-actions" role="group" aria-label="ポジション">' +
+          ["MF","FW"].map(pos=>button("position",pos,pos,pos===slot.pos)).join("") + '</div>') +
+        '<label>操作モード <select data-f264="mode"' + (slot.role ? '' : ' disabled') + ' aria-label="操作モード">' + Object.entries(modes).map(([value,text]) =>
+          '<option value="' + value + '"' + (slot.mode===value?' selected':'') + '>' + text + '</option>'
+        ).join("") + '</select></label>' + button("close","","編集を閉じる") + '</div></section>' : '') +
+      '<div class="f264-actions">' + button("reset",side,labels[side] + '編成をリセット') + '</div>';
+  }
+  const featureNotes = [
+    ["P15", p => p.role==="拳", "特定の相手役職を必要としない独立した獲得・得点候補。"],
+    ["P16", p => p.role==="大剣" && p.pos==="FW", "決定力は味方からの供給・距離に依存。水の罠にも注意。"],
+    ["P17", p => p.role==="弓" && p.pos==="FW", "味方のパスを爆発で処理する候補。予測された際の次の手も考える。"],
+    ["P18", p => p.role==="風法器" && p.pos==="FW", "至近距離の爆発は供給次第。詳細な成功条件は未確認。"],
+    ["P19", p => ["雷","剣士"].includes(p.role) && p.pos!=="GK", "混戦や浮き球への介入・追従を役割分担の候補とする。"]
+  ];
+  function features(players) {
+    return players.map(slot => {
+      const summary = slot.pos === "GK" ? GK_DATA[slot.role].shortDesc : FIELD_RESEARCH[slot.role][slot.pos.toLowerCase()+"Text"];
+      const notes = featureNotes.filter(([,applies])=>applies(slot)).map(([id, , text]) =>
+        '<p>' + text + ' <code>R264-' + id + '</code></p>');
+      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary + '</p>' + notes.join("") + '</article>';
+    }).join("");
+  }
+  function modeNotes(players) {
+    return players.flatMap(slot => contextRules.filter(([,role,mode])=>slot.role===role && slot.mode===mode)
+      .map(([id, , ,text])=>'<p data-rule="' + id + '">' + label(slot) + '・' + modes[slot.mode] + '：' + text +
+        ' <code>R264-' + id + '</code></p>')).join("");
+  }
+  function formations(scope) {
+    const own = active("own"), enemy = active("enemy");
+    const candidates = [];
+    let pending = false;
+    for (const rule of rules.filter(rule=>(rule.scope??"tactics")===scope)) {
+      const tuples = match(rule, own, enemy);
+      if (rule.symmetric) tuples.push(...match(rule, enemy, own));
+      if (tuples.length) candidates.push({rule, tuples});
+      else if (match(rule, own, enemy, true).length || (rule.symmetric && match(rule, enemy, own, true).length)) pending = true;
+    }
+    return { candidates, pending };
+  }
+  function tactics(own, known) {
+    if (!own.length) return '<p>味方の役職を1枠選ぶと戦術診断が始まります。相手の入力は任意です。</p>';
+    const filtered = known.filter(({rule})=>rule.phase.some(key=>filters[state.filter][1].includes(key)));
+    const sections = [
+      ["この編成でできること", ({relations})=>!relations.includes("干渉") && /補完|相乗/.test(relations)],
+      ["特徴をさらに活かすには", ({relations})=>relations==="依存"],
+      ["意識したい局面", ({relations})=>relations.includes("干渉")]
+    ];
+    const clayWithBow = own.some(p=>p.role==="大剣" && p.pos==="GK") && own.some(p=>p.role==="弓" && p.pos!=="GK");
+    const rolesInPlay = own.length > 1
+      ? '<p class="f264-muted">例えば、球に先に触れる枠が回収し、別の枠が展開・得点や帰陣を受け持つ。実際の担当は位置と使える手段に応じて調整する（分担の仮説）。</p>' : '';
+    return '<h2>編成の軸</h2>' + features(own) + rolesInPlay +
+      (clayWithBow ? '<p>大剣GKが単独で処理できる場面では、弓フィールドが前へ出る例もある。必要時の後方支援は残す。 <code>R264-G02</code></p>' : '') +
+      '<details><summary>人数・操作モードの条件</summary><p class="f264-muted">' +
+      (state.n===3 ? "3v3では後続の攻撃が比較的少なく、防衛や一発ごとの判断を意識する。弓の単独対面や風の読み違いからのカバーは所感上の論点。具体的な性能差は未測定。" :
+        "4v4では混戦・複数介入と後続の対応を意識する。大剣の単騎性能、雷・剣士の混戦への追従は環境次第。") +
+      '連携に加わらない選手の回収・帰陣は役割分担の仮説。人数による性能補正なし。 ' +
+      researchLinks(["N01","N02","N03","N04"]) + '</p><p>操作モードは個人の運用候補に反映し、一般連携は維持。送球方向の期待は場面で変わる。 ' +
+      researchLinks(["M01","M06"]) + '</p>' + modeNotes(own) + '</details><div class="f264-actions" role="group" aria-label="戦術の局面">' +
+      Object.entries(filters).map(([key,[text]])=>button("filter",key,text,state.filter===key)).join("") +
+      '</div>' + sections.map(([title,includes])=>{
+        const items = filtered.filter(({rule})=>includes(rule));
+        return items.length ? '<h3>' + title + '</h3>' + items.map(({rule,tuples})=>card(rule,tuples)).join("") : '';
+      }).join("") + (filtered.length ? '' : '<p>この分類の個別候補は未整理です。編成の軸から回収・展開・得点の分担を考えられます。</p>');
+  }
+  function opponent(enemy, own, {candidates:interactions, pending}) {
+    if (!enemy.length) return '<p>相手は1枠から入力できます。未入力の枠は未判定です。</p>';
+    return '<p>入力時点の編成です。未入力枠は未判定で、実際の位置やCTは分かりません。 ' + (pending ? '追加情報が必要な関係があります。 ' : '') + researchLinks(["E07"]) + '</p>' +
+      '<h3>相手の動きへの対応</h3>' + features(enemy) + modeNotes(enemy) +
+      (own.length ? '<h3>味方の特徴を活かす</h3>' + features(own) : '<p>味方は未入力。相手への対応は一般的な位置取りの候補です。</p>') +
+      '<h3>敵味方間の関係と干渉</h3>' + (interactions.length ? interactions.map(({rule,tuples})=>card(rule,tuples)).join("") :
+        '<p>入力済みの枠から該当する関係は未整理です。</p>') +
+      '<p class="f264-muted">ここでは編成の一般戦術を確認します。試合中の警戒は既存のアラートを参照できます。</p>';
+  }
+  function details(own, known) {
+    if (!own.length) return '<p>味方の役職を選ぶと個別評価を表示します。</p>';
+    const value = (p,i) => researchValues(p.role,p.pos)[i];
+    const estimated = (p,i) => researchEstimated(p.role,p.pos,i);
+    const axisBar = (p,i,text) => '<div class="f264-axis"><span>' + text +
+      '</span><strong>' + value(p,i) + ' / 5' + (estimated(p,i)?' <span>推</span>':'') +
+      '</strong><div class="f264-track" aria-hidden="true"><span class="f264-bar' + (estimated(p,i)?' estimated':'') +
+      '" style="--role-color:' + RESEARCH_COLORS[p.role] + ';width:' + value(p,i)*20 + '%"></span></div></div>';
+    const profile = p => '<article class="f264-profile" data-profile="' + p.id + '"><h3>' + label(p) +
+      (p.mode?'｜'+modes[p.mode]:'') + '</h3>' + researchAxes(p.pos).map(([,title],i)=>axisBar(p,i,title)).join("") +
+      '<details><summary>定義と研究根拠</summary>' + researchAxes(p.pos).map(([,title, ,definition],i)=>
+        '<p><strong>' + title + '</strong> ' + definition + (p.pos==="GK" ? '' :
+          ' ／ ' + FIELD_RESEARCH[p.role][p.pos.toLowerCase()+"Reasons"][i]) + '</p>').join("") +
+      (p.pos==="GK" ? '<p>' + GK_DATA[p.role].pros + ' ' + GK_DATA[p.role].cons + '（GK評価・攻略研究）</p>' : '') +
+      '</details></article>';
+    const field = own.filter(p=>p.pos!=="GK");
+    return '<p>GKは合意済みの定性評価。MF/FWは暫定定性評価。「推」＋斜線は推定項目。</p>' +
+      '<h2>GKの8軸</h2>' + own.filter(p=>p.pos==="GK").map(profile).join("") +
+      '<h2>MF/FWの8軸</h2>' + field.map(profile).join("") +
+      (field.length ? '<details class="f264-distribution"><summary>軸別の分布</summary>' + FIELD_AXES.map(([,title],i)=>
+        '<section><h3>' + title + '</h3>' + field.map(p=>axisBar(p,i,label(p))).join("") + '</section>').join("") + '</details>' : '') +
+      '<h2>相互作用の根拠一覧</h2>' + known.map(({rule,tuples})=>card(rule,tuples)).join("");
+  }
+  const ready = () => selected("own").length===state.n && selected("enemy").length===state.n;
+  function render() {
+    for (const b of root.querySelectorAll('[data-f264="size"]')) b.setAttribute("aria-pressed",Number(b.dataset.value)===state.n);
+    for (const b of root.querySelectorAll('[aria-label="分析画面"] button')) b.setAttribute("aria-pressed",b.dataset.value===state.tab);
+    for (const tab of tabs) byId(tab).hidden = state.tab!==tab;
+    byId("own").innerHTML = editor("own");
+    byId("enemy").innerHTML = editor("enemy");
+    const own = selected("own"), enemy = selected("enemy");
+    byId("opponent-summary").textContent = "相手の選択済み " + enemy.length + " / " + state.n + "枠";
+    root.querySelector("#open-formation-board").disabled = !ready();
+    byId("transfer-note").textContent = ready() ? "匿名の配置を転送できます。" : "転送には味方・相手の全枠の役職選択が必要です。";
+    const { candidates:known } = formations("tactics");
+    byId("tactics").innerHTML = tactics(own,known);
+    byId("counter").innerHTML = opponent(enemy,own,formations("opponent"));
+    byId("details").innerHTML = details(own,known);
+  }
+  function activate(button) {
+    const { f264: action, value } = button.dataset;
+    const slot = [...state.own,...state.enemy].find(item=>item.id===state.editing);
+    let focusSlot = null;
+    switch (action) {
+      case "size":
+        state.n = Number(value);
+        if (state.n===3 && state.editing?.endsWith("4")) state.editing=null;
+        break;
+      case "tab":
+        state.tab=value;
+        if (value!=="opponent" && state.editing?.startsWith("enemy")) state.editing=null;
+        break;
+      case "edit":
+        state.editing=state.editing===value?null:value;
+        focusSlot=state.editing ? "role" : value;
+        break;
+      case "close":
+        focusSlot=state.editing;
+        state.editing=null;
+        break;
+      case "role":
+        slot.role=value;
+        if (!value) slot.mode="";
+        break;
+      case "position": slot.pos=value; break;
+      case "filter": state.filter=value; break;
+      case "reset":
+        if (!confirm(labels[value] + "の編成を初期化しますか？")) return;
+        state[value]=slotsFor(value);
+        if (state.editing?.startsWith(value)) state.editing=null;
+        break;
+      case "back":
+        byId("own").querySelector('button[data-f264="edit"]')?.focus();
+        return;
+      case "transfer": {
+        if (!ready()) return;
+        const payload = side => active(side).map(({role,pos})=>({role,pos}));
+        const query = new URLSearchParams({formation:JSON.stringify({n:state.n,red:payload("enemy"),blue:payload("own")})});
+        location.href="./tactical-board.html?" + query.toString();
+        return;
+      }
+      default: return;
+    }
+    const shouldRestore = root.contains(document.activeElement);
+    render();
+    if (focusSlot === "role") root.querySelector('.f264-roles button')?.focus({preventScroll:true});
+    else if (focusSlot) [...root.querySelectorAll('[data-f264="edit"]')].find(b=>b.dataset.value===focusSlot)?.focus({preventScroll:true});
+    else if (shouldRestore && !button.isConnected) {
+      [...root.querySelectorAll('button[data-f264]')].find(b=>b.dataset.f264===action && b.dataset.value===value)?.focus({preventScroll:true});
+    }
+  }
+  root.addEventListener("click", event => {
+    const target = event.target.closest("button[data-f264]");
+    if (target) activate(target);
+  });
+  root.addEventListener("change", event => {
+    if (event.target.dataset.f264!=="mode") return;
+    const slot = [...state.own,...state.enemy].find(item=>item.id===state.editing);
+    if (!slot) return;
+    slot.mode=event.target.value;
+    render();
+    root.querySelector('select[data-f264="mode"]')?.focus({preventScroll:true});
+  });
+  root.addEventListener("keydown", event => {
+    if (event.key==="Escape" && state.editing) {
+      const close=root.querySelector('[data-f264="close"]');
+      if (close && close.closest(".f264-panel").contains(event.target)) activate(close);
+    }
+  });
+  render();
+})();
+</script>
 <script>/* v26.1: only UI preference; existing data keys unchanged */
 (function(){
   const key="kinetic-ui-compact-v1";

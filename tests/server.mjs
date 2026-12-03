@@ -18,6 +18,7 @@ const responses = new Map([
   ['/index.html', index.replace(roster, (_, prefix) => prefix + JSON.stringify(members) + ';')],
   ['/tactical-board.html', readFileSync(new URL('../tactical-board.html', import.meta.url), 'utf8')],
   ['/stats.html', readFileSync(new URL('../stats.html', import.meta.url), 'utf8')],
+  ['/frame-formation', '<!doctype html><title>Formation frame</title><iframe title="Test formation" style="display:block;width:100%;height:420px;border:0" src="/index.html"></iframe>'],
   ['/frame', '<!doctype html><title>Test frame</title><iframe title="Test board" style="display:block;width:100%;height:450px;border:0" src="/tactical-board.html"></iframe>'],
 ])
 
