@@ -36,7 +36,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4173/index.html -o /dev/null; then break; fi
             sleep 1
           done
-          node scripts/capture-v26-4-review.mjs /tmp/v26-4-ui-review
+          node scripts/capture-v26-4-review.mjs /tmp/v26-4-ui-review --release-polish
       - name: Save synthetic UI review screenshots
         if: github.event.pull_request.number == 19 && github.head_ref == 'feat/v26-4-formation'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

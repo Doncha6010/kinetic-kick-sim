@@ -5,11 +5,13 @@ import { join } from 'node:path'
 
 const output = process.argv[2]
 if (!output) throw new Error('Usage: node scripts/capture-v26-4-review.mjs OUTPUT_DIR (with the test server running)')
+const focused = process.argv.includes('--release-polish')
 await mkdir(output, {recursive:true})
 const origin = 'http://127.0.0.1:4173'
 const browser = await chromium.launch()
 try {
   for (const [width,height,iframe] of [[1440,900,false],[320,640,false],[360,800,false],[390,844,false],[800,450,true]]) {
+    if (focused && iframe) continue
     const page = await browser.newPage({viewport:{width,height},deviceScaleFactor:1,serviceWorkers:'block'})
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin ? route.continue() : route.abort())
     await page.goto(origin+(iframe?'/frame-formation':'/index.html'))
@@ -31,6 +33,25 @@ try {
       if (pos) await action('position',pos).click()
       await action('role',role).click()
       await root.getByRole('button',{name:'編集を閉じる'}).click()
+    }
+    if (focused) {
+      const visibleBack = root.locator('[data-f264="back"]:visible')
+      if (await visibleBack.count() !== 1) throw new Error('Expected one initial edit button')
+      await shot('01-empty-diagnosis', '.f264-output')
+      await pick('own2','風法器')
+      await pick('own3','水法器')
+      await action('edit','own3').click()
+      const fits = await root.locator('#f264-own .f264-role-name').evaluateAll(names => names.every(name => {
+        const button = name.closest('button')
+        const label = name.getBoundingClientRect()
+        const bounds = button.getBoundingClientRect()
+        return bounds.height >= 44 && label.left >= bounds.left && label.right <= bounds.right &&
+          name.ownerDocument.defaultView.getComputedStyle(name).whiteSpace === 'nowrap'
+      }))
+      if (!fits || await visibleBack.count() !== 2) throw new Error('Expected intact role labels and both re-edit buttons')
+      await shot('02-role-editor', '#f264-own .f264-slots')
+      await page.close()
+      continue
     }
     await shot('01-4v4-empty')
     await pick('own2','拳')
@@ -86,9 +107,13 @@ const sha = process.env.REVIEW_SHA || execFileSync('git',['rev-parse','HEAD'],{e
 await writeFile(join(output,'README.txt'),[
   'v26.4 UI review | HEAD '+sha,
   'Chromium, DPR 1, synthetic fixture, English filenames for sorting.',
-  '15 states per viewport: filenames encode state, viewport, and iframe.',
-  'Rule coverage comparison: 05 vs 15. Both have four selected slots in 4v4. Coverage does not indicate strength.',
-  'Still unverified: Android/Discord devices; Gemini visual re-review; operator approval of the in-flow alert placement.',
-  'The short iframe uses an 800×450 outer viewport and a 420px-high embedded frame.',
+  ...(focused ? [
+    'UI-264-13/14: empty diagnosis and selected role editing at each viewport.',
+  ] : [
+    '15 states per viewport: filenames encode state, viewport, and iframe.',
+    'Rule coverage comparison: 05 vs 15. Both have four selected slots in 4v4. Coverage does not indicate strength.',
+    'The short iframe uses an 800×450 outer viewport and a 420px-high embedded frame.',
+  ]),
+  'Still unverified: Android/Discord devices and operator approval of the in-flow alert placement.',
   'Screenshots are evidence of Chromium layout only, not Android or Discord device validation.'
 ].join('\n')+'\n')

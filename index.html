@@ -1385,6 +1385,11 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     .f264-roles { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .f264-slots button { text-align:left; min-width:0; }
     .f264-slots small { display:block; }
+    .f264-role-name { display:inline-block; white-space:nowrap; }
+    @media(max-width:390px) {
+      #formation264 .f264-roles button { position:relative; min-width:0; padding:5px 2px; }
+      #formation264 .f264-role-check { position:absolute; inset-block-start:0; inset-inline-end:2px; font-size:.72rem; }
+    }
     #formation264 .f264-panel, #formation264 article { border:1px solid #334155; border-radius:8px; padding:8px; margin:.45rem 0; }
     #formation264 article[data-interference] { border-inline-start:3px solid #fbbf24; }
     #formation264 summary { cursor:pointer; margin:.4rem 0; }
@@ -1605,7 +1610,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
           <div id="f264-counter"></div>
         </div>
         <div id="f264-details" hidden></div>
-        <button type="button" data-f264="back">味方の枠を再編集</button>
+        <button type="button" id="f264-back-bottom" data-f264="back" hidden>味方の枠を再編集</button>
       </section>
     </div>
   </div>
@@ -3746,13 +3751,14 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const hidden = state[side][3];
     const hold = state.n === 3 && (hidden.role || hidden.mode || hidden.pos !== "MF");
     return '<div class="f264-slots">' + active(side).map(item =>
-      button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜' + (item.role||"未選択") +
-        '</strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
+      button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜<wbr><span class="f264-role-name">' + (item.role||"未選択") +
+        '</span></strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
         ' aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===slot) + '"')
     ).join("") + '</div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
       (slot ? '<section class="f264-panel" aria-label="' + slotName(slot) + 'を編集"><h3>' + slotName(slot) +
         'を編集</h3><div class="f264-panel-group"><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
-          button("role",role,role + (role===slot.role?' ✓':''),role===slot.role,
+          button("role",role,'<span class="f264-role-name">' + role + '</span>' +
+            (role===slot.role?' <span class="f264-role-check" aria-hidden="true">✓</span>':''),role===slot.role,
             ' aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
         ).join("") + '</div></div><div class="f264-panel-group f264-actions">' +
         (slot.pos==="GK" ? '' : '<div class="f264-actions" role="group" aria-label="ポジション">' +
@@ -3947,7 +3953,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     byId("input-toggle").setAttribute("aria-expanded",String(!state.collapsed));
     byId("input-toggle").textContent = state.collapsed ? "味方編成を開く" : "入力をたたむ";
     byId("back-top").textContent = own.length ? "味方編成を再編集" : "味方の枠を選ぶ";
-    root.querySelector('[data-f264="back"]:last-child').textContent = own.length ? "味方の枠を再編集" : "味方の枠を選ぶ";
+    byId("back-bottom").hidden = !own.length;
     byId("opponent-summary").textContent = "相手の選択済み " + enemy.length + " / " + state.n + "枠";
     root.querySelector("#open-formation-board").disabled = !ready();
     byId("transfer-note").textContent = ready() ? "匿名の配置を転送できます。" : "転送には味方・相手の全枠の役職選択が必要です。";
