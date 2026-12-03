@@ -180,6 +180,9 @@ test('AC264-T01 T02 T03 T04 T05 T07 T08 T09 T10 T11 T12 rule evidence and filter
   await editPlayer(root,'own2','剣士','FW')
   await expect(article('P01')).toHaveCount(0)
   await expect(article('P02')).toHaveCount(1)
+  await article('P02').locator('summary').click()
+  await expect(article('P02')).toContainText('意思疎通が少なくても合わせやすいとの所感')
+  await expect(article('P02').getByRole('link',{name:'R264-P02'})).toHaveAttribute('href',/V26_4_RESEARCH_LEDGER\.md#/)
   await editPlayer(root,'own1','弓')
   await expect(article('P01')).toHaveCount(0)
   await editPlayer(root,'own3','大剣','MF')
@@ -234,6 +237,10 @@ test('AC264-T06 duplicate rules require separate players and one card per tactic
     await expect(rule).toHaveCount(0)
     await editPlayer(root,'own3',role)
     await expect(rule).toHaveCount(1)
+    if (i===0 || i===6) {
+      await rule.locator('summary').click()
+      await expect(rule).toContainText(i===0 ? '判断や狙いの違い' : '展開の選択肢が増えるとは限らず')
+    }
     await editPlayer(root,'own4',role)
     await expect(rule).toHaveCount(1)
     await panel(root).getByRole('button',{name:'役職を解除'}).click()
@@ -250,6 +257,9 @@ test('AC264-T13 T14 T15 T16 partial opponent and symmetric aerial conditions', a
   await resultTab(root,'相手への対応').click()
   await editPlayer(root,'enemy2','水法器','FW')
   await expect(rule('E01')).toBeVisible()
+  await rule('E01').locator('summary').click()
+  await expect(rule('E01')).toContainText('位置が見えないと奇襲')
+  await expect(rule('E01')).toContainText('通常攻撃で対応できる可能性')
   await expect(counter).toContainText('未入力枠は未判定')
   await editPlayer(root,'enemy2','水法器','MF')
   await expect(rule('E01')).toHaveCount(0)
@@ -267,11 +277,95 @@ test('AC264-T13 T14 T15 T16 partial opponent and symmetric aerial conditions', a
   await editPlayer(root,'enemy3','弓')
   await rule('E06').locator('summary').click()
   await expect(rule('E06')).toContainText('味方 1 GK 大剣')
+  await expect(rule('E06').locator('[data-perspective=defense]')).toContainText('迎撃後の回収')
+  await expect(rule('E06').locator('[data-perspective=attack]')).toHaveCount(0)
   await editPlayer(root,'own1','弓')
   await editPlayer(root,'own2','風法器')
   await editPlayer(root,'enemy1','大剣')
   await rule('E06').locator('summary').click()
   await expect(rule('E06')).toContainText('相手 1 GK 大剣')
+  await expect(rule('E06').locator('[data-perspective=attack]')).toContainText('相手GKの単独処理に負担')
+  await expect(rule('E06').locator('[data-perspective=attack]')).toContainText('起点と合わせる役')
+  await expect(rule('E06').locator('[data-perspective=defense]')).toHaveCount(0)
+})
+
+test('RV-264-04 and 08 formation-specific capability connections and source links', async ({page})=>{
+  const root=await formation(page)
+  const connections=root.locator('[data-connections]')
+  await editPlayer(root,'own1','大剣')
+  await editPlayer(root,'own2','拳','MF')
+  await editPlayer(root,'own3','水法器','MF')
+  await editPlayer(root,'own4','剣士','FW')
+  await expect(connections).toContainText('役割分担の候補（仮説）')
+  await expect(connections.locator('[data-stage=recovery]')).toContainText('味方 2 MF 拳')
+  await expect(connections.locator('[data-stage=build]')).toContainText('味方 3 MF 水法器')
+  await expect(connections.locator('[data-stage=score]')).toContainText('味方 4 FW 剣士')
+  await expect(connections.locator('[data-stage=defend]')).toContainText('味方 1 GK 大剣')
+  await expect(connections.locator('[data-stage=support]')).toContainText('味方 3 MF 水法器')
+  await connections.getByText('枠どうしの引き継ぎ候補',{exact:true}).click()
+  await expect(connections.getByText(/^回収から展開：.*味方 2 MF 拳 → 味方 3 MF 水法器/)).toBeVisible()
+  await connections.getByText('候補の根拠',{exact:true}).click()
+  await expect(connections.getByRole('link',{name:'水法器の研究本文（MF）'}).first()).toHaveAttribute('href',/FIELD_RESEARCH\.md#/)
+  await teamAction(root,'size','3').click()
+  await expect(connections).toContainText('3v3では')
+  await expect(connections.locator('[data-stage=score]')).toHaveCount(0)
+})
+
+test('AC264-T11 directed tuples preserve reversals and semantics after slot swaps', async ({page})=>{
+  const root=await formation(page)
+  const tactics=root.locator('#f264-tactics')
+  const rule=id=>tactics.locator('[data-rule="'+id+'"]')
+  await editPlayer(root,'own2','大剣','MF')
+  await editPlayer(root,'own3','大剣','FW')
+  await editPlayer(root,'own4','雷','MF')
+  const directions=async id=>{
+    await rule(id).locator('summary').click()
+    return (await rule(id).locator('[data-direction]').allTextContents())
+  }
+  const first=await directions('P13')
+  expect(first).toContain('味方 2 MF 大剣 → 味方 3 FW 大剣｜干渉')
+  expect(first).toContain('味方 3 FW 大剣 → 味方 2 MF 大剣｜干渉')
+  expect(first).toHaveLength(4)
+  await expect(rule('P13')).toContainText('恩恵：方向・受け手は未確認。')
+  await expect(rule('D02')).toHaveCount(1)
+  await rule('D02').locator('summary').click()
+  await expect(rule('D02').locator('details')).toContainText('味方 2 MF 大剣')
+  await expect(rule('D02').locator('details')).toContainText('味方 3 FW 大剣')
+  await expect(rule('D02').locator('[data-direction]')).toHaveCount(0)
+  const semantics=rows=>rows.map(row=>row.replace(/味方 [2-4] /g,'味方 ')).sort()
+  await editPlayer(root,'own2','雷','MF')
+  await editPlayer(root,'own4','大剣','MF')
+  expect(semantics(await directions('P13'))).toEqual(semantics(first))
+  await editPlayer(root,'own2','弓','MF')
+  await editPlayer(root,'own1','弓')
+  await rule('P04').locator('summary').click()
+  await expect(rule('P04')).toContainText('味方 4 MF 大剣 → 味方 1 GK 弓')
+  await expect(rule('P04')).toContainText('補完・干渉')
+})
+
+test('AC264-T09 modes retain qualitative conditions and do not add numeric ratings', async ({page})=>{
+  const root=await formation(page)
+  const tactics=root.locator('#f264-tactics')
+  const setMode=async mode=>{
+    await panel(root).getByRole('combobox').selectOption(mode)
+    await tactics.getByText('人数・操作モードの条件',{exact:true}).click()
+  }
+  for (const [id,role,rule,phrases] of [
+    ['own2','雷','M04',['安定を重視','上下方向']],
+    ['own3','水法器','M03',['方向の制約','爆発位置の自由度']],
+    ['own4','拳','M05',['威力差','威力差']]
+  ]) {
+    await editPlayer(root,id,role)
+    for (const [i,mode] of ['simple','standard'].entries()) {
+      await setMode(mode)
+      await expect(tactics.locator('[data-rule="'+rule+'"]')).toContainText(phrases[i])
+    }
+    await setMode('')
+    await expect(tactics.locator('[data-rule="'+rule+'"]')).toHaveCount(0)
+  }
+  await editPlayer(root,'own2','風法器')
+  await setMode('standard')
+  await expect(tactics.locator('[data-rule=M02]')).toContainText('必要な距離は未測定')
 })
 
 test('AC264-E01 E02 E03 E04 ratings displayed independently', async ({ page }) => {
@@ -452,6 +546,32 @@ for (const version of [1, 2]) {
     await expect(page.locator('#format')).toHaveValue('3')
   })
 }
+
+test('AC264-X03 existing share round trip and alert selection', async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:undefined})
+    document.execCommand=()=>true
+  })
+  await divide(page,'pure',6)
+  await page.getByRole('button',{name:/チーム分け結果をコピー/}).click()
+  const field=page.locator('#share-textarea')
+  const exported=await field.inputValue()
+  expect(exported).toMatch(/🔴赤: Test Player/)
+  expect(exported).toMatch(/🔵青: Test Player/)
+  await page.reload()
+  await nav(page,'members').click()
+  await page.getByRole('button',{name:/共有テキストから読み込む/}).click()
+  await field.fill(exported)
+  await page.getByRole('button',{name:/このチーム分けを反映する/}).click()
+  await expect(page.locator('#red-count-tab4')).toHaveText('3')
+  await expect(page.locator('#blue-count-tab4')).toHaveText('3')
+  await page.getByRole('button',{name:'試合中アラート確認'}).click()
+  await expect(page.locator('#alert-modal')).toBeVisible()
+  await page.locator('#src-btn-blue').click()
+  await expect(page.locator('#src-btn-blue')).toHaveClass(/active/)
+  await page.locator('#alert-modal .modal-close').click()
+  await expect(page.locator('#alert-modal')).toBeHidden()
+})
 
 test('REQ-DATA-01 restore a synthetic custom member', async ({ page }) => {
   await page.goto('/index.html')

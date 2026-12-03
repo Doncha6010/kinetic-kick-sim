@@ -1534,6 +1534,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
   <div id="tab-party" class="tab-content">
     <div id="formation264" class="f264-layout">
       <section class="card f264-editor" aria-label="味方編成">
+        <p class="f264-muted">v26.4 実装候補</p>
         <h2>味方編成</h2>
         <div class="f264-actions" role="group" aria-label="人数">
           <button type="button" data-f264="size" data-value="3">3v3</button>
@@ -3571,50 +3572,51 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   // Participants are matched by distinct slot IDs. Rule IDs and research IDs stay independent.
   const rule = (id, people, relations, phase, title, effect, condition, response, extra = {}) => ({
     id, people, relations, phase, title, effect, condition, response, evidence:"実戦所感・定性的な候補",
-    research:[id], ...extra
+    research:[id], directions:[], ...extra
   });
   const duplicate = (id, role, relations, phase, effect, condition, response, extra) =>
     rule(id, [[role],[role]], relations, phase, role + "を2枠選んだとき", effect, condition, response, extra);
   const rules = [
-    duplicate("D01","弓","依存・干渉・相乗候補",["pressure","defend"],"前線での遠隔介入を重ねられる可能性。","前線が安定している場面。完全な連携の実戦例は未確認。","自陣に戻ったときの介入担当を共有する。",{evidence:"実戦所感と相乗仮説"}),
+    duplicate("D01","弓","依存・干渉・相乗候補",["pressure","defend"],"前線での遠隔介入を重ねられる可能性。","前線が安定している場面。判断や狙いの違いで介入が重なることがあり、完全な連携の実戦例は未確認。","防衛へ移る合図と、GKへの引き継ぎ・回収の担当を共有する。",{evidence:"実戦所感と相乗仮説"}),
     duplicate("D02","大剣","補完・干渉",["pressure"],"離れた位置からの溜めが圧力を補いうる。","混戦では停止や処理が競合する場合がある。","位置と回収担当を分ける。"),
     duplicate("D03","雷","相乗候補・干渉",["build","transition"],"クナイ・ワープのリレー候補。","クナイの識別やリレーの成立条件が未確認。","設置と処理の担当を共有する。",{evidence:"既存研究・旧候補、リレーは未検証"}),
     duplicate("D04","風法器","補完・干渉",["build","transition"],"返球や爆発の手段が増える一方、同時停止や同方向の爆発で次の手を失う場合がある。","同じ球へ同時に介入する場合。","片方が処理、もう片方が回収を担う案。時間差の有効性は未測定。"),
     duplicate("D05","拳","干渉・補完候補",["score","defend"],"各自に攻撃手段があるが、OGとGKの判断負担に注意。","前方防衛は命中や状況に依存する。","攻撃と回収の分担を検討する（仮説）。",{evidence:"既存研究と分担の仮説"}),
     duplicate("D06","剣士","相乗・干渉",["score","pressure"],"爆発を重ねる候補がある。通常スキルは重複して次の手を失う場合がある。","爆発と通常時を分けて判断。正確な成立条件は未確認。","通常時は介入と回収を分担する。"),
-    duplicate("D07","水法器","相乗・干渉",["pressure","score"],"罠の圧力を重ねられるが、引き寄せは競合する場合がある。","罠の設置・温存の使い分けは未確認。","担当範囲と引き寄せの順を共有する。"),
-    rule("P01",[["雷","GK"],["弓","MF"]],"相乗・依存",["transition","build"],"雷GKから弓MFにつなぐ反撃","雷の爆発コンボに弓の介入を合わせる。迎撃後にワープや弓の手段が残れば再展開候補。","位置、CT、信頼、相手の迎撃。成立難度が高い。","雷が起点となり、弓が介入できるタイミングを共有する。",{ct:true}),
-    rule("P02",[["雷","MF"],["剣士","FW"]],"相乗",["score"],"雷MFから剣士FWにつなぐ攻撃","雷の爆発に剣士のアッパーを合わせる候補。","前方で追従可能な位置と爆発。逆向きや再展開性は未確認。","雷の起点に対し剣士が追従位置を確認する。",{ct:true}),
-    rule("P03",[["風法器"],["水法器"]],"相乗・補完",["build","score"],"風と水の双方向の展開支援","風が対策された後に水でつなぐ、水の爆発などに風の押し出しを合わせる。","位置と残存スキルを確認。魔法系統が理由という説明は仮説。","処理の順を共有して次の手を残す。",{research:["P03","M01"],ct:true}),
-    rule("P04",[["弓","GK"],["大剣","MF"]],"補完・干渉",["pressure","defend"],"弓GKと大剣MFの中盤処理","中盤遮断と遠隔介入が補い合う一方、大剣の停止が弓の予定軌道を変える場合がある。","処理の時機と停止後に回収できるか。","停止を優先する場面と後続の回収担当を共有する。",{research:["P04","P13","G01"]}),
-    rule("P06",[["風法器"],["弓"]],"相乗候補",["build","score"],"風のトスと弓","トスに矢や爆発を合わせる旧候補。","位置・CT・敵の迎撃。具体条件は要再検証。","位置とスキルが揃う場面を見極める。",{evidence:"旧候補",ct:true}),
-    rule("P07",[["拳"],["弓"]],"相乗候補・干渉",["score"],"拳の浮かせと弓の予定軌道","アッパートスは旧候補。拳の爆発の停止だけが作用し、後続判定が当たらないと弓の処理を中断しうる。","停止と後続判定を区別する。時間・寸法は未測定。","必要な介入かを見極め、止めた後の手を用意する。",{evidence:"旧候補と実戦所感"}),
-    rule("P08",[["水法器"],["弓"]],"相乗候補",["build"],"水の浮き球と弓","引き寄せや設置による浮き球を弓爆発につなぐ旧候補。","位置・CT・順序は未確認。","次の処理を共有できる場面で検討する。",{evidence:"旧候補",ct:true}),
-    rule("P09",[["剣士"],["弓"]],"相乗候補",["pressure","build"],"剣士の浮き球と遠隔介入","浮きが続く球に遠隔から介入する候補。","ポジション別の条件と詳細手順は未確認。","球を保持できる時間と次の介入を確認する。",{evidence:"既存研究の定性候補"}),
+    duplicate("D07","水法器","相乗・干渉",["pressure","score"],"罠で盤面を拘束しやすいとの所感。展開の選択肢が増えるとは限らず、引き寄せは競合しうる。","罠の設置・温存の使い分けは未確認。","担当範囲と引き寄せの順を共有する。"),
+    rule("P01",[["雷","GK"],["弓","MF"]],"相乗・依存",["transition","build"],"雷GKから弓MFにつなぐ反撃","雷の爆発コンボに弓の介入を合わせる。迎撃後にワープや弓の手段が残れば再展開候補。","位置、CT、信頼、相手の迎撃。成立難度が高い。","雷が起点となり、弓が介入できるタイミングを共有する。",{directions:[[[0],[1],"相乗・依存"]], benefit:"味方の反撃・再展開候補",ct:true}),
+    rule("P02",[["雷","MF"],["剣士","FW"]],"相乗",["score"],"雷MFから剣士FWにつなぐ攻撃","雷の爆発に剣士のアッパーを合わせる候補。","前方で追従可能な位置と爆発。雷GK＋弓MFより意思疎通が少なくても合わせやすいとの所感。逆向きや再展開性は未確認。","雷の起点に対し剣士が追従位置を確認する。",{directions:[[[0],[1],"相乗"]], benefit:"味方の得点機会",ct:true}),
+    rule("P03",[["風法器"],["水法器"]],"相乗・補完",["build","score"],"風と水の双方向の展開支援","風が対策された後に水でつなぐ、水の爆発などに風の押し出しを合わせる。","位置と残存スキルを確認。魔法系統が理由という説明は仮説。","処理の順を共有して次の手を残す。",{directions:[[[0],[1],"相乗・補完"],[[1],[0],"相乗・補完"]], benefit:"双方の展開支援候補",research:["P03","M01"],ct:true}),
+    rule("P04",[["弓","GK"],["大剣","MF"]],"補完・干渉",["pressure","defend"],"弓GKと大剣MFの中盤処理","中盤遮断と遠隔介入が補い合う一方、大剣の停止が弓の予定軌道を変える場合がある。","処理の時機と停止後に回収できるか。","停止を優先する場面と後続の回収担当を共有する。",{directions:[[[1],[0],"停止による干渉"]], benefit:"補完の受け手は処理と回収の状況次第（未確認）",research:["P04","P13","G01"]}),
+    rule("P06",[["風法器"],["弓"]],"相乗候補",["build","score"],"風のトスと弓","トスに矢や爆発を合わせる旧候補。","位置・CT・敵の迎撃。具体条件は要再検証。","位置とスキルが揃う場面を見極める。",{directions:[[[0],[1],"相乗候補"]],evidence:"旧候補",ct:true}),
+    rule("P07",[["拳"],["弓"]],"相乗候補・干渉",["score"],"拳の浮かせと弓の予定軌道","アッパートスは旧候補。拳の爆発の停止だけが作用し、後続判定が当たらないと弓の処理を中断しうる。","停止と後続判定を区別する。時間・寸法は未測定。","必要な介入かを見極め、止めた後の手を用意する。",{directions:[[[0],[1],"相乗候補・停止による干渉"]],evidence:"旧候補と実戦所感"}),
+    rule("P08",[["水法器"],["弓"]],"相乗候補",["build"],"水の浮き球と弓","引き寄せや設置による浮き球を弓爆発につなぐ旧候補。","位置・CT・順序は未確認。","次の処理を共有できる場面で検討する。",{directions:[[[0],[1],"相乗候補"]],evidence:"旧候補",ct:true}),
+    rule("P09",[["剣士"],["弓"]],"相乗候補",["pressure","build"],"剣士の浮き球と遠隔介入","浮きが続く球に遠隔から介入する候補。","ポジション別の条件と詳細手順は未確認。","球を保持できる時間と次の介入を確認する。",{directions:[[[0],[1],"相乗候補"]],evidence:"既存研究の定性候補"}),
     rule("P10",[["風法器"],["大剣"]],"相乗候補",["build"],"風と大剣の展開","既存研究の条件付き候補。","特別な自然連携の成立条件は未確認。","個々の返球と回収の役割を確認する。",{evidence:"旧候補"}),
     rule("P11",[["拳"],["剣士"]],"干渉",["recovery","build"],"拳と剣士の介入の重複","似た手段で同じ球へ介入し、片方の行動が結果につながらない場合がある。","処理の判断が重なったとき。","回収と介入の担当を分ける。"),
-    rule("P12",[["風法器"],["雷"]],"干渉",["build"],"風と雷の予定変更","互いの介入で予定が崩れるが、残存スキルで雷が立て直せる場合がある。","次の処理手段が残るか。具体判定は未確認。","次に処理する側を共有する。",{ct:true}),
-    rule("P13",[["大剣","field"],[]],"干渉",["defend","pressure"],"大剣フィールドの停止","停止が味方の予定軌道へ干渉する場合がある。雷は対応手段が残れば立て直せる可能性がある。","停止が必要か、後続処理が可能か。雷GKの例外条件は不明。","止める前後の受け渡しを共有する。",{exclude:(from,to) => from.pos==="MF" && to.role==="弓" && to.pos==="GK"}),
-    rule("P14",[["雷"],[]],"干渉",["score"],"雷の追加介入の判断","不要なワープやその後の処理で、得点につながる球を止める場合がある。","追加介入の必要性と後続処理。技量は入力から不明。","介入を見送る選択肢と回収を共有する。"),
+    rule("P12",[["風法器"],["雷"]],"干渉",["build"],"風と雷の予定変更","互いの介入で予定が崩れるが、残存スキルで雷が立て直せる場合がある。","次の処理手段が残るか。具体判定は未確認。","次に処理する側を共有する。",{directions:[[[0],[1],"干渉"],[[1],[0],"干渉"]],ct:true}),
+    rule("P13",[["大剣","field"],[]],"干渉",["defend","pressure"],"大剣フィールドの停止","停止が味方の予定軌道へ干渉する場合がある。雷は対応手段が残れば立て直せる可能性がある。","停止が必要か、後続処理が可能か。雷GKの例外条件は不明。","止める前後の受け渡しを共有する。",{directions:[[[0],[1],"干渉"]],exclude:(from,to) => from.pos==="MF" && to.role==="弓" && to.pos==="GK"}),
+    rule("P14",[["雷"],[]],"干渉",["score"],"雷の追加介入の判断","不要なワープやその後の処理で、得点につながる球を止める場合がある。","追加介入の必要性と後続処理。技量は入力から不明。","介入を見送る選択肢と回収を共有する。",{directions:[[[0],[1],"干渉"]]}),
     rule("G01",[["弓","GK"]],"依存",["defend","pressure"],"弓GKの回収支援","後方の回収手段が不足する場合に味方の支援を活かす。","前線維持と自陣回収の両方が必要なとき。","回収時だけ後方へ回れる選手を確認する。"),
     rule("G02",[["大剣","GK"]],"補完候補",["defend"],"大剣GKの独立した処理","単騎防衛を活かせる局面がある。遠隔介入は複数人高空連携への補完候補。","高さ・射程・CT・命中に依存。単発対空全般や常時の守備不要を意味しない。","高空連携に備え、回収と支援の位置を確認する。",{research:["G02","P05"]}),
     rule("G03",[["雷","GK"]],"依存",["transition"],"雷GKの次の処理","連携用のスキルが残ると、処理後の手をつなげる候補。","必要な防衛を犠牲にできない場面もある。","次に支援できる場面のため残す手段を相談する。",{ct:true}),
     rule("G04",[["風法器","GK"]],"依存",["defend","transition"],"風GKの消費後のカバー","自力で返せる場面と、スキル消費後に支援が要る場面がある。","爆発が残っているかは不明。","必要時に後方へ回り、一時的にカバーする。",{ct:true}),
-    rule("E01",[["水法器","FW","other"]],"依存",["defend"],"相手の水FWと引き寄せ","前に出たGKへの引き寄せから逆サイドなどを狙う可能性。","位置・引き寄せの残存は不明。通常攻撃での対応は状況次第。","GK視点で、前へ出る前に位置と戻り方を確認する。",{scope:"opponent",ct:true}),
+    rule("E01",[["水法器","FW","other"]],"依存",["defend"],"相手の水FWと引き寄せ","前に出たGKへの引き寄せから逆サイドなどを狙う可能性。","水FWの位置が見えないと奇襲を受けやすい。位置を把握できれば、引き寄せの瞬間に通常攻撃で対応できる可能性がある。引き寄せの残存と対応の成否は不明。","GK視点で、前へ出る前に位置と戻り方を確認する。",{scope:"opponent",ct:true}),
     rule("E02",[["雷"],["雷",null,"other"]],"干渉",["defend","recovery"],"敵味方両方の雷とクナイ識別","後方のクナイの所有者が分からず、支援でも判断負担が増える場合がある。","設置位置・所有者・スキル残存は入力から不明。","後方へ置く必要性を確認し、味方に位置を共有する。",{scope:"opponent"}),
     rule("E03",[["弓","GK"],["風法器",null,"other"]],"依存",["defend"],"風の爆発に備える弓GK","矢を高空対応に残す選択肢がある。","相手の爆発が残り、対応手段が必要になる場合。","他の迎撃手段と相談し、矢を使う時機を選ぶ。",{scope:"opponent",ct:true}),
     rule("E04",[[["雷","弓","水法器","剣士"],null,"other"]],"依存",["defend"],"相手の爆発と残存手段","使用前と使用後で警戒する展開が異なる。","現在のCTは不明。","使用を見た後も残る手段への対応を準備する。",{scope:"opponent",ct:true}),
     rule("E05",[["拳",null,"other"]],"依存",["defend"],"相手の拳の回転に備える","回転が軽く感じられるとの所感。基礎CTは30秒（風・剣士と同じ）。","実効回転率は未測定。使用可否は不明。","残存の可能性を念頭に位置と回収を整える。",{scope:"opponent",ct:true}),
-    rule("E06",[["大剣","GK"],[["風法器","雷"],null,"other"],["弓",null,"other"]],"依存",["defend","score"],"大剣GKへの複数人高空連携","複数人の高空連携は警戒候補。単発対空とは別。","位置・CT・迎撃次第。個別連携の成立は未確認。","カバーする位置と迎撃後の回収を意識する。",{scope:"opponent",ct:true,symmetric:true})
+    rule("E06",[["大剣","GK"],[["風法器","雷"],null,"other"],["弓",null,"other"]],"依存",["defend","score"],"大剣GKへの複数人高空連携","複数人が関わる高空連携の候補。単発対空とは別。","位置・CT・迎撃次第。個別連携の成立は未確認。","実際に使える手段と位置を確認する。",{directions:[[[1,2],[0],"複数人の高空連携候補"]],scope:"opponent",ct:true,symmetric:true})
   ];
   const contextRules = [
-    ["M02","風法器","standard","停止の信頼性が下がるとの所感。高さのある爆発コンボは中盤・後方からも狙える場合があり、前線運用もあり得る。位置は固定しない。"],
+    ["M02","風法器","standard","停止の信頼性が下がるとの所感。高さのある爆発コンボにはある程度後ろからの距離が必要な場合がある。中盤・後方でも活き、前線運用もあり得る。必要な距離は未測定。"],
     ["M03","水法器","standard","罠の方向や爆発位置の自由度を前方で活かしやすいとの所感。後方防衛にも応用できる。"],
     ["M03","水法器","simple","方向の制約とOGに注意する。"],
     ["M04","雷","simple","安定を重視した前方運用も候補。"],
     ["M04","雷","standard","上下方向などの対応幅を活かすGK・後方運用も候補。処理の信頼性との兼ね合いがある。"],
     ["M05","弓","simple","矢は簡易でもオートエイムの対象外。"],
-    ["M05","剣士","simple","爆発が意図しない方向に出る場合がある。"]
+    ["M05","剣士","simple","爆発が意図しない方向に出る場合がある。"],
+    ["M05","拳","specified","簡易と標準で威力差があるとの所感。差の大きさは未測定で、性能値には反映しない。"]
   ];
   function match(rule, team, other, allowUnknown = false) {
     const tuples = [];
@@ -3635,23 +3637,58 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       }
     }
     visit([]);
-    return [...new Map(tuples.map(group => [group.map(p=>p.id).sort().join(","),group])).values()];
+    return [...new Map(tuples.map(group => {
+      const ids = group.map(p=>p.id);
+      // Ordered actor/target tuples and unordered participants have different identities.
+      return [(rule.directions.length ? ids : ids.sort()).join(","),group];
+    })).values()];
   }
-  const researchLinks = ids => ids.map(id => '<code>R264-' + id + '</code>').join('・');
-  const card = (rule, tuples) => {
-    const directional = ["P01","P02","P13","P14","E06"].includes(rule.id);
-    const participants = tuples.map(tuple => {
-      if (rule.id === "E06") return tuple.slice(1).map(label).join(" ＋ ") + " → " + label(tuple[0]);
-      return tuple.map(label).join(directional ? " → " : " ／ ");
-    });
-    return '<article data-rule="' + rule.id + '"' + (rule.relations.includes("干渉")?' data-interference':'') +
-      '><strong>' + rule.title + '</strong><p>' + rule.effect + '</p><p>' + rule.response +
-      '</p><details><summary>成立条件・根拠</summary><p>' + rule.condition + '</p><p>' +
-      rule.relations + '｜' + rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") +
-      '</p><p>' + (directional ? '行動起点 → 対象（恩恵の方向とは別）' : '関与する枠') + '：' + participants.join(" / ") +
-      '</p><p>' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) +
-      '</p><p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
+  const researchBase = "https://github.com/Doncha6010/kinetic-kick-sim/blob/19123a8e72e21bcbbd6fc5bda7242586eec9e8a5/docs/";
+  const sourceLink = (file, text, fragment = "") =>
+    '<a href="' + researchBase + file + fragment + '">' + text + '</a>';
+  const ledgerSections = {D:"4-同役職重複7種", P:"5-異役職相互作用個別連携", G:"6-gkとフィールドの支援",
+    N:"7-人数操作モード", M:"7-人数操作モード", E:"8-敵味方試合状況の診断"};
+  const researchLinks = ids => ids.map(id => sourceLink("V26_4_RESEARCH_LEDGER.md", "R264-" + id,
+    "#" + encodeURIComponent(ledgerSections[id[0]]))).join("・");
+  function featureSource(slot) {
+    return slot.pos === "GK" ? sourceLink("GK_GROWTH.md","GK攻略研究（" + slot.role + "）") :
+      sourceLink("FIELD_RESEARCH.md",slot.role + "の研究本文（" + slot.pos + "）","#" + encodeURIComponent(slot.role));
+  }
+  function relationsFor(rule, tuples) {
+    const rows = new Map();
+    for (const tuple of tuples) {
+      for (const [actor, target, relation] of rule.directions) {
+        const from = actor.map(i=>tuple[i]);
+        const to = target.map(i=>tuple[i]);
+        const key = from.map(p=>p.id).join(",") + ">" + to.map(p=>p.id).join(",") + ":" + relation;
+        rows.set(key, '<li data-direction>' + from.map(label).join(" ＋ ") + " → " +
+          to.map(label).join(" ＋ ") + "｜" + relation + '</li>');
+      }
+    }
+    if (!rows.size) return '<p>関与する枠：' + tuples.map(tuple=>tuple.map(label).join(" ／ ")).join(" / ") + '</p>';
+    return '<p>行動主体 → 対象</p><ul>' + [...rows.values()].join("") + '</ul><p>恩恵：' +
+      (rule.benefit ?? "方向・受け手は未確認。") + '</p>';
+  }
+  const perspective = {
+    defense: ["味方大剣GKの守備", "相手が複数人で高い球をつなぐと、GKだけの処理では間に合わない場合があります。", "味方は遠隔介入や迎撃後の回収に備え、GKとカバーする範囲を共有する。"],
+    attack: ["相手大剣GKへの攻撃", "味方の複数人高空連携は、相手GKの単独処理に負担をかける展開候補です。", "味方は起点と合わせる役の位置・タイミングを確認し、迎撃された球を拾う手段を残す。"]
   };
+  function perspectiveContent(tuples) {
+    const fragments = Object.entries(perspective).flatMap(([view,[title,effect,response]])=>{
+      const matching = tuples.filter(tuple => tuple[0].id.startsWith(view === "defense" ? "own" : "enemy"));
+      return matching.length ? ['<section data-perspective="' + view + '"><h3>' + title + '</h3><p>' + effect + '</p><p>' + response + '</p></section>'] : [];
+    });
+    return fragments.join("");
+  }
+  function card(rule, tuples) {
+    const overview = rule.id === "E06" ? perspectiveContent(tuples) : '<p>' + rule.effect + '</p><p>' + rule.response + '</p>';
+    return '<article data-rule="' + rule.id + '"' + (rule.relations.includes("干渉")?' data-interference':'') +
+      '><strong>' + rule.title + '</strong>' + overview +
+      '<details><summary>成立条件・根拠</summary><p>' + rule.condition + '</p><p>' +
+      rule.relations + '｜' + rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") +
+      '</p>' + relationsFor(rule,tuples) + '<p>' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) +
+      '</p><p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
+  }
   const pressed = value => ' aria-pressed="' + String(value) + '"';
   const button = (action, value, text, active, attrs = "") =>
     '<button type="button" data-f264="' + action + '" data-value="' + value + '"' +
@@ -3689,14 +3726,14 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     return players.map(slot => {
       const summary = slot.pos === "GK" ? GK_DATA[slot.role].shortDesc : FIELD_RESEARCH[slot.role][slot.pos.toLowerCase()+"Text"];
       const notes = featureNotes.filter(([,applies])=>applies(slot)).map(([id, , text]) =>
-        '<p>' + text + ' <code>R264-' + id + '</code></p>');
-      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary + '</p>' + notes.join("") + '</article>';
+        '<p>' + text + ' ' + researchLinks([id]) + '</p>');
+      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary + '</p><details><summary>基本特性の根拠</summary><p>' + featureSource(slot) + '</p>' + notes.join("") + '</details></article>';
     }).join("");
   }
   function modeNotes(players) {
-    return players.flatMap(slot => contextRules.filter(([,role,mode])=>slot.role===role && slot.mode===mode)
+    return players.flatMap(slot => contextRules.filter(([,role,mode])=>slot.role===role && (slot.mode===mode || (mode==="specified" && slot.mode)))
       .map(([id, , ,text])=>'<p data-rule="' + id + '">' + label(slot) + '・' + modes[slot.mode] + '：' + text +
-        ' <code>R264-' + id + '</code></p>')).join("");
+        ' ' + researchLinks([id]) + '</p>')).join("");
   }
   function formations(scope) {
     const own = active("own"), enemy = active("enemy");
@@ -3710,6 +3747,58 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     }
     return { candidates, pending };
   }
+  // Each entry summarizes the role/position research, independently of all ratings.
+  const capabilities = {
+    GK: {
+      "弓": [["defend","遠隔介入で相手の展開を妨げる"],["support","回収をフィールドと引き継ぐ"]],
+      "大剣": [["defend","単騎の処理を受け持つ"],["recovery","止めた球の後続処理を確認する"]],
+      "雷": [["defend","使える手段に応じて止める"],["build","奪った球から反撃へ切り替える"]],
+      "風法器": [["defend","届く球を止める"],["build","処理した球を前へ戻す"]]
+    },
+    MF: {
+      "弓": [["support","前方の球に遠隔介入して時間を作る"]],
+      "大剣": [["recovery","停止や短い溜めで中盤の球を処理する"],["build","溜めやパスで展開の方向を変える"]],
+      "雷": [["build","混戦の球に介入して攻撃へつなぐ"],["support","味方の攻撃を追従する"]],
+      "風法器": [["build","浮き球を中盤から運ぶ"],["support","押し出しで味方の展開を支える"]],
+      "拳": [["recovery","自分で球を確保する"],["defend","前方からの介入でGKの負担を減らす候補"]],
+      "剣士": [["build","浮いた球の勢いを活かして方向を変える"],["defend","遠隔介入で相手の展開を妨げる候補"]],
+      "水法器": [["build","球を引き寄せて攻撃を展開する"],["support","引き寄せでGKの処理を支える"]]
+    },
+    FW: {
+      "弓": [["score","味方から供給された球を爆発で処理する"]],
+      "大剣": [["score","供給された球を得点機会につなぐ"]],
+      "雷": [["score","前方で受けたパスを得点につなぐ"]],
+      "風法器": [["score","至近距離で供給を受けて得点を狙う"]],
+      "拳": [["score","自己完結した前方攻撃で得点を狙う"]],
+      "剣士": [["score","前方で浮き球への介入を得点機会に活かす想定（FW固有の根拠は限定的）"]],
+      "水法器": [["score","罠の設置・温存と引き寄せで得点の機会を作る"]]
+    }
+  };
+  function connections(players) {
+    const stages = {recovery:"回収", build:"展開", score:"得点", defend:"防衛", support:"支援"};
+    const candidates = players.flatMap(slot => capabilities[slot.pos][slot.role].map(([stage,text])=>({slot,stage,text})));
+    const groups = Object.entries(stages).map(([stage,title])=>{
+      const entries = candidates.filter(candidate=>candidate.stage===stage);
+      return entries.length ? '<dt>' + title + '</dt><dd data-stage="' + stage + '">' + entries.map(({slot})=>label(slot)).join(" ／ ") + '</dd>' : "";
+    }).join("");
+    const flow = [["recovery","build","回収から展開"],["build","score","展開から得点"],["defend","support","防衛時の支援"]]
+      .flatMap(([first,second,title])=>{
+        const starters = candidates.filter(c=>c.stage===first);
+        const receivers = candidates.filter(c=>c.stage===second);
+        const handoffs = starters.flatMap(from => {
+          const choices = receivers.filter(to=>to.slot.id!==from.slot.id);
+          return choices.length ? [label(from.slot) + " → " + choices.map(to=>label(to.slot)).join("・")] : [];
+        });
+        return handoffs.length ? ['<li>' + title + '：' + handoffs.join(" ／ ") + '</li>'] : [];
+      });
+    const sizeNote = state.n === 3 ? "3v3では同時に介入しすぎず、引き継ぎ後の帰陣も考える。" :
+      "4v4では混戦で担当が重なりやすい。引き継ぎに加わらない枠が次の球を回収する案もある。";
+    return '<section data-connections><h3>役割分担の候補（仮説）</h3><dl>' + groups + '</dl><p>' + sizeNote +
+      '位置と使える手段に応じて選ぶ。</p>' + (flow.length ? '<details><summary>枠どうしの引き継ぎ候補</summary><ul>' +
+      flow.join("") + '</ul></details>' : "") + '<details><summary>候補の根拠</summary><ul>' +
+      candidates.map(({slot,stage,text})=>'<li>' + label(slot) + '｜' + stages[stage] + '：' + text +
+        '（' + featureSource(slot) + '）</li>').join("") + '</ul></details></section>';
+  }
   function tactics(own, known) {
     if (!own.length) return '<p>味方の役職を1枠選ぶと戦術診断が始まります。相手の入力は任意です。</p>';
     const filtered = known.filter(({rule})=>rule.phase.some(key=>filters[state.filter][1].includes(key)));
@@ -3719,10 +3808,8 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       ["意識したい局面", ({relations})=>relations.includes("干渉")]
     ];
     const clayWithBow = own.some(p=>p.role==="大剣" && p.pos==="GK") && own.some(p=>p.role==="弓" && p.pos!=="GK");
-    const rolesInPlay = own.length > 1
-      ? '<p class="f264-muted">例えば、球に先に触れる枠が回収し、別の枠が展開・得点や帰陣を受け持つ。実際の担当は位置と使える手段に応じて調整する（分担の仮説）。</p>' : '';
-    return '<h2>編成の軸</h2>' + features(own) + rolesInPlay +
-      (clayWithBow ? '<p>大剣GKが単独で処理できる場面では、弓フィールドが前へ出る例もある。必要時の後方支援は残す。 <code>R264-G02</code></p>' : '') +
+    return '<h2>編成の軸</h2>' + features(own) + connections(own) +
+      (clayWithBow ? '<p>大剣GKが単独で処理できる場面では、弓フィールドが前へ出る例もある。必要時の後方支援は残す。 ' + researchLinks(['G02']) + '</p>' : '') +
       '<details><summary>人数・操作モードの条件</summary><p class="f264-muted">' +
       (state.n===3 ? "3v3では後続の攻撃が比較的少なく、防衛や一発ごとの判断を意識する。弓の単独対面や風の読み違いからのカバーは所感上の論点。具体的な性能差は未測定。" :
         "4v4では混戦・複数介入と後続の対応を意識する。大剣の単騎性能、雷・剣士の混戦への追従は環境次第。") +
@@ -3739,7 +3826,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     if (!enemy.length) return '<p>相手は1枠から入力できます。未入力の枠は未判定です。</p>';
     return '<p>入力時点の編成です。未入力枠は未判定で、実際の位置やCTは分かりません。 ' + (pending ? '追加情報が必要な関係があります。 ' : '') + researchLinks(["E07"]) + '</p>' +
       '<h3>相手の動きへの対応</h3>' + features(enemy) + modeNotes(enemy) +
-      (own.length ? '<h3>味方の特徴を活かす</h3>' + features(own) : '<p>味方は未入力。相手への対応は一般的な位置取りの候補です。</p>') +
+      (own.length ? '<h3>味方の特徴を活かす</h3><p>入力中の味方：' + own.map(label).join(' ／ ') + '。個別の根拠は戦術診断の編成の軸を参照。</p>' : '<p>味方は未入力。相手への対応は一般的な位置取りの候補です。</p>') +
       '<h3>敵味方間の関係と干渉</h3>' + (interactions.length ? interactions.map(({rule,tuples})=>card(rule,tuples)).join("") :
         '<p>入力済みの枠から該当する関係は未整理です。</p>') +
       '<p class="f264-muted">ここでは編成の一般戦術を確認します。試合中の警戒は既存のアラートを参照できます。</p>';
@@ -3765,7 +3852,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       '<h2>MF/FWの8軸</h2>' + field.map(profile).join("") +
       (field.length ? '<details class="f264-distribution"><summary>軸別の分布</summary>' + FIELD_AXES.map(([,title],i)=>
         '<section><h3>' + title + '</h3>' + field.map(p=>axisBar(p,i,label(p))).join("") + '</section>').join("") + '</details>' : '') +
-      '<h2>相互作用の根拠一覧</h2>' + known.map(({rule,tuples})=>card(rule,tuples)).join("");
+      '<h2>相互作用の根拠一覧</h2><ul>' + known.map(({rule})=>'<li>' + rule.title + '｜' + researchLinks(rule.research) + '</li>').join("") + '</ul>';
   }
   const ready = () => selected("own").length===state.n && selected("enemy").length===state.n;
   function render() {
