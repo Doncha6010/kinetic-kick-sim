@@ -43,3 +43,7 @@
 - [PR #14](https://github.com/Doncha6010/kinetic-kick-sim/pull/14)、`54e59cf`。ChatGPT・Gemini・Codexのレビュー手順、記録と依頼資料の下書き生成を追加。
 - [PR #15](https://github.com/Doncha6010/kinetic-kick-sim/pull/15)、`0ec6b15`。静的確認、Chromium操作テスト、GitHub Actionsを導入。[フェーズ4のCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46896022689) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件。
 - 上記のコミットと各PRを保持し、[PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) をマージコミット `75e9eb76c0ef1880598b9a0dd422dd0e79312c6e` でmainへ統合。安定版v26.3.1のHTML3件はバイト単位で一致。[統合PRのCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46897347436) は静的8件、ブラウザ20件が成功、既知の失敗UI-01が1件、想定外の失敗0件。
+
+## v26.4 編成刷新（文書登録）
+
+基本方針・統合UI・GK4役職限定を [正式仕様](V26_4_SPEC.md) に登録。詳細は文書レビュー対象。アプリはv26.3.1のまま。

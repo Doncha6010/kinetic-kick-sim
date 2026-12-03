@@ -24,3 +24,7 @@
 
 - Android Chrome・Discord Activity/iframe小窓では文字切れ、選択の視認性、タップ、スクロール、設定欄と主要操作の重なりを実機で確認する。検証の詳細は [TEST_PLAN.md](TEST_PLAN.md) を参照。
 - [フェーズ1時点のUI仕様全文](https://github.com/Doncha6010/kinetic-kick-sim/blob/9b585078e2022a1dba4bef7cc6d12eb77057fb92/docs/UI_GUIDELINES.md) に旧GK 4レーダー同時表示、初期の攻略ビュー設計、v26.2の狭幅レイアウトとその置換経緯を保存。各版の変更は [CHANGELOG.md](CHANGELOG.md) を参照。
+
+## 次期 v26.4 の編成UI（未実装）
+
+[正式仕様の統合UI](V26_4_SPEC.md#5-統合uiuxv264-0607) を参照。味方を主入力とし、相手入力は相手対応タブに置く。狭幅の操作領域・再編集導線、推定表記、92px以上の下部余白を保護する。
