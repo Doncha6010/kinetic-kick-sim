@@ -1395,6 +1395,40 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     .f264-bar { display:block; height:8px; background:var(--role-color); }
     .f264-bar.estimated { background-image:repeating-linear-gradient(135deg,transparent 0 4px,#0f172a 4px 6px); }
     .f264-muted { color:#cbd5e1; font-size:.88rem; }
+    #formation264 .f264-compact-actions, #formation264 .f264-toolbar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    #formation264 .f264-inline-alert { display:none; }
+    @media(max-width:760px), (max-height:520px) {
+      body:has(#tab-party.active) > .fab-btn { display:none; }
+      #formation264 .f264-inline-alert { display:inline-flex; align-items:center; }
+    }
+    body.compact-embed:has(#tab-party.active) > .fab-btn { display:none; }
+    body.compact-embed #formation264 .f264-inline-alert { display:inline-flex; align-items:center; }
+    #formation264 .f264-inline-alert { border-color:#fbbf24; }
+    #formation264 [aria-label="分析画面"] button { border-radius:8px 8px 2px 2px; border-bottom-width:3px; }
+    #formation264 [data-f264="filter"] { border-radius:24px; font-size:.88rem; }
+    #formation264 [data-f264="edit"] { background:#1e293b; border-left:3px solid #64748b; }
+    #formation264 [data-f264="edit"][aria-pressed="true"] { border-color:#38bdf8; color:#f8fafc; }
+    #formation264 [data-f264="transfer"]:enabled { background:#0c4a6e; border-color:#7dd3fc; }
+    #formation264 [data-f264="reset"], #formation264 [data-f264="role"][data-value=""] { border-color:#fbbf24; }
+    .f264-number { display:inline-grid; place-items:center; min-width:1.35em; margin-inline-end:.3em; color:#e2e8f0; background:#334155; border-radius:4px; }
+    .f264-panel-group { padding:.55rem 0; }
+    .f264-panel-group + .f264-panel-group { border-top:1px solid #475569; }
+    .f264-feature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+    #formation264 .f264-feature-grid article { margin:0; padding:6px 8px; }
+    .f264-feature-grid summary { color:#bae6fd; font-size:.88rem; }
+    @media(max-width:390px) { .f264-feature-grid { grid-template-columns:minmax(0,1fr); } }
+    .f264-responsibilities { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:10px; row-gap:3px; margin:.35rem 0; }
+    .f264-responsibilities dt { color:#bae6fd; font-weight:bold; }
+    .f264-responsibilities dd { margin:0; }
+    #formation264 [data-interaction] { margin:6px 0; padding:6px 9px; border:1px solid #475569; border-radius:8px; background:#111c30; }
+    #formation264 [data-interaction][open] { border-inline-start:3px solid #7dd3fc; }
+    #formation264 a.f264-research-id { white-space:nowrap; display:inline-block; }
+    #f264-details { container-type:inline-size; }
+    .f264-axis-grid { display:grid; gap:0 16px; }
+    @container (min-width:36rem) { .f264-axis-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .f264-axis strong { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .f264-estimate { font-size:.76rem; padding:0 .18em; margin-left:.2em; border:1px solid #94a3b8; border-radius:3px; }
+    .f264-track { border:1px solid #475569; }
     body.compact-embed #formation264 { grid-template-columns:minmax(0,1fr); }
     @media(max-width:760px) { #formation264 { grid-template-columns:minmax(0,1fr); } }
 </style>
@@ -1537,7 +1571,13 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     <div id="formation264" class="f264-layout">
       <section class="card f264-editor" aria-label="味方編成">
         <p class="f264-muted">v26.4 実装候補</p>
-        <h2>味方編成</h2>
+        <div class="f264-toolbar">
+          <h2>味方編成</h2>
+          <button type="button" class="f264-inline-alert" aria-label="試合中アラート確認" onclick="openAlertModal()">対策</button>
+          <button type="button" id="f264-input-toggle" data-f264="toggle-input" aria-controls="f264-input">入力をたたむ</button>
+        </div>
+        <p id="f264-compact-summary" hidden></p>
+        <div id="f264-input">
         <div class="f264-actions" role="group" aria-label="人数">
           <button type="button" data-f264="size" data-value="3">3v3</button>
           <button type="button" data-f264="size" data-value="4">4v4</button>
@@ -1549,6 +1589,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
           <button type="button" id="open-formation-board" data-f264="transfer">戦術ボードへ転送</button>
         </div>
         <p id="f264-transfer-note" role="status"></p>
+        </div>
       </section>
       <section class="card f264-output" aria-label="編成の分析">
         <div class="f264-actions" role="group" aria-label="分析画面">
@@ -1556,6 +1597,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
           <button type="button" data-f264="tab" data-value="opponent">相手への対応</button>
           <button type="button" data-f264="tab" data-value="details">詳細分析</button>
         </div>
+        <button type="button" id="f264-back-top" data-f264="back">味方の枠を選ぶ</button>
         <div id="f264-tactics"></div>
         <div id="f264-opponent" hidden>
           <h2>相手編成</h2>
@@ -3565,7 +3607,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   const slotsFor = side => Array.from({length:4}, (_, i) => ({
     id: side + (i + 1), role: "", pos: i ? "MF" : "GK", mode: ""
   }));
-  const state = { n:4, tab:"tactics", filter:"all", editing:null, own:slotsFor("own"), enemy:slotsFor("enemy") };
+  const state = { n:4, tab:"tactics", filter:"all", editing:null, collapsed:false, own:slotsFor("own"), enemy:slotsFor("enemy") };
   const active = side => state[side].slice(0, state.n);
   const selected = side => active(side).filter(slot => slot.role);
   const slotName = slot => labels[slot.id.startsWith("own") ? "own" : "enemy"] + " " + slot.id.at(-1);
@@ -3647,7 +3689,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   }
   const researchBase = "https://github.com/Doncha6010/kinetic-kick-sim/blob/19123a8e72e21bcbbd6fc5bda7242586eec9e8a5/docs/";
   const sourceLink = (file, text, fragment = "") =>
-    '<a href="' + researchBase + file + fragment + '">' + text + '</a>';
+    '<a' + (text.startsWith('R264-') ? ' class="f264-research-id"' : '') + ' href="' + researchBase + file + fragment + '">' + text + '</a>';
   const ledgerSections = {D:"4-同役職重複7種", P:"5-異役職相互作用個別連携", G:"6-gkとフィールドの支援",
     N:"7-人数操作モード", M:"7-人数操作モード", E:"8-敵味方試合状況の診断"};
   const researchLinks = ids => ids.map(id => sourceLink("V26_4_RESEARCH_LEDGER.md", "R264-" + id,
@@ -3689,8 +3731,8 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       '<details><summary>成立条件・根拠</summary>' + interactionEvidence(rule,tuples) +
       '<p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
   }
-  function interactionEvidence(rule, tuples) {
-    return '<p>成立条件：' + rule.condition + '</p><p>関係：' + rule.relations + '｜' +
+  function interactionEvidence(rule, tuples, includeRelations = true) {
+    return '<p>成立条件：' + rule.condition + '</p><p>' + (includeRelations ? '関係：' + rule.relations + '｜' : '局面：') +
       rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") + '</p>' +
       relationsFor(rule,tuples) + '<p>根拠：' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) + '</p>';
   }
@@ -3704,20 +3746,20 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const hidden = state[side][3];
     const hold = state.n === 3 && (hidden.role || hidden.mode || hidden.pos !== "MF");
     return '<div class="f264-slots">' + active(side).map(item =>
-      button("edit", item.id, '<strong>' + item.pos + '｜' + (item.role||"未選択") +
+      button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜' + (item.role||"未選択") +
         '</strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
         ' aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===slot) + '"')
     ).join("") + '</div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
       (slot ? '<section class="f264-panel" aria-label="' + slotName(slot) + 'を編集"><h3>' + slotName(slot) +
-        'を編集</h3><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
+        'を編集</h3><div class="f264-panel-group"><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
           button("role",role,role + (role===slot.role?' ✓':''),role===slot.role,
             ' aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
-        ).join("") + '</div><div class="f264-actions">' + button("role","","役職を解除") +
+        ).join("") + '</div></div><div class="f264-panel-group f264-actions">' +
         (slot.pos==="GK" ? '' : '<div class="f264-actions" role="group" aria-label="ポジション">' +
           ["MF","FW"].map(pos=>button("position",pos,pos,pos===slot.pos)).join("") + '</div>') +
         '<label>操作モード <select data-f264="mode"' + (slot.role ? '' : ' disabled') + ' aria-label="操作モード">' + Object.entries(modes).map(([value,text]) =>
           '<option value="' + value + '"' + (slot.mode===value?' selected':'') + '>' + text + '</option>'
-        ).join("") + '</select></label>' + button("close","","編集を閉じる") + '</div></section>' : '') +
+        ).join("") + '</select></label></div><div class="f264-panel-group f264-actions">' + button("role","","役職を解除") + button("close","","編集を閉じる") + '</div></section>' : '') +
       '<div class="f264-actions">' + button("reset",side,labels[side] + '編成をリセット') + '</div>';
   }
   const featureNotes = [
@@ -3727,13 +3769,26 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     ["P18", p => p.role==="風法器" && p.pos==="FW", "至近距離の爆発は供給次第。詳細な成功条件は未確認。"],
     ["P19", p => ["雷","剣士"].includes(p.role) && p.pos!=="GK", "混戦や浮き球への介入・追従を役割分担の候補とする。"]
   ];
-  function features(players) {
-    return players.map(slot => {
-      const summary = slot.pos === "GK" ? GK_DATA[slot.role].shortDesc : FIELD_RESEARCH[slot.role][slot.pos.toLowerCase()+"Text"];
-      const notes = featureNotes.filter(([,applies])=>applies(slot)).map(([id, , text]) =>
-        '<p>' + text + ' ' + researchLinks([id]) + '</p>');
-      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary + '</p><details><summary>基本特性の根拠</summary><p>' + featureSource(slot) + '</p>' + notes.join("") + '</details></article>';
-    }).join("");
+  const featureSummary = {
+    GK: { "弓":"遠隔介入と前線維持。", "大剣":"単騎の処理と返球。", "雷":"多彩な防衛手段と反撃。", "風法器":"処理後の前出しと返球。" },
+    MF: { "弓":"遠隔介入で前線を維持。", "大剣":"中盤の球を止めて展開。", "雷":"混戦への介入と攻撃への追従。",
+      "風法器":"中盤の浮き球を運ぶ。", "拳":"球の確保と前方からの防衛支援。",
+      "剣士":"浮き球の向きを変えて展開。", "水法器":"引き寄せで展開と処理を支援。" },
+    FW: { "弓":"供給された球を爆発で処理。", "大剣":"供給から得点機会を作る。", "雷":"前方でパスを得点につなぐ。",
+      "風法器":"至近距離への供給から得点を狙う。", "拳":"前方で自己完結した攻撃。", "剣士":"浮き球への介入を得点に活かす想定。",
+      "水法器":"罠と引き寄せで得点機会を作る。" }
+  };
+  function features(players, opponent = false) {
+    return '<div class="f264-feature-grid">' + players.map(slot => {
+      const summary = featureSummary[slot.pos][slot.role];
+      const text = slot.pos === "GK" ? GK_DATA[slot.role].shortDesc : FIELD_RESEARCH[slot.role][slot.pos.toLowerCase()+"Text"];
+      const notes = featureNotes.filter(([,applies])=>applies(slot)).map(([id, , note]) =>
+        '<p>' + note + ' ' + researchLinks([id]) + '</p>');
+      const evidence = opponent ? '<p>相手側の役職特性を確認するための研究資料。</p>' :
+        '<p>' + text + '</p>' + notes.join("");
+      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary +
+        '</p><details><summary>基本特性の根拠</summary>' + evidence + '<p>' + featureSource(slot) + '</p></details></article>';
+    }).join("") + '</div>';
   }
   function modeNotes(players) {
     return players.flatMap(slot => contextRules.filter(([,role,mode])=>slot.role===role && (slot.mode===mode || (mode==="specified" && slot.mode)))
@@ -3798,8 +3853,8 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       });
     const sizeNote = state.n === 3 ? "3v3では同時に介入しすぎず、引き継ぎ後の帰陣も考える。" :
       "4v4では混戦で担当が重なりやすい。引き継ぎに加わらない枠が次の球を回収する案もある。";
-    return '<section data-connections><h3>役割分担の候補（仮説）</h3><dl>' + groups + '</dl><p>' + sizeNote +
-      '位置と使える手段に応じて選ぶ。表示は研究から拾った候補で、他の役割を制限しない。</p>' + (flow.length ? '<details><summary>枠どうしの引き継ぎ候補</summary><ul>' +
+    return '<section id="f264-connections" tabindex="-1" data-connections><h3>役割分担の候補（仮説）</h3><dl class="f264-responsibilities">' + groups + '</dl><details><summary>人数と分担の考え方</summary><p>' + sizeNote +
+      '位置と使える手段に応じて選ぶ。表示は研究から拾った候補で、他の役割を制限しない。</p></details>' + (flow.length ? '<details><summary>枠どうしの引き継ぎ候補</summary><ul>' +
       flow.join("") + '</ul></details>' : "") + '<details><summary>候補の根拠</summary><ul>' +
       candidates.map(({slot,stage,text})=>'<li>' + label(slot) + '｜' + stages[stage] + '：' + text +
         '（' + featureSource(slot) + '）</li>').join("") + '</ul></details></section>';
@@ -3813,26 +3868,41 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       ["意識したい局面", ({relations})=>relations.includes("干渉")]
     ];
     const clayWithBow = own.some(p=>p.role==="大剣" && p.pos==="GK") && own.some(p=>p.role==="弓" && p.pos!=="GK");
-    return '<h2>編成の軸</h2>' + features(own) + connections(own) +
+    return '<div class="f264-actions">' + button("jump","connections","役割分担へ") +
+      button("jump","diagnoses","個別診断へ") + '</div><h2>編成の軸</h2>' + features(own) + connections(own) +
       (clayWithBow ? '<p>大剣GKが単独で処理できる場面では、弓フィールドが前へ出る例もある。必要時の後方支援は残す。 ' + researchLinks(['G02']) + '</p>' : '') +
       '<details><summary>人数・操作モードの条件</summary><p class="f264-muted">' +
       (state.n===3 ? "3v3では後続の攻撃が比較的少なく、防衛や一発ごとの判断を意識する。弓の単独対面や風の読み違いからのカバーは所感上の論点。具体的な性能差は未測定。" :
         "4v4では混戦・複数介入と後続の対応を意識する。大剣の単騎性能、雷・剣士の混戦への追従は環境次第。") +
       '連携に加わらない選手の回収・帰陣は役割分担の仮説。人数による性能補正なし。 ' +
       researchLinks(["N01","N02","N03","N04"]) + '</p><p>操作モードは個人の運用候補に反映し、一般連携は維持。送球方向の期待は場面で変わる。 ' +
-      researchLinks(["M01","M06"]) + '</p>' + modeNotes(own) + '</details><div class="f264-actions" role="group" aria-label="戦術の局面">' +
+      researchLinks(["M01","M06"]) + '</p>' + modeNotes(own) + '</details><div id="f264-diagnoses" tabindex="-1"><h2>個別診断</h2>' + (known.length ? '<div class="f264-actions" role="group" aria-label="戦術の局面">' +
       Object.entries(filters).map(([key,[text]])=>button("filter",key,text,state.filter===key)).join("") +
-      '</div>' + sections.map(([title,includes])=>{
+      '</div>' : '') + sections.map(([title,includes])=>{
         const items = filtered.filter(({rule})=>includes(rule));
         return items.length ? '<h3>' + title + '</h3>' + items.map(({rule,tuples})=>card(rule,tuples)).join("") : '';
-      }).join("") + (filtered.length ? '' : '<p>この分類の個別候補は未整理です。編成の軸から回収・展開・得点の分担を考えられます。</p>');
+      }).join("") + (filtered.length ? '' : '<p>この局面の個別研究は未整理です。編成の軸と役割分担を確認できます。</p>') + '</div>';
   }
   function opponent(enemy, own, {candidates:interactions, pending}) {
     if (!enemy.length) return '<p>相手は1枠から入力できます。未入力の枠は未判定です。</p>';
+    const gk = enemy.find(slot=>slot.pos==="GK");
+    const midfield = enemy.filter(slot=>slot.pos==="MF");
+    const support = {
+      "弓":"相手の中盤が後方回収を補える場面があります。",
+      "大剣":"相手GKが単独で処理し、フィールドが次の球を回収する場合があります。",
+      "雷":"相手の中盤が処理後の球に追従できるかが反撃に関わります。",
+      "風法器":"相手GKがスキルを消費した後、フィールドが一時的に後方をカバーする場合があります。"
+    };
+    const supportText = gk ? support[gk.role] + (midfield.length ?
+      " 入力済みの相手MF：" + midfield.map(label).join(" ／ ") + "。実際の配置と支援は未確認。" :
+      " 支援に入る枠や実際の配置は未確認。") : "相手GKが未入力のため、GKへの支援関係は未判定。";
+    const opponentModes = modeNotes(enemy);
     return '<p>入力時点の編成です。未入力枠は未判定で、実際の位置やCTは分かりません。 ' + (pending ? '追加情報が必要な関係があります。 ' : '') + researchLinks(["E07"]) + '</p>' +
-      '<h3>相手の動きへの対応</h3>' + features(enemy) + modeNotes(enemy) +
+      '<h3>相手チームの特徴</h3>' + features(enemy, true) +
+      (opponentModes ? '<details><summary>相手の操作モードの条件</summary>' + opponentModes + '</details>' : '') +
+      '<h3>相手GKへの支援</h3><p>' + supportText + '</p>' +
       (own.length ? '<h3>味方の特徴を活かす</h3><p>入力中の味方：' + own.map(label).join(' ／ ') + '。個別の根拠は戦術診断の編成の軸を参照。</p>' : '<p>味方は未入力。相手への対応は一般的な位置取りの候補です。</p>') +
-      '<h3>敵味方間の関係と干渉</h3>' + (interactions.length ? interactions.map(({rule,tuples})=>card(rule,tuples)).join("") :
+      '<h3>自チームからの警戒・活用</h3>' + (interactions.length ? interactions.map(({rule,tuples})=>card(rule,tuples)).join("") :
         '<p>入力済みの枠から該当する関係は未整理です。</p>') +
       '<p class="f264-muted">ここでは編成の一般戦術を確認します。試合中の警戒は既存のアラートを参照できます。</p>';
   }
@@ -3841,11 +3911,11 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const value = (p,i) => researchValues(p.role,p.pos)[i];
     const estimated = (p,i) => researchEstimated(p.role,p.pos,i);
     const axisBar = (p,i,text) => '<div class="f264-axis"><span>' + text +
-      '</span><strong>' + value(p,i) + ' / 5' + (estimated(p,i)?' <span>推</span>':'') +
+      '</span><strong>' + value(p,i) + ' / 5' + (estimated(p,i)?' <span class="f264-estimate">推</span>':'') +
       '</strong><div class="f264-track" aria-hidden="true"><span class="f264-bar' + (estimated(p,i)?' estimated':'') +
       '" style="--role-color:' + RESEARCH_COLORS[p.role] + ';width:' + value(p,i)*20 + '%"></span></div></div>';
     const profile = p => '<article class="f264-profile" data-profile="' + p.id + '"><h3>' + label(p) +
-      (p.mode?'｜'+modes[p.mode]:'') + '</h3>' + researchAxes(p.pos).map(([,title],i)=>axisBar(p,i,title)).join("") +
+      (p.mode?'｜'+modes[p.mode]:'') + '</h3><div class="f264-axis-grid">' + researchAxes(p.pos).map(([,title],i)=>axisBar(p,i,title)).join("") + '</div>' +
       '<details><summary>定義と研究根拠</summary>' + researchAxes(p.pos).map(([,title, ,definition],i)=>
         '<p><strong>' + title + '</strong> ' + definition + (p.pos==="GK" ? '' :
           ' ／ ' + FIELD_RESEARCH[p.role][p.pos.toLowerCase()+"Reasons"][i]) + '</p>').join("") +
@@ -3859,7 +3929,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         '<section><h3>' + title + '</h3>' + field.map(p=>axisBar(p,i,label(p))).join("") + '</section>').join("") + '</details>' : '') +
       '<h2>相互作用の根拠一覧</h2>' + (known.length ? known.map(({rule,tuples})=>
         '<details data-interaction="' + rule.id + '"><summary>' + rule.title + '｜' + rule.relations + '</summary>' +
-        interactionEvidence(rule,tuples) + '</details>').join("") : '<p>入力済みの枠に該当する個別候補は未整理です。</p>');
+        interactionEvidence(rule,tuples,false) + '</details>').join("") : '<p>入力済みの枠に該当する個別候補は未整理です。</p>');
   }
   const ready = () => selected("own").length===state.n && selected("enemy").length===state.n;
   function render() {
@@ -3869,6 +3939,15 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     byId("own").innerHTML = editor("own");
     byId("enemy").innerHTML = editor("enemy");
     const own = selected("own"), enemy = selected("enemy");
+    byId("input").hidden = state.collapsed;
+    byId("compact-summary").hidden = !state.collapsed;
+    byId("compact-summary").textContent = state.n + "v" + state.n + "｜味方 " + own.length + " / " + state.n + "枠" +
+      (own.length ? "｜" + own.map(p=>p.id.at(-1)+" "+p.pos+" "+p.role+(p.mode?" "+modes[p.mode]:"")).join(" ／ ") : "｜未選択") +
+      "｜相手 " + enemy.length + " / " + state.n + "枠";
+    byId("input-toggle").setAttribute("aria-expanded",String(!state.collapsed));
+    byId("input-toggle").textContent = state.collapsed ? "味方編成を開く" : "入力をたたむ";
+    byId("back-top").textContent = own.length ? "味方編成を再編集" : "味方の枠を選ぶ";
+    root.querySelector('[data-f264="back"]:last-child').textContent = own.length ? "味方の枠を再編集" : "味方の枠を選ぶ";
     byId("opponent-summary").textContent = "相手の選択済み " + enemy.length + " / " + state.n + "枠";
     root.querySelector("#open-formation-board").disabled = !ready();
     byId("transfer-note").textContent = ready() ? "匿名の配置を転送できます。" : "転送には味方・相手の全枠の役職選択が必要です。";
@@ -3881,6 +3960,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const { f264: action, value } = button.dataset;
     const slot = [...state.own,...state.enemy].find(item=>item.id===state.editing);
     let focusSlot = null;
+    if (["size","role","position"].includes(action)) state.filter="all";
     switch (action) {
       case "size":
         state.n = Number(value);
@@ -3907,9 +3987,19 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       case "reset":
         if (!confirm(labels[value] + "の編成を初期化しますか？")) return;
         state[value]=slotsFor(value);
+        state.filter="all";
         if (state.editing?.startsWith(value)) state.editing=null;
         break;
+      case "toggle-input":
+        state.collapsed=!state.collapsed;
+        if (state.collapsed && state.editing?.startsWith("own")) state.editing=null;
+        break;
+      case "jump":
+        byId(value).focus();
+        return;
       case "back":
+        state.collapsed=false;
+        render();
         byId("own").querySelector('button[data-f264="edit"]')?.focus();
         return;
       case "transfer": {
@@ -3938,6 +4028,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const slot = [...state.own,...state.enemy].find(item=>item.id===state.editing);
     if (!slot) return;
     slot.mode=event.target.value;
+    state.filter="all";
     render();
     root.querySelector('select[data-f264="mode"]')?.focus({preventScroll:true});
   });

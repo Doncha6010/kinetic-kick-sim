@@ -96,8 +96,8 @@ test('REQ-FUNC-01 AC264-I01 I02 I03 I04 I05 I06 I07 I08 formation state and oper
   const root = await formation(page)
   await expect(teamAction(root,'size','4')).toHaveAttribute('aria-pressed','true')
   await expect(root.locator('#f264-own .f264-slots button')).toHaveCount(4)
-  await expect(slotButton(root,'own1')).toHaveText('GK｜未選択')
-  await expect(slotButton(root,'own4')).toHaveText('MF｜未選択')
+  await expect(slotButton(root,'own1')).toHaveText('1GK｜未選択')
+  await expect(slotButton(root,'own4')).toHaveText('4MF｜未選択')
   await expect(root.locator('[data-rule]')).toHaveCount(0)
   await expect(root.getByText(/1枠選ぶと戦術診断/)).toBeVisible()
   await expect(root.getByText(/プリセット/)).toHaveCount(0)
@@ -117,7 +117,7 @@ test('REQ-FUNC-01 AC264-I01 I02 I03 I04 I05 I06 I07 I08 formation state and oper
   await editPlayer(root,'own4','弓','FW')
   await mode.selectOption('standard')
   await resultTab(root,'相手への対応').click()
-  await expect(slotButton(root,'enemy1')).toHaveText('GK｜未選択')
+  await expect(slotButton(root,'enemy1')).toHaveText('1GK｜未選択')
   await editPlayer(root,'enemy4','水法器','FW')
   await mode.selectOption('simple')
   await teamAction(root,'size','3').click()
@@ -135,7 +135,7 @@ test('REQ-FUNC-01 AC264-I01 I02 I03 I04 I05 I06 I07 I08 formation state and oper
   await teamAction(root,'reset','own').click()
   await expect(teamAction(root,'size','3')).toHaveAttribute('aria-pressed','true')
   await teamAction(root,'size','4').click()
-  await expect(slotButton(root,'own4')).toHaveText('MF｜未選択')
+  await expect(slotButton(root,'own4')).toHaveText('4MF｜未選択')
   await expect(slotButton(root,'enemy4')).toContainText('簡易')
   await resultTab(root,'戦術診断').click()
   await expect(root.getByText(/1枠選ぶと戦術診断/)).toBeVisible()
@@ -152,7 +152,7 @@ test('AC264-I02 I04 all field positions and independent opponent reset', async (
   }
   page.once('dialog',dialog=>dialog.accept())
   await teamAction(root,'reset','enemy').click()
-  await expect(slotButton(root,'enemy4')).toHaveText('MF｜未選択')
+  await expect(slotButton(root,'enemy4')).toHaveText('4MF｜未選択')
   await expect(slotButton(root,'own1')).toContainText('弓')
 })
 
@@ -470,6 +470,109 @@ for (const [width,height] of [[1440,900],[320,640],[360,800],[390,844],[800,450]
     await expect(slotButton(root,'own1')).toBeFocused()
   })
 }
+
+for (const [width,height,iframe] of [[320,640,false],[360,800,false],[390,844,false],[800,450,true]]) {
+  test('AC264-U05 alert stays in flow through all formation states '+width, async ({page})=>{
+    await page.setViewportSize({width,height})
+    await page.goto(iframe?'/frame-formation':'/index.html')
+    const view=iframe?page.frameLocator('iframe'):page
+    await view.locator('[data-ui-nav=party]').click()
+    const root=view.locator('#formation264')
+    const alert=root.locator('.f264-inline-alert')
+    async function check() {
+      await expect(view.locator('.fab-btn')).toBeHidden()
+      await expect(alert).toBeVisible()
+      const metrics=await root.evaluate(el=>{
+        const button=el.querySelector('.f264-inline-alert'), win=el.ownerDocument.defaultView
+        const a=button.getBoundingClientRect()
+        const intersects=b=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top
+        return {position:win.getComputedStyle(button).position,height:a.height,
+          overlap:[...el.querySelectorAll('summary,.f264-axis strong,[data-rule] p,.f264-panel button,[data-feature] p')]
+            .some(other=>other.getClientRects().length && intersects(other.getBoundingClientRect())),
+          padding:parseFloat(win.getComputedStyle(el).paddingBottom)}
+      })
+      expect(metrics.position).toBe('static')
+      expect(metrics.height).toBeGreaterThanOrEqual(44)
+      expect(metrics.padding).toBeGreaterThanOrEqual(92)
+      expect(metrics.overlap).toBe(false)
+    }
+    await check() // Initial
+    await alert.click()
+    await expect(view.locator('#alert-modal')).toBeVisible()
+    await view.locator('#alert-modal .modal-close').click()
+    await expect(view.locator('#alert-modal')).toBeHidden()
+    await editPlayer(root,'own1','雷')
+    await editPlayer(root,'own2','弓')
+    await check() // Editing
+    await resultTab(root,'詳細分析').click()
+    const item=root.locator('[data-interaction=P01]')
+    await item.locator('summary').click()
+    await check() // Expanded evidence
+    const scroll=ratio=>root.evaluate((el,ratio)=>{
+      const doc=el.ownerDocument
+      doc.defaultView.scrollTo(0,(doc.scrollingElement.scrollHeight-doc.defaultView.innerHeight)*ratio)
+    },ratio)
+    await scroll(.5)
+    await check() // Mid-page
+    await scroll(1)
+    await check() // End
+    await view.locator('[data-ui-nav=roles]').click()
+    await expect(view.locator('.fab-btn')).toBeVisible()
+  })
+}
+
+test('AC264-U02 U03 U04 U06 compact inputs retain the state and separate editing actions', async ({page})=>{
+  await page.setViewportSize({width:360,height:800})
+  const root=await formation(page)
+  await expect(root.locator('#f264-back-top')).toHaveText('味方の枠を選ぶ')
+  await expect(root.getByRole('group',{name:'戦術の局面'})).toHaveCount(0)
+  await editPlayer(root,'own2','拳','FW')
+  await panel(root).getByRole('combobox').selectOption('standard')
+  await expect(root.getByRole('group',{name:'戦術の局面'})).toHaveCount(0)
+  const groups=panel(root).locator('.f264-panel-group')
+  await expect(groups).toHaveCount(3)
+  await expect(groups.nth(0).getByRole('button',{name:'拳',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(groups.nth(1).getByRole('group',{name:'ポジション'})).toBeVisible()
+  await expect(groups.nth(2).getByRole('button',{name:'役職を解除'})).toBeVisible()
+  await expect(slotButton(root,'own2').locator('.f264-number')).toHaveText('2')
+  await resultTab(root,'詳細分析').click()
+  await root.locator('#f264-input-toggle').click()
+  await expect(root.locator('#f264-input')).toBeHidden()
+  await expect(root.locator('#f264-compact-summary')).toContainText('2 FW 拳 標準')
+  await expect(root.locator('#f264-details')).toBeVisible()
+  await root.locator('#f264-back-top').click()
+  await expect(root.locator('#f264-input')).toBeVisible()
+  await expect(slotButton(root,'own2')).toContainText('標準')
+  await expect(root.locator('#f264-details')).toBeVisible()
+  await resultTab(root,'戦術診断').click()
+  await editPlayer(root,'own1','雷')
+  await editPlayer(root,'own2','弓','MF')
+  await teamAction(root,'filter','sustain').click()
+  await expect(root.locator('#f264-tactics [data-rule=P01]')).toHaveCount(0)
+  await editPlayer(root,'own3','水法器')
+  await expect(teamAction(root,'filter','all')).toHaveAttribute('aria-pressed','true')
+  await expect(root.locator('#f264-tactics [data-rule=P01]')).toBeVisible()
+})
+
+test('AC264-E03 T16 detail grid responds to available width and opponent copy respects perspective', async ({page})=>{
+  const root=await formation(page)
+  await editPlayer(root,'own1','雷')
+  await resultTab(root,'詳細分析').click()
+  const detail=root.locator('.f264-axis-grid')
+  const cols=()=>detail.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)
+  expect(await cols()).toBe(2)
+  await page.setViewportSize({width:390,height:844})
+  expect(await cols()).toBe(1)
+  await resultTab(root,'相手への対応').click()
+  await editPlayer(root,'enemy1','弓')
+  await editPlayer(root,'enemy2','水法器','MF')
+  await expect(root.locator('[data-feature=enemy2]')).not.toContainText('引き寄せでGKを助け')
+  const opponent=root.locator('#f264-counter')
+  await expect(opponent.getByRole('heading',{name:'相手チームの特徴'})).toBeVisible()
+  await expect(opponent.getByRole('heading',{name:'相手GKへの支援'})).toBeVisible()
+  await expect(opponent.getByRole('heading',{name:'自チームからの警戒・活用'})).toBeVisible()
+  await expect(opponent).toContainText('相手の中盤が後方回収を補える')
+})
 
 async function divide(page, mode, count) {
   await page.goto('/index.html')

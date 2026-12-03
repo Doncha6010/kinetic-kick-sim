@@ -19,9 +19,10 @@ try {
     const action = (name,value) => root.locator('[data-f264="'+name+'"][data-value="'+value+'"]')
     const tab = value => root.locator('[aria-label="分析画面"]').locator('[data-value="'+value+'"]').click()
     const shot = async (name, focus) => {
-      await root.evaluate(el=>el.ownerDocument.defaultView.scrollTo(0,0))
-      if (focus && (width<=390 || iframe)) {
-        await root.locator(focus).evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}))
+      if (focus === 'end' || !focus) {
+        await root.evaluate((el,end)=>el.ownerDocument.defaultView.scrollTo(0,end ? el.ownerDocument.scrollingElement.scrollHeight : 0), focus==='end')
+      } else {
+        await root.locator(focus).first().evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}))
       }
       await page.screenshot({path:join(output,(iframe?'iframe-':'')+width+'x'+height+'-'+name+'.png'),animations:'disabled',caret:'hide'})
     }
@@ -31,34 +32,51 @@ try {
       await action('role',role).click()
       await root.getByRole('button',{name:'編集を閉じる'}).click()
     }
-    await shot('01-empty')
+    await shot('01-4v4-empty')
     await pick('own2','拳')
-    await shot('02-partial-few-rules','#f264-tactics')
+    await shot('02-partial','#f264-tactics')
     await action('edit','own2').click()
-    await root.locator('.f264-panel').waitFor()
-    // Keep the editor in frame, since the bottom of its slot grid can be below
-    // the fold at 320px and in a short iframe.
-    await root.locator('.f264-panel').scrollIntoViewIfNeeded()
-    await page.screenshot({path:join(output,(iframe?'iframe-':'')+width+'x'+height+'-03-editing.png'),animations:'disabled',caret:'hide'})
+    await shot('03-editing','.f264-panel')
     await root.getByRole('button',{name:'編集を閉じる'}).click()
     await pick('own1','雷')
     await pick('own2','弓')
     await pick('own3','風法器')
     await pick('own4','水法器','FW')
-    await shot('04-full-more-rules','#f264-tactics')
+    await action('size','3').click()
+    await shot('04-3v3-formation')
+    await action('size','4').click()
+    const rules = root.locator('#f264-diagnoses [data-rule]')
+    const more = await rules.count()
+    await shot('05-4v4-more-rules-cards','#f264-diagnoses')
+    await root.locator('#f264-input-toggle').click()
+    await shot('06-collapsed-before-reedit')
+    await root.locator('#f264-back-top').click()
+    await shot('07-after-reedit')
     await tab('opponent')
     await pick('enemy1','大剣')
+    await shot('08-opponent-partial','#f264-opponent')
     await pick('enemy2','雷')
     await pick('enemy3','風法器')
     await pick('enemy4','水法器','FW')
     if (await root.locator('#open-formation-board').isDisabled()) throw new Error('Expected both teams complete')
-    await shot('05-opponent-both-complete','#f264-opponent')
+    await shot('09-opponent-both-complete','#f264-opponent')
+    await shot('10-opponent-diagnosis','#f264-counter')
     await tab('details')
-    await shot('06-detailed-ratings','#f264-details')
+    await shot('11-detailed-ratings','#f264-details')
+    await shot('12-scroll-middle','#f264-details [data-profile=own3]')
     const interaction = root.locator('#f264-details [data-interaction=P01]')
     await interaction.locator('summary').click()
-    await interaction.scrollIntoViewIfNeeded()
-    await page.screenshot({path:join(output,(iframe?'iframe-':'')+width+'x'+height+'-07-interaction-evidence.png'),animations:'disabled',caret:'hide'})
+    await shot('13-interaction-evidence','#f264-details [data-interaction=P01]')
+    await shot('14-scroll-end','end')
+    await tab('tactics')
+    await pick('own1','大剣')
+    await pick('own2','拳')
+    await pick('own3','拳')
+    await pick('own4','拳','FW')
+    const fewer = await rules.count()
+    if (more <= fewer || await root.locator('#f264-own .f264-slots button').count()!==4 ||
+        await root.locator('#f264-own .f264-slots button[aria-label$="未選択"]').count()) throw new Error('Expected equally complete 4v4 samples with different research coverage')
+    await shot('15-4v4-fewer-rules-cards','#f264-diagnoses')
     await page.close()
   }
 } finally {
@@ -68,7 +86,9 @@ const sha = process.env.REVIEW_SHA || execFileSync('git',['rev-parse','HEAD'],{e
 await writeFile(join(output,'README.txt'),[
   'v26.4 UI review | HEAD '+sha,
   'Chromium, DPR 1, synthetic fixture, English filenames for sorting.',
-  'Each size has 7 states: empty, partial/few rules, editing, full/more rules, opponent (both teams complete), detailed ratings, interaction evidence.',
+  '15 states per viewport: filenames encode state, viewport, and iframe.',
+  'Rule coverage comparison: 05 vs 15. Both have four selected slots in 4v4. Coverage does not indicate strength.',
+  'Still unverified: Android/Discord devices; Gemini visual re-review; operator approval of the in-flow alert placement.',
   'The short iframe uses an 800×450 outer viewport and a 420px-high embedded frame.',
   'Screenshots are evidence of Chromium layout only, not Android or Discord device validation.'
 ].join('\n')+'\n')
