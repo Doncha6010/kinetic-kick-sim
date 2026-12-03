@@ -368,6 +368,21 @@ test('AC264-T09 modes retain qualitative conditions and do not add numeric ratin
   await expect(tactics.locator('[data-rule=M02]')).toContainText('必要な距離は未測定')
 })
 
+test('RV-264-10 details preserve direction, condition and evidence on demand', async ({page})=>{
+  const root=await formation(page)
+  await editPlayer(root,'own1','雷')
+  await editPlayer(root,'own2','弓','MF')
+  await resultTab(root,'詳細分析').click()
+  const item=root.locator('#f264-details [data-interaction=P01]')
+  await expect(item.locator('summary')).toContainText('相乗・依存')
+  await expect(item.locator('[data-direction]')).toBeHidden()
+  await item.locator('summary').click()
+  await expect(item.locator('[data-direction]')).toHaveText(/味方 1 GK 雷 → 味方 2 MF 弓/)
+  await expect(item.getByText(/成立条件：位置、CT、信頼/)).toBeVisible()
+  await expect(item.getByRole('link',{name:'R264-P01'})).toBeVisible()
+  await expect(item).not.toContainText('迎撃後にワープや弓の手段')
+})
+
 test('AC264-E01 E02 E03 E04 ratings displayed independently', async ({ page }) => {
   const root=await formation(page)
   await editPlayer(root,'own1','弓')

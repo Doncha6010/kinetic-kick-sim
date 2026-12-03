@@ -3684,10 +3684,13 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const overview = rule.id === "E06" ? perspectiveContent(tuples) : '<p>' + rule.effect + '</p><p>' + rule.response + '</p>';
     return '<article data-rule="' + rule.id + '"' + (rule.relations.includes("干渉")?' data-interference':'') +
       '><strong>' + rule.title + '</strong>' + overview +
-      '<details><summary>成立条件・根拠</summary><p>' + rule.condition + '</p><p>' +
-      rule.relations + '｜' + rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") +
-      '</p>' + relationsFor(rule,tuples) + '<p>' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) +
-      '</p><p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
+      '<details><summary>成立条件・根拠</summary>' + interactionEvidence(rule,tuples) +
+      '<p class="f264-muted">入力条件に一致した候補。実際の位置・CT・成立は未確認。</p></details></article>';
+  }
+  function interactionEvidence(rule, tuples) {
+    return '<p>成立条件：' + rule.condition + '</p><p>関係：' + rule.relations + '｜' +
+      rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") + '</p>' +
+      relationsFor(rule,tuples) + '<p>根拠：' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) + '</p>';
   }
   const pressed = value => ' aria-pressed="' + String(value) + '"';
   const button = (action, value, text, active, attrs = "") =>
@@ -3794,7 +3797,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const sizeNote = state.n === 3 ? "3v3では同時に介入しすぎず、引き継ぎ後の帰陣も考える。" :
       "4v4では混戦で担当が重なりやすい。引き継ぎに加わらない枠が次の球を回収する案もある。";
     return '<section data-connections><h3>役割分担の候補（仮説）</h3><dl>' + groups + '</dl><p>' + sizeNote +
-      '位置と使える手段に応じて選ぶ。</p>' + (flow.length ? '<details><summary>枠どうしの引き継ぎ候補</summary><ul>' +
+      '位置と使える手段に応じて選ぶ。表示は研究から拾った候補で、他の役割を制限しない。</p>' + (flow.length ? '<details><summary>枠どうしの引き継ぎ候補</summary><ul>' +
       flow.join("") + '</ul></details>' : "") + '<details><summary>候補の根拠</summary><ul>' +
       candidates.map(({slot,stage,text})=>'<li>' + label(slot) + '｜' + stages[stage] + '：' + text +
         '（' + featureSource(slot) + '）</li>').join("") + '</ul></details></section>';
@@ -3852,7 +3855,9 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       '<h2>MF/FWの8軸</h2>' + field.map(profile).join("") +
       (field.length ? '<details class="f264-distribution"><summary>軸別の分布</summary>' + FIELD_AXES.map(([,title],i)=>
         '<section><h3>' + title + '</h3>' + field.map(p=>axisBar(p,i,label(p))).join("") + '</section>').join("") + '</details>' : '') +
-      '<h2>相互作用の根拠一覧</h2><ul>' + known.map(({rule})=>'<li>' + rule.title + '｜' + researchLinks(rule.research) + '</li>').join("") + '</ul>';
+      '<h2>相互作用の根拠一覧</h2>' + (known.length ? known.map(({rule,tuples})=>
+        '<details data-interaction="' + rule.id + '"><summary>' + rule.title + '｜' + rule.relations + '</summary>' +
+        interactionEvidence(rule,tuples) + '</details>').join("") : '<p>入力済みの枠に該当する個別候補は未整理です。</p>');
   }
   const ready = () => selected("own").length===state.n && selected("enemy").length===state.n;
   function render() {

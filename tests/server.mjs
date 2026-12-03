@@ -34,4 +34,4 @@ createServer((request, response) => {
     'Cache-Control': 'no-store',
     'Content-Security-Policy': "connect-src 'none'; form-action 'none'",
   }).end(body)
-}).listen(4173, '127.0.0.1')
+}).listen(4173, process.env.REVIEW_HOST || '127.0.0.1')
