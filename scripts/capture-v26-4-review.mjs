@@ -114,6 +114,6 @@ await writeFile(join(output,'README.txt'),[
     'Rule coverage comparison: 05 vs 15. Both have four selected slots in 4v4. Coverage does not indicate strength.',
     'The short iframe uses an 800×450 outer viewport and a 420px-high embedded frame.',
   ]),
-  'Still unverified: Android/Discord devices and operator approval of the in-flow alert placement.',
+  'Still unverified: Android/Discord device validation.',
   'Screenshots are evidence of Chromium layout only, not Android or Discord device validation.'
 ].join('\n')+'\n')

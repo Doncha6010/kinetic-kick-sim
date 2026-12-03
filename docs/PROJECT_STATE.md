@@ -1,6 +1,6 @@
 # 現在地 — Project Foundation 1.0
 
-2026-12-02時点。現行安定版は v26.3.1、実装基準は [main の固定コミット](https://github.com/Doncha6010/kinetic-kick-sim/tree/6fb5dc3f560d2809ed10e40de3d94e576bc851fd)。Foundation 1.0の4段階は [PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) でmainへ統合済み。統合コミットは `75e9eb76c0ef1880598b9a0dd422dd0e79312c6e`。各段階のPRと成果は [CHANGELOG.md](CHANGELOG.md) を参照。この文書は現在地の入口。タスク開始時に最新の参照を確認する。
+2026-12-02時点。当時の安定版は v26.3.1、Foundationの実装基準は [main の固定コミット](https://github.com/Doncha6010/kinetic-kick-sim/tree/6fb5dc3f560d2809ed10e40de3d94e576bc851fd)。Foundation 1.0の4段階は [PR #16](https://github.com/Doncha6010/kinetic-kick-sim/pull/16) でmainへ統合済み。統合コミットは `75e9eb76c0ef1880598b9a0dd422dd0e79312c6e`。各段階のPRと成果は [CHANGELOG.md](CHANGELOG.md) を参照。この文書は現在地の入口。タスク開始時に最新の参照を確認する。
 
 ## 実装済み
 
@@ -10,7 +10,7 @@
 | [tactical-board.html](../tactical-board.html) | SVGコート、配置、矢印と向き、3枠のスキル範囲、拡大・回転、2D壁反射、JSON/SVG出力。機能・レイアウト基準はv26.2.1、表示版はv26.3 |
 | [stats.html](../stats.html) | 8必須列のCSVをブラウザ内で集計。実人数で形式を判定し、日時で試合をまとめ、勝敗と重複を確認。OGは未参照 |
 
-GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定性8軸（112項目、うち推定53）。編成計算はGK8軸とフィールド旧5軸の加重モデル。合意済み評価・暫定評価・推定の区分は [EVALUATION.md](EVALUATION.md) と [FIELD_RESEARCH.md](FIELD_RESEARCH.md) を参照。
+GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定性8軸（112項目、うち推定53）。v26.4の編成診断は研究に基づく定性診断。旧版の加重モデルとプリセットは廃止。合意済み評価・暫定評価・推定の区分は [EVALUATION.md](EVALUATION.md) と [FIELD_RESEARCH.md](FIELD_RESEARCH.md) を参照。
 
 ## 正式な参照先
 
@@ -32,7 +32,7 @@ GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定�
 
 - 運営者の承認を受け、監査・知識基盤・共同レビュー・自動テストをコミット履歴ごとmainへ統合した。HTML3件はv26.3.1と一致。[統合PRのCI](https://github.com/Doncha6010/kinetic-kick-sim/actions/runs/46897347436) は成功。配信の確認結果はCIと区別する。
 - 共同レビューは [依頼テンプレート](REVIEW_REQUEST.md) から開始する。Codexが差分と確認結果を整理し、ChatGPTが仕様、[Gemini](../GEMINI.md) がUIを確認する。運営者は共有内容と、仕様変更・統合・公開の可否を判断する。指摘の採否と確認結果は [レビュー記録](REVIEW_LOG.md) を参照。
-- v26.4は基本仕様10項目、統合UI、既存GK4役職限定を承認済み。[正式仕様](V26_4_SPEC.md)・[研究台帳](V26_4_RESEARCH_LEDGER.md)・[受け入れ条件](V26_4_ACCEPTANCE.md) を運営者が最終承認済み。仕様統合後の実装ブランチで着手し、実装の統合・公開は別途判断する。v27の統計は旧8列／新9列、OG不明と0、負得点、分単位の日時衝突を扱う。現行の日時シリアル値の表示変換は実装済み。
+- v26.4は基本仕様10項目、統合UI、既存GK4役職限定を承認済み。[正式仕様](V26_4_SPEC.md)・[研究台帳](V26_4_RESEARCH_LEDGER.md)・[受け入れ条件](V26_4_ACCEPTANCE.md) を運営者が最終承認済み。実装の統合・公開は運営者承認済み。v27の統計は旧8列／新9列、OG不明と0、負得点、分単位の日時衝突を扱う。現行の日時シリアル値の表示変換は実装済み。
 - フェーズ4の基準結果は静的8件・Chromiumの操作20件が成功、既知の失敗1件、想定外の失敗0件。主要画面の起動、比較、編成、転送、保存復元、合成CSVをカバーする。矢印・反射など未自動化の機能、Android Chrome・Discord実機、他ブラウザ、公開配信は未検証。[TEST_PLAN.md](TEST_PLAN.md) に対応表と実行手順を記録した。監査で示した入力処理の安全性レビューも未完了。
 - **UI-01** は360×800で戦術ボードの射程入力が初期画面に収まらない既知課題。スクロール後の操作と保存は確認済み。改善は別作業として扱う。
 - ロガー原本と提示GAS、Excelエクスポートは既存監査で照合済み。ライブSheetsの式・列・権限、実デプロイとの一致、記録成功、重複制御の実環境挙動は未確認。
@@ -40,8 +40,8 @@ GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定�
 
 課題の詳細は [FOUNDATION_AUDIT.md](FOUNDATION_AUDIT.md) の AUD-01〜15 と後段の追補を参照。
 
-## v26.4 実装レビュー候補
+## v26.4 正式リリース
 
-仕様PR #18統合後のmainを基準に、開発ブランチで編成刷新を実装。公開安定版は引き続きv26.3.1。[研究IDの対応](V26_4_IMPLEMENTATION_MAP.md)・[検証結果](V26_4_VERIFICATION.md)・[共同レビュー依頼](V26_4_REVIEW_REQUEST.md) を参照。実装候補の統合・公開は運営者判断待ち。
+[PR #19](https://github.com/Doncha6010/kinetic-kick-sim/pull/19) で編成刷新と対策ボタン配置を正式採用。正式版はmainを配信元とする [GitHub Pages](https://doncha6010.github.io/kinetic-kick-sim/) を参照。[正式仕様](V26_4_SPEC.md)・[研究IDの対応](V26_4_IMPLEMENTATION_MAP.md)・[検証結果](V26_4_VERIFICATION.md) を参照。
 
-- PR #19の修正後共同レビューは条件付き合格。運営者の次の作業は [候補版の端末別確認](V26_4_OPERATOR_CHECK.md)。対策ボタン配置の正式承認、実機確認、リリース時の版表記統一が残る。
+Android・Discord実機と、AC264-E03・U02〜U06のうち残る実機操作は未確認。既知のUI-01を維持。利用時に見つかった問題はv26.4.xの修正候補として記録する。
