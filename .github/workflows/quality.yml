@@ -24,6 +24,27 @@ jobs:
         run: npm run test:unchanged
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: Capture synthetic v26.4 review screenshots
+        if: github.event.pull_request.number == 19 && github.head_ref == 'feat/v26-4-formation'
+        env:
+          REVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node tests/server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/capture-v26-4-review.mjs /tmp/v26-4-ui-review --release-polish
+      - name: Save synthetic UI review screenshots
+        if: github.event.pull_request.number == 19 && github.head_ref == 'feat/v26-4-formation'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: v26-4-ui-review
+          path: /tmp/v26-4-ui-review
+          if-no-files-found: error
+          retention-days: 14
       - name: Save allowlisted browser result summary
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
