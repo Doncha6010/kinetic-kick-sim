@@ -1370,7 +1370,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
 .fab-btn .fab-short{display:inline}
 }
     /* v26.4 formation only */
-    #formation264 { display:grid; grid-template-columns:minmax(15rem, 1fr) minmax(0, 2fr); gap:12px; align-items:start; padding-bottom:92px; }
+    #formation264 { display:grid; grid-template-columns:minmax(18rem, min(36%, 27rem)) minmax(0, 1fr); gap:12px; align-items:start; padding-bottom:92px; }
     #formation264 [hidden] { display:none !important; }
     #formation264 .card { min-width:0; overflow-wrap:anywhere; }
     #formation264 h2 { font-size:1.06rem; margin:.65rem 0; }
@@ -1381,6 +1381,34 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     #formation264 button[aria-pressed="true"] { background:var(--role-color, #38bdf8); border-color:var(--role-color, #38bdf8); color:#0f172a; font-weight:bold; }
     #formation264 :focus-visible { outline:2px solid #f8fafc; outline-offset:2px; }
     .f264-actions { display:flex; flex-wrap:wrap; gap:6px; margin:.45rem 0; }
+    .f264-court {
+      padding:8px; border:1px solid #334870; border-radius:14px;
+      background:radial-gradient(ellipse at bottom,#152544,#0a1222 85%);
+    }
+    #formation264 .f264-court .f264-slots {
+      display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+      grid-template-rows:repeat(3,minmax(58px,auto)); gap:4px;
+      align-items:center; border:1px solid #405477; border-radius:8px;
+      padding:4px; background:
+        radial-gradient(ellipse 25% 25% at 50% 100%,transparent 96%,#405477 98% 100%,transparent),
+        radial-gradient(circle at 50% 0%,transparent 30px,#405477 31px,transparent 32px),
+        linear-gradient(transparent 33%,#405477 33%,#405477 34%,transparent 34%,transparent 66%,#405477 66%,#405477 67%,transparent 67%);
+    }
+    #formation264 .f264-court button {
+      grid-row:var(--court-row); grid-column:var(--court-col) / span 2;
+      border:1px solid #475569; border-block-end:3px solid var(--role-color,#64748b);
+      border-radius:10px; padding:4px 2px; text-align:center;
+    }
+    #formation264 .f264-court button[aria-pressed="true"] {
+      background:#1d2e50; border-color:#38bdf8;
+      box-shadow:inset 0 -3px var(--role-color,#38bdf8);
+    }
+    #formation264 .f264-panel { background:#10182b; }
+    #formation264 .f264-roles button { border-block-end:3px solid var(--role-color,#475569); }
+    .f264-compare { border-inline-start:3px solid #34d399; padding-inline-start:10px; }
+    @media(min-width:761px) and (max-height:520px) {
+      #formation264 { grid-template-columns:minmax(17rem, 42%) minmax(0,1fr); }
+    }
     .f264-slots, .f264-roles { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)); }
     .f264-roles { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .f264-slots button { text-align:left; min-width:0; }
@@ -1401,6 +1429,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     .f264-bar.estimated { background-image:repeating-linear-gradient(135deg,transparent 0 4px,#0f172a 4px 6px); }
     .f264-muted { color:#cbd5e1; font-size:.88rem; }
     #formation264 .f264-compact-actions, #formation264 .f264-toolbar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    #formation264 .f264-toolbar { margin-bottom:6px; }
     #formation264 .f264-inline-alert { display:none; }
     @media(max-width:760px), (max-height:520px) {
       body:has(#tab-party.active) > .fab-btn { display:none; }
@@ -1577,6 +1606,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
       <section class="card f264-editor" aria-label="味方編成">
         <div class="f264-toolbar">
           <h2>味方編成</h2>
+          <button type="button" data-f264="compare" aria-pressed="false">A/B比較</button>
           <button type="button" class="f264-inline-alert" aria-label="試合中アラート確認" onclick="openAlertModal()">対策</button>
           <button type="button" id="f264-input-toggle" data-f264="toggle-input" aria-controls="f264-input">入力をたたむ</button>
         </div>
@@ -1586,6 +1616,7 @@ body.compact-embed .fab-btn .fab-short{display:inline}
           <button type="button" data-f264="size" data-value="3">3v3</button>
           <button type="button" data-f264="size" data-value="4">4v4</button>
         </div>
+        <div id="f264-enemy" hidden></div>
         <div id="f264-own"></div>
         <p id="f264-opponent-summary"></p>
         <button type="button" data-f264="tab" data-value="opponent">相手編成を編集</button>
@@ -1605,7 +1636,6 @@ body.compact-embed .fab-btn .fab-short{display:inline}
         <div id="f264-tactics"></div>
         <div id="f264-opponent" hidden>
           <h2>相手編成</h2>
-          <div id="f264-enemy"></div>
           <div id="f264-counter"></div>
         </div>
         <div id="f264-details" hidden></div>
@@ -3611,7 +3641,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
   const slotsFor = side => Array.from({length:4}, (_, i) => ({
     id: side + (i + 1), role: "", pos: i ? "MF" : "GK", mode: ""
   }));
-  const state = { n:4, tab:"tactics", filter:"all", editing:null, collapsed:false, own:slotsFor("own"), enemy:slotsFor("enemy") };
+  const state = { n:4, tab:"tactics", filter:"all", editing:null, baseline:null, collapsed:false, own:slotsFor("own"), enemy:slotsFor("enemy") };
   const active = side => state[side].slice(0, state.n);
   const selected = side => active(side).filter(slot => slot.role);
   const slotName = slot => labels[slot.id.startsWith("own") ? "own" : "enemy"] + " " + slot.id.at(-1);
@@ -3746,25 +3776,33 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     (active === undefined ? "" : pressed(active)) + attrs + '>' + text + '</button>';
   function editor(side) {
     const { editing } = state;
-    const slot = active(side).find(item => item.id === editing);
+    const players = active(side);
+    const selectedSlot = players.find(item => item.id === editing);
+    const paletteSide = editing ? editing.replace(/\d+$/, "") : state.tab === "opponent" ? "enemy" : "own";
+    const slot = selectedSlot ?? (side === paletteSide ? players.find(item=>!item.role) ?? players[0] : null);
+    const columns = [[3],[2,4],[1,3,5]];
     const hidden = state[side][3];
     const hold = state.n === 3 && (hidden.role || hidden.mode || hidden.pos !== "MF");
-    return '<div class="f264-slots">' + active(side).map(item =>
-      button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜<wbr><span class="f264-role-name">' + (item.role||"未選択") +
+    return '<div class="f264-court"><div class="f264-slots">' + players.map(item => {
+      const row = players.filter(other=>other.pos===item.pos);
+      const courtStyle = '--court-row:' + ({FW:1,MF:2,GK:3})[item.pos] + ';--court-col:' +
+        columns[row.length-1][row.indexOf(item)] + ';--role-color:' + (RESEARCH_COLORS[item.role] ?? '#64748b');
+      return button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜<wbr><span class="f264-role-name">' + (item.role||"未選択") +
         '</span></strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
-        ' aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===slot) + '"')
-    ).join("") + '</div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
-      (slot ? '<section class="f264-panel" aria-label="' + slotName(slot) + 'を編集"><h3>' + slotName(slot) +
-        'を編集</h3><div class="f264-panel-group"><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
+        ' style="' + courtStyle + '" aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===selectedSlot) + '"');
+    }).join("") + '</div></div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
+      (slot ? '<section class="' + (selectedSlot ? 'f264-panel' : 'f264-palette') + '" aria-label="' + slotName(slot) +
+        'の役職選択"><h3>' + slotName(slot) +
+        'の役職</h3><div class="f264-panel-group"><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
           button("role",role,'<span class="f264-role-name">' + role + '</span>' +
             (role===slot.role?' <span class="f264-role-check" aria-hidden="true">✓</span>':''),role===slot.role,
             ' aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
-        ).join("") + '</div></div><div class="f264-panel-group f264-actions">' +
+        ).join("") + '</div></div>' + (selectedSlot ? '<div class="f264-panel-group f264-actions">' +
         (slot.pos==="GK" ? '' : '<div class="f264-actions" role="group" aria-label="ポジション">' +
           ["MF","FW"].map(pos=>button("position",pos,pos,pos===slot.pos)).join("") + '</div>') +
         '<label>操作モード <select data-f264="mode"' + (slot.role ? '' : ' disabled') + ' aria-label="操作モード">' + Object.entries(modes).map(([value,text]) =>
           '<option value="' + value + '"' + (slot.mode===value?' selected':'') + '>' + text + '</option>'
-        ).join("") + '</select></label></div><div class="f264-panel-group f264-actions">' + button("role","","役職を解除") + button("close","","編集を閉じる") + '</div></section>' : '') +
+        ).join("") + '</select></label></div><div class="f264-panel-group f264-actions">' + button("role","","役職を解除") + button("close","","編集を閉じる") + '</div>' : '') + '</section>' : '') +
       '<div class="f264-actions">' + button("reset",side,labels[side] + '編成をリセット') + '</div>';
   }
   const featureNotes = [
@@ -3937,12 +3975,33 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         interactionEvidence(rule,tuples,false) + '</details>').join("") : '<p>入力済みの枠に該当する個別候補は未整理です。</p>');
   }
   const ready = () => selected("own").length===state.n && selected("enemy").length===state.n;
+  function comparison(own) {
+    if (!state.baseline) return "";
+    const describe = player => player.role ? player.pos + " " + player.role +
+      (player.mode ? "・" + modes[player.mode] : "") + " — " + featureSummary[player.pos][player.role] : "未選択";
+    const current = new Map(own.map(player=>[player.id, describe(player)]));
+    const rows = state.baseline.players.map(player=>[player.id, describe(player)]);
+    const previous = new Map(rows);
+    const ids = new Set([...previous.keys(), ...current.keys()]);
+    const differences = [...ids].filter(id=>previous.get(id)!==current.get(id)).map(id=>
+      '<li>' + id.at(-1) + '枠　A ' + (previous.get(id) ?? "未選択") +
+      ' → B ' + (current.get(id) ?? "未選択") + '</li>');
+    return '<details class="f264-compare" open><summary>A/B比較　A ' +
+      state.baseline.n + 'v' + state.baseline.n + ' ／ B ' + state.n + 'v' + state.n +
+      '</summary>' + (differences.length ? '<ul>' + differences.join("") + '</ul>' :
+        '<p>入力内容は同じです。</p>') + '</details>';
+  }
   function render() {
     for (const b of root.querySelectorAll('[data-f264="size"]')) b.setAttribute("aria-pressed",Number(b.dataset.value)===state.n);
     for (const b of root.querySelectorAll('[aria-label="分析画面"] button')) b.setAttribute("aria-pressed",b.dataset.value===state.tab);
     for (const tab of tabs) byId(tab).hidden = state.tab!==tab;
     byId("own").innerHTML = editor("own");
-    byId("enemy").innerHTML = editor("enemy");
+    byId("enemy").hidden = state.tab!=="opponent";
+    byId("enemy").innerHTML = state.tab==="opponent" ? '<h3>相手のコート</h3>' + editor("enemy") : "";
+    const compareButton = root.querySelector('[data-f264="compare"]');
+    compareButton.setAttribute("aria-pressed",String(Boolean(state.baseline)));
+    compareButton.textContent = state.baseline ? "比較を終了" : "A/B比較";
+    compareButton.disabled = !state.baseline && !selected("own").length;
     const own = selected("own"), enemy = selected("enemy");
     byId("input").hidden = state.collapsed;
     byId("compact-summary").hidden = !state.collapsed;
@@ -3957,13 +4016,15 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     root.querySelector("#open-formation-board").disabled = !ready();
     byId("transfer-note").textContent = ready() ? "匿名の配置を転送できます。" : "転送には味方・相手の全枠の役職選択が必要です。";
     const { candidates:known } = formations("tactics");
-    byId("tactics").innerHTML = tactics(own,known);
+    byId("tactics").innerHTML = comparison(own) + tactics(own,known);
     byId("counter").innerHTML = opponent(enemy,own,formations("opponent"));
     byId("details").innerHTML = details(own,known);
   }
   function activate(button) {
     const { f264: action, value } = button.dataset;
-    const slot = [...state.own,...state.enemy].find(item=>item.id===state.editing);
+    const side = state.editing ? state.editing.replace(/\d+$/, "") : state.tab === "opponent" ? "enemy" : "own";
+    const players = active(side);
+    const slot = players.find(item=>item.id===state.editing) ?? players.find(item=>!item.role) ?? players[0];
     let focusSlot = null;
     if (["size","role","position"].includes(action)) state.filter="all";
     switch (action) {
@@ -3973,7 +4034,8 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         break;
       case "tab":
         state.tab=value;
-        if (value!=="opponent" && state.editing?.startsWith("enemy")) state.editing=null;
+        if (value==="opponent") state.collapsed=false;
+        if (state.editing && state.editing.startsWith("enemy") !== (value==="opponent")) state.editing=null;
         break;
       case "edit":
         state.editing=state.editing===value?null:value;
@@ -3983,9 +4045,21 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         focusSlot=state.editing;
         state.editing=null;
         break;
-      case "role":
+      case "role": {
+        if (value && !(slot.pos==="GK" ? keepers : roles).includes(value)) return;
+        const wasEmpty = !slot.role;
         slot.role=value;
         if (!value) slot.mode="";
+        if (value && wasEmpty) {
+          const next = players.indexOf(slot) + 1;
+          state.editing = [...players.slice(next), ...players.slice(0,next)].find(item=>!item.role)?.id ?? slot.id;
+          focusSlot = "role";
+        }
+        break;
+      }
+      case "compare":
+        state.baseline = state.baseline ? null : {n:state.n, players:selected("own").map(item=>({...item}))};
+        if (state.baseline) state.tab="tactics";
         break;
       case "position": slot.pos=value; break;
       case "filter": state.filter=value; break;
