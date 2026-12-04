@@ -1463,7 +1463,43 @@ body.compact-embed .fab-btn .fab-short{display:inline}
     .f264-axis strong { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
     .f264-estimate { font-size:.76rem; padding:0 .18em; margin-left:.2em; border:1px solid #94a3b8; border-radius:3px; }
     .f264-track { border:1px solid #475569; }
-    body.compact-embed #formation264 { grid-template-columns:minmax(0,1fr); }
+    #formation264 .f264-court { position:relative; isolation:isolate }
+    .f264-court svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+    #formation264 .f264-court button { position:relative; z-index:1 }
+    [data-role-icon]::before { content:attr(data-role-icon); display:inline-block; margin-inline-end:.2em }
+    #formation264 [data-feature] { border-left:3px solid var(--accent); background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 12%,#10182b),#10182b) }
+    #formation264 .f264-responsibilities { background:#10182b; padding:8px; border-radius:10px; align-items:center }
+    .f264-responsibilities dt { border-left:3px solid #38bdf8; padding:4px 8px }
+    .f264-responsibilities dd span { display:inline-block; padding:3px 6px; color:var(--accent); background:#1e293b; border-radius:6px; margin:2px }
+    #formation264 [data-rule]:is(article) { background:#10182b; border-inline-start:3px solid #34d399 }
+    #formation264 article[data-interference] { border-inline-start-color:#fbbf24 }
+    #formation264 .f264-roles button::before { display:block; font-size:1.05rem }
+    #formation264 .f264-output { position:relative; background:#0d1629; padding:12px }
+    #formation264 .f264-feature-grid article { display:grid; grid-template-columns:auto 1fr; gap:2px 9px; align-items:center; padding:9px }
+    #formation264 .f264-feature-grid article strong { color:var(--accent); grid-column:1/-1 }
+    #formation264 .f264-feature-grid article p,#formation264 .f264-feature-grid details { grid-column:1/-1; margin:0 }
+    #formation264 .f264-feature-grid details summary { font-size:.8rem }
+    #formation264 .f264-responsibilities dd span { border-radius:12px; border:1px solid color-mix(in srgb,var(--accent) 35%,transparent) }
+    #formation264 [aria-label="分析画面"] { border-bottom:1px solid #334870; gap:2px }
+    #formation264 [aria-label="分析画面"] button { background:transparent; border:0; border-bottom:3px solid transparent; border-radius:0 }
+    #formation264 [aria-label="分析画面"] button[aria-pressed=true] { color:#7dd3fc; border-color:#38bdf8 }
+    @media(min-width:601px) { #formation264 .f264-editor { position:sticky; top:4px; max-height:calc(100dvh - 8px); overflow:auto } }
+    html:has(#tab-party.active) { scroll-padding-bottom:135px }
+
+    #formation264 #f264-details:not([hidden]) { position:relative; background:#10182b; padding:12px; border-inline-start:3px solid #38bdf8; box-shadow:-8px 0 20px #0003; animation:studio-enter .18s ease-out }
+    @keyframes studio-enter { from { transform:translateX(12px); opacity:.5 } }
+    #studio-drawer { box-sizing:border-box; position:fixed; inset:0 0 0 auto; margin:0; width:min(420px,94vw); height:100%; max-height:100%; padding:20px; color:#f8fafc; background:#10182b; border:1px solid #334870 }
+    #studio-drawer::backdrop { background:#02061799 }
+    #studio-drawer button { float:right }
+    @media(max-width:600px) {
+      #studio-drawer { inset:auto 0 0; width:100%; max-width:100%; height:auto; max-height:72dvh; border-radius:16px 16px 0 0 }
+      #tab-party.active #formation264:has(.f264-roles) { padding-bottom:calc(185px + env(safe-area-inset-bottom)) }
+      #tab-party.active #formation264 .f264-roles { position:fixed; z-index:18; inset:auto 0 0; padding:7px 9px calc(7px + env(safe-area-inset-bottom)); background:#10182b; border-top:1px solid #334870 }
+      #formation264 .f264-roles button { padding:2px; line-height:1.15 }
+    }
+    @media(min-width:601px) {
+      body.compact-embed #formation264, #formation264.f264-layout { grid-template-columns:minmax(224px,36%) minmax(0,1fr) }
+    }
     @media(max-width:760px) { #formation264 { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
@@ -3770,6 +3806,8 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       rule.phase.map(key=>phases[key]).join("、") + (rule.ct?"｜CT条件あり":"") + '</p>' +
       relationsFor(rule,tuples) + '<p>根拠：' + rule.evidence + '｜研究台帳 ' + researchLinks(rule.research) + '</p>';
   }
+  const roleIcons = {"弓":"🏹","大剣":"⚔️","雷":"⚡","風法器":"🌪️","拳":"🥊","剣士":"🗡️","水法器":"🌊"};
+  const accent = role => ' style="--accent:' + RESEARCH_COLORS[role] + '" data-role-icon="' + roleIcons[role] + '"';
   const pressed = value => ' aria-pressed="' + String(value) + '"';
   const button = (action, value, text, active, attrs = "") =>
     '<button type="button" data-f264="' + action + '" data-value="' + value + '"' +
@@ -3789,14 +3827,14 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         columns[row.length-1][row.indexOf(item)] + ';--role-color:' + (RESEARCH_COLORS[item.role] ?? '#64748b');
       return button("edit", item.id, '<span class="f264-number" aria-hidden="true">' + item.id.at(-1) + '</span><strong>' + item.pos + '｜<wbr><span class="f264-role-name">' + (item.role||"未選択") +
         '</span></strong>' + (item.mode ? '<small>' + modes[item.mode] + '</small>' : ""), item === slot,
-        ' style="' + courtStyle + '" aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===selectedSlot) + '"');
+        ' data-role-icon="' + (roleIcons[item.role] ?? "") + '" style="' + courtStyle + '" aria-label="' + slotName(item) + ' ' + item.pos + ' ' + (item.role||"未選択") + '" aria-expanded="' + (item===selectedSlot) + '"');
     }).join("") + '</div></div>' + (hold ? '<p class="f264-muted">4枠目の設定を保持中</p>' : '') +
       (slot ? '<section class="' + (selectedSlot ? 'f264-panel' : 'f264-palette') + '" aria-label="' + slotName(slot) +
         'の役職選択"><h3>' + slotName(slot) +
         'の役職</h3><div class="f264-panel-group"><div class="f264-roles">' + (slot.pos==="GK"?keepers:roles).map(role =>
           button("role",role,'<span class="f264-role-name">' + role + '</span>' +
             (role===slot.role?' <span class="f264-role-check" aria-hidden="true">✓</span>':''),role===slot.role,
-            ' aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
+            ' data-role-icon="' + roleIcons[role] + '" aria-label="' + role + '" style="--role-color:' + RESEARCH_COLORS[role] + '"')
         ).join("") + '</div></div>' + (selectedSlot ? '<div class="f264-panel-group f264-actions">' +
         (slot.pos==="GK" ? '' : '<div class="f264-actions" role="group" aria-label="ポジション">' +
           ["MF","FW"].map(pos=>button("position",pos,pos,pos===slot.pos)).join("") + '</div>') +
@@ -3829,7 +3867,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
         '<p>' + note + ' ' + researchLinks([id]) + '</p>');
       const evidence = opponent ? '<p>相手側の役職特性を確認するための研究資料。</p>' :
         '<p>' + text + '</p>' + notes.join("");
-      return '<article data-feature="' + slot.id + '"><strong>' + label(slot) + '</strong><p>' + summary +
+      return '<article data-feature="' + slot.id + '" style="--accent:' + RESEARCH_COLORS[slot.role] + '"><strong' + accent(slot.role) + '>' + label(slot) + '</strong><p>' + summary +
         '</p><details><summary>基本特性の根拠</summary>' + evidence + '<p>' + featureSource(slot) + '</p></details></article>';
     }).join("") + '</div>';
   }
@@ -3882,7 +3920,7 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     const candidates = players.flatMap(slot => capabilities[slot.pos][slot.role].map(([stage,text])=>({slot,stage,text})));
     const groups = Object.entries(stages).map(([stage,title])=>{
       const entries = candidates.filter(candidate=>candidate.stage===stage);
-      return entries.length ? '<dt>' + title + '</dt><dd data-stage="' + stage + '">' + entries.map(({slot})=>label(slot)).join(" ／ ") + '</dd>' : "";
+      return entries.length ? '<dt>' + title + '</dt><dd data-stage="' + stage + '">' + entries.map(({slot})=>'<span' + accent(slot.role) + '>' + label(slot) + '</span>').join(" ") + '</dd>' : "";
     }).join("");
     const flow = [["recovery","build","回収から展開"],["build","score","展開から得点"],["defend","support","防衛時の支援"]]
       .flatMap(([first,second,title])=>{
@@ -4019,6 +4057,46 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
     byId("tactics").innerHTML = comparison(own) + tactics(own,known);
     byId("counter").innerHTML = opponent(enemy,own,formations("opponent"));
     byId("details").innerHTML = details(own,known);
+    drawCourt(known);
+  }
+  let courtObserver;
+  function drawCourt(known) {
+    courtObserver?.disconnect();
+    const court = byId("own").querySelector(".f264-court");
+    const links = new Map();
+    for (const {rule,tuples} of known) for (const tuple of tuples) {
+      const add = (a,b,directed) => {
+        if (a.id===b.id) return;
+        const key = [a.id,b.id,directed,rule.relations].join("/");
+        links.set(key,{a,b,directed,relation:rule.relations});
+      };
+      if (!rule.directions.length && tuple.length===2) add(tuple[0],tuple[1],false);
+      for (const [actors,targets] of rule.directions)
+        for (const a of actors) for (const b of targets) add(tuple[a],tuple[b],true);
+    }
+    if (!links.size) return;
+    function paint() {
+      const bounds=court.getBoundingClientRect();
+      if (!bounds.width) return;
+      const point = slot => {
+        const rect=court.querySelector('[data-value="'+slot.id+'"]').getBoundingClientRect();
+        return {x:rect.left+rect.width/2-bounds.left,y:rect.top+rect.height/2-bounds.top,h:rect.height,w:rect.width};
+      };
+      let paths="";
+      for (const {a,b,directed,relation} of links.values()) {
+        const start=point(a), end=point(b), dx=end.x-start.x, dy=end.y-start.y;
+        const edge=Math.min(end.w/(2*Math.abs(dx)),end.h/(2*Math.abs(dy)));
+        const color=relation.includes("干渉")?"#fbbf24":"#6ee7b7";
+        // Curve above the row so adjacent cards cannot conceal the entire relation.
+        const x=end.x-dx*edge, y=end.y-dy*edge;
+        paths+='<path d="M '+start.x+' '+start.y+' Q '+((start.x+x)/2)+' '+(Math.min(start.y,y)-48)+' '+x+' '+y+'" fill="none" stroke="'+color+'" stroke-width="2" '+(directed?'marker-end="url(#court-arrow)"':'stroke-dasharray="4 3"')+'/>';
+      }
+      court.querySelector("svg")?.remove();
+      court.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true"><defs><marker id="court-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8" fill="context-stroke"/></marker></defs>'+paths+'</svg>');
+    }
+    courtObserver=new ResizeObserver(paint);
+    courtObserver.observe(court);
+    paint();
   }
   function activate(button) {
     const { f264: action, value } = button.dataset;
@@ -4059,7 +4137,11 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       }
       case "compare":
         state.baseline = state.baseline ? null : {n:state.n, players:selected("own").map(item=>({...item}))};
-        if (state.baseline) state.tab="tactics";
+        if (state.baseline) {
+          state.tab="tactics";
+          state.collapsed=false;
+          if (state.editing?.startsWith("enemy")) state.editing=null;
+        }
         break;
       case "position": slot.pos=value; break;
       case "filter": state.filter=value; break;
@@ -4098,7 +4180,23 @@ function filterResearchCombos(role){if(role!=="all"&&!Object.hasOwn(FIELD_RESEAR
       [...root.querySelectorAll('button[data-f264]')].find(b=>b.dataset.f264===action && b.dataset.value===value)?.focus({preventScroll:true});
     }
   }
+  const drawer=document.createElement("dialog");
+  drawer.id="studio-drawer";
+  drawer.setAttribute("aria-label","研究の詳細");
+  root.append(drawer);
+  drawer.addEventListener("click", event=>{
+    if (event.target.closest("button")) drawer.close();
+  });
   root.addEventListener("click", event => {
+    const summary=event.target.closest("[data-feature] summary, #f264-connections summary");
+    if (summary) {
+      event.preventDefault();
+      const content=summary.parentElement.cloneNode(true);
+      content.querySelector("summary").remove();
+      drawer.innerHTML='<button type="button" aria-label="詳細を閉じる">閉じる</button><h3>'+summary.textContent+'</h3>'+content.innerHTML;
+      drawer.showModal();
+      return;
+    }
     const target = event.target.closest("button[data-f264]");
     if (target) activate(target);
   });

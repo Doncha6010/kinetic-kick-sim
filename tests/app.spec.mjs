@@ -120,6 +120,20 @@ test('court palette advances through empty slots and keeps replacements on the s
   await expect(slotButton(root,'own2')).toContainText('拳')
 })
 
+test('studio comparison returns opponent editing to the ally dock', async ({page})=>{
+  const root=await formation(page)
+  await editPlayer(root,'own1','雷')
+  await editPlayer(root,'own2','弓')
+  await expect(root.locator('.f264-court svg path[marker-end]').first()).toBeAttached()
+  await resultTab(root,'相手への対応').click()
+  await editPlayer(root,'enemy1','大剣')
+  await root.getByRole('button',{name:'A/B比較'}).click()
+  await root.locator('#f264-own .f264-roles').getByRole('button',{name:'拳',exact:true}).click()
+  await expect(slotButton(root,'own3')).toContainText('拳')
+  await resultTab(root,'相手への対応').click()
+  await expect(slotButton(root,'enemy1')).toContainText('大剣')
+})
+
 test('REQ-FUNC-01 AC264-I01 I02 I03 I04 I05 I06 I07 I08 formation state and operation modes', async ({ page }) => {
   const root = await formation(page)
   await expect(teamAction(root,'size','4')).toHaveAttribute('aria-pressed','true')
@@ -331,9 +345,12 @@ test('RV-264-04 and 08 formation-specific capability connections and source link
   await expect(connections.locator('[data-stage=defend]')).toContainText('味方 1 GK 大剣')
   await expect(connections.locator('[data-stage=support]')).toContainText('味方 3 MF 水法器')
   await connections.getByText('枠どうしの引き継ぎ候補',{exact:true}).click()
-  await expect(connections.getByText(/^回収から展開：.*味方 2 MF 拳 → 味方 3 MF 水法器/)).toBeVisible()
+  const drawer=root.getByRole('dialog',{name:'研究の詳細'})
+  await expect(drawer.getByText(/^回収から展開：.*味方 2 MF 拳 → 味方 3 MF 水法器/)).toBeVisible()
+  await drawer.getByRole('button').click()
   await connections.getByText('候補の根拠',{exact:true}).click()
-  await expect(connections.getByRole('link',{name:'水法器の研究本文（MF）'}).first()).toHaveAttribute('href',/FIELD_RESEARCH\.md#/)
+  await expect(drawer.getByRole('link',{name:'水法器の研究本文（MF）'}).first()).toHaveAttribute('href',/FIELD_RESEARCH\.md#/)
+  await drawer.press('Escape')
   await teamAction(root,'size','3').click()
   await expect(connections).toContainText('3v3では')
   await expect(connections.locator('[data-stage=score]')).toHaveCount(0)
@@ -476,6 +493,15 @@ for (const [width,height] of [[1440,900],[320,640],[360,800],[390,844],[800,450]
       await page.frameLocator('iframe').locator('[data-ui-nav="party"]').click()
     }
     const root=isFrame?page.frameLocator('iframe').locator('#formation264'):await formation(page)
+    if (isFrame) {
+      const compact=page.frameLocator('iframe').locator('.shared-compact')
+      if (await compact.getAttribute('aria-pressed')!=='true') await compact.click()
+      expect(await root.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2)
+    } else if (width<=390) {
+      const dock=root.locator('.f264-roles:visible')
+      await expect(dock).toHaveCSS('position','fixed')
+      expect(await dock.evaluate(el=>Math.abs(el.getBoundingClientRect().bottom-innerHeight))).toBeLessThan(2)
+    }
     await slotButton(root,'own1').click()
     await expect(panel(root).getByRole('button',{name:'弓',exact:true})).toBeFocused()
     await panel(root).getByRole('button',{name:'弓',exact:true}).press('Enter')
