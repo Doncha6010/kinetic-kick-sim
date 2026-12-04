@@ -45,3 +45,11 @@ GKは合意済みの定性8軸（4役職）。MF/FWは試用了承済みの定�
 [PR #19](https://github.com/Doncha6010/kinetic-kick-sim/pull/19) で編成刷新と対策ボタン配置を正式採用。正式版はmainを配信元とする [GitHub Pages](https://doncha6010.github.io/kinetic-kick-sim/) を参照。[正式仕様](V26_4_SPEC.md)・[研究IDの対応](V26_4_IMPLEMENTATION_MAP.md)・[検証結果](V26_4_VERIFICATION.md) を参照。
 
 Android・Discord実機と、AC264-E03・U02〜U06のうち残る実機操作は未確認。既知のUI-01を維持。利用時に見つかった問題はv26.4.xの修正候補として記録する。
+
+### v26.4.1 リリース候補
+
+[PR #20](https://github.com/Doncha6010/kinetic-kick-sim/pull/20) は運営者の公開承認待ち。現在の公開版はv26.4。連携ラインの識別性などは実際の利用後に改善を判断する。
+
+添付の「コート直結・ワンタップ試行錯誤スタジオ」を参考に、コートの選手枠と常設の役職パレットを接続。空き枠を埋めると次の空き枠へ進み、入力済みの役職変更では対象枠を維持する。A/Bはページ内で味方編成を一時保存し、人数・役職・ポジション・モードと研究に基づく特徴の違いを表示する。正式診断・評価の参照元はv26.4と共通。
+
+試用は対象ブランチで `node tests/server.mjs` を起動し、[通常画面](http://127.0.0.1:4173/index.html) または [小窓の再現画面](http://127.0.0.1:4173/frame-formation) から「編成シミュ」を開く。Android・Discord実機は別途確認。
